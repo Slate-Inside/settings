@@ -30,13 +30,13 @@ private Q_SLOTS:
     void offByDefault()
     {
         QTemporaryDir dir;
-        WindowsDebug debug(dir.filePath(QStringLiteral("etc.conf")), dir.filePath(QStringLiteral("raye/windows.conf")));
+        WindowsDebug debug(dir.filePath(QStringLiteral("etc.conf")), dir.filePath(QStringLiteral("slate/windows.conf")));
         QVERIFY(!debug.on());
     }
 
     void lastLineWins()
     {
-        QCOMPARE(WindowsDebug::valueIn(QStringLiteral("debug=on\nengine=raye\n debug = off \n")), QStringLiteral("off"));
+        QCOMPARE(WindowsDebug::valueIn(QStringLiteral("debug=on\nengine=slate\n debug = off \n")), QStringLiteral("off"));
         QCOMPARE(WindowsDebug::valueIn(QStringLiteral("debug=maybe\n")), QString());
         QCOMPARE(WindowsDebug::valueIn(QStringLiteral("# debug=on\n")), QString());
     }
@@ -45,7 +45,7 @@ private Q_SLOTS:
     {
         QTemporaryDir dir;
         const QString etc = dir.filePath(QStringLiteral("etc.conf"));
-        const QString mine = dir.filePath(QStringLiteral("raye/windows.conf"));
+        const QString mine = dir.filePath(QStringLiteral("slate/windows.conf"));
         write(etc, "debug=on\n");
         WindowsDebug debug(etc, mine);
         QVERIFY(debug.on());

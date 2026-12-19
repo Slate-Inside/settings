@@ -53,7 +53,7 @@ struct PretendSystem {
                         dir + QStringLiteral("/written"), dir + QStringLiteral("/answer"), QStringLiteral("2"), QStringLiteral("1")});
         if (!services.waitForStarted())
             return false;
-        QDBusConnection c = QDBusConnection::connectToBus(address, QStringLiteral("raye-test-setup"));
+        QDBusConnection c = QDBusConnection::connectToBus(address, QStringLiteral("slate-test-setup"));
         for (int i = 0; i < 100; ++i) {
             if (c.isConnected() && c.interface()->isServiceRegistered(QStringLiteral("org.freedesktop.locale1")))
                 return true;

@@ -1,4 +1,4 @@
-"""The old Raye eye is gone from this repository: none of the pictures that
+"""The old Slate eye is gone from this repository: none of the pictures that
 carried it still has the bytes of the old drawing, and each one holds the
 cut triangle (blue to violet, no scanline slices)."""
 import hashlib
@@ -26,7 +26,7 @@ def test_the_pictures_are_the_new_logo():
         # old eye was violet only
         px = [p for p in im.resize((32, 32)).getdata() if p[3] > 200]
         assert px, rel
-        assert sum(1 for r, g, b, a in px if b > r + 60) > len(px) * 0.2, rel
+        assert sum(1 for r, g, b, a in px if abs(b - r) <= 24 and abs(g - r) <= 16) > len(px) * 0.9, rel  # slate grey
 
 
 def test_the_pc_pictures_and_the_start_glyph_show_the_new_logo():
@@ -34,10 +34,10 @@ def test_the_pc_pictures_and_the_start_glyph_show_the_new_logo():
     eye (an almond made of two Q curves with a round pupil)."""
     apps = ROOT / "data" / "icons" / "hicolor" / "scalable" / "apps"
     for name in ("desktop", "laptop", "tablet", "all-in-one"):
-        text = (apps / f"org.raye.settings-chassis-{name}.svg").read_text()
+        text = (apps / f"org.slate.settings-chassis-{name}.svg").read_text()
         assert " Q" not in text, name
         assert 'fill="url(#logo)"' in text, name
-        assert 'stop-color="#3747fb"' in text and 'stop-color="#9513f7"' in text, name
-    start = (apps / "org.raye.settings-start.svg").read_text()
+        assert 'stop-color="#3747fb"' in text and 'stop-color="#626772"' in text, name
+    start = (apps / "org.slate.settings-start.svg").read_text()
     assert " Q" not in start
     assert start.count("<path") == 2

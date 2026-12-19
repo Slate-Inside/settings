@@ -15,15 +15,15 @@ say() {
 # the strings handed to i18n, in QML, JavaScript and C++
 say "shown text says administrator" "$(grep -rnE 'i18n[cp]?\(' src --include=*.qml --include=*.js --include=*.cpp \
     | grep -iE '"[^"]*\badmin(istrat[a-z]*)?\b[^"]*"')"
-say "French text says administrateur" "$(grep -n '^msgstr' po/fr/raye-settings.po | grep -iE 'administrat|\badmin\b')"
+say "French text says administrateur" "$(grep -n '^msgstr' po/fr/slate-settings.po | grep -iE 'administrat|\badmin\b')"
 # what the password prompt shows for each action
 say "polkit message says administrator" "$(grep -n '<message' data/polkit/*.policy | grep -iE 'administrat|\badmin\b')"
 # page and result names in the search (the keywords may keep the word)
 say "search label says administrator" "$(grep -nE '"label(_fr)?":' data/search/*.json | grep -iE 'administrat|\badmin\b')"
 # and the new words are really there, so the check is not empty
 grep -q '"Sudo user"' src/currentuser.cpp || { echo "FAIL: the account line lost its sudo label"; fail=1; }
-grep -q 'msgstr "Utilisateur sudo"' po/fr/raye-settings.po || { echo "FAIL: no French for sudo user"; fail=1; }
-grep -q 'needs root access</message>' data/polkit/org.raye.settings.repair.policy \
+grep -q 'msgstr "Utilisateur sudo"' po/fr/slate-settings.po || { echo "FAIL: no French for sudo user"; fail=1; }
+grep -q 'needs root access</message>' data/polkit/org.slate.settings.repair.policy \
     || { echo "FAIL: the repair prompt lost its root wording"; fail=1; }
 [ $fail -eq 0 ] && echo "root terms: ok"
 exit $fail

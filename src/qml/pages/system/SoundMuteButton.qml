@@ -4,7 +4,7 @@
 import QtQuick
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: button

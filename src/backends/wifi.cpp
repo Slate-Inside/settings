@@ -33,9 +33,9 @@ constexpr uint keyMgmtOwe = 0x800;
 constexpr uint keyMgmtOweTm = 0x1000;
 constexpr uint keyMgmtEapSuiteB = 0x2000;
 
-KConfigGroup rayeGroup()
+KConfigGroup slateGroup()
 {
-    return KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"))->group(QStringLiteral("Network"));
+    return KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"))->group(QStringLiteral("Network"));
 }
 
 bool isHex(const QString &text)
@@ -223,7 +223,7 @@ NMVariantMapMap newConnection(const QString &ssid, const QString &security, cons
     QVariantMap wireless{{QStringLiteral("ssid"), ssid.toUtf8()},
                          {QStringLiteral("mode"), QStringLiteral("infrastructure")}};
     // "stable": an address of its own on each network, the same each time;
-    // off is written out, since Raye's default for Wi-Fi is "stable"
+    // off is written out, since Slate's default for Wi-Fi is "stable"
     wireless.insert(QStringLiteral("assigned-mac-address"),
                     randomAddress ? QStringLiteral("stable") : QStringLiteral("permanent"));
     settings.insert(QStringLiteral("802-11-wireless"), wireless);
@@ -346,8 +346,8 @@ void WifiNetworks::rebuild()
         auto ap = m_device->findAccessPoint(path);
         if (!ap || ap->mode() == NetworkManager::AccessPoint::ApMode)
             continue;
-        if (!ap->property("rayeWatched").toBool()) {
-            ap->setProperty("rayeWatched", true);
+        if (!ap->property("slateWatched").toBool()) {
+            ap->setProperty("slateWatched", true);
             connect(ap.data(), &NetworkManager::AccessPoint::signalStrengthChanged, this, &WifiNetworks::scheduleRebuild);
         }
         points.append({ap->ssid(), ap->signalStrength(),
@@ -488,15 +488,15 @@ void WifiNetworks::setHoldOrder(bool hold)
 bool WifiNetworks::randomAddresses() const
 {
     // on unless turned off here: NetworkManager gives Wi-Fi a private
-    // address by default (raye-base)
-    return rayeGroup().readEntry("RandomAddresses", true);
+    // address by default (slate-base)
+    return slateGroup().readEntry("RandomAddresses", true);
 }
 
 void WifiNetworks::setRandomAddresses(bool on)
 {
     if (on == randomAddresses())
         return;
-    KConfigGroup group = rayeGroup();
+    KConfigGroup group = slateGroup();
     group.writeEntry("RandomAddresses", on);
     group.sync();
     // the saved networks follow too
@@ -603,7 +603,7 @@ QString WifiNetworks::join(const QString &ssid, const QString &password, bool au
     if (!row)
         return i18nc("@info", "This network is out of range.");
     if (!WifiList::canJoin(row->security))
-        return i18nc("@info", "This network needs a sign-in that Raye can't set up here. Use More network adapter options.");
+        return i18nc("@info", "This network needs a sign-in that Slate can't set up here. Use More network adapter options.");
 
     if (row->known && password.isEmpty()) {
         auto connection = NetworkManager::findConnectionByUuid(row->uuid);
@@ -707,8 +707,8 @@ void KnownNetworks::reload()
         auto wireless = settings->setting(NetworkManager::Setting::Wireless).staticCast<NetworkManager::WirelessSetting>();
         if (!wireless || wireless->mode() == NetworkManager::WirelessSetting::Ap)
             continue;
-        if (!connection->property("rayeWatched").toBool()) {
-            connection->setProperty("rayeWatched", true);
+        if (!connection->property("slateWatched").toBool()) {
+            connection->setProperty("slateWatched", true);
             connect(connection.data(), &NetworkManager::Connection::updated, this, &KnownNetworks::scheduleReload);
         }
         QString security = QStringLiteral("open");
@@ -807,7 +807,7 @@ QString KnownNetworks::setAutoconnect(const QString &uuid, bool autoconnect)
     auto reply = connection->update(map);
     reply.waitForFinished();
     if (reply.isError())
-        return i18nc("@info", "Raye couldn't save this setting. %1", reply.error().message());
+        return i18nc("@info", "Slate couldn't save this setting. %1", reply.error().message());
     scheduleReload();
     return {};
 }

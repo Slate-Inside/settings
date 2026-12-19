@@ -39,15 +39,15 @@ constexpr int leaveSlowMs = 3000;
 constexpr int leaveGiveUpMs = 20000;
 const QString plasmaKey = QStringLiteral("plasma");
 const QString hyprlandKey = QStringLiteral("hyprland");
-// KDE Plasma as KDE ships it: the same Plasma, without Raye's look
+// KDE Plasma as KDE ships it: the same Plasma, without Slate's look
 const QString standardKey = QStringLiteral("plasma-standard");
 
 bool isPlasma(const QString &desktop)
 {
     return desktop == plasmaKey || desktop == standardKey;
 }
-const QString settingsId = QStringLiteral("org.raye.settings");
-const QString busName = QStringLiteral("org.raye.settings.DesktopSwitch");
+const QString settingsId = QStringLiteral("org.slate.settings");
+const QString busName = QStringLiteral("org.slate.settings.DesktopSwitch");
 
 bool validId(const QString &id)
 {
@@ -121,10 +121,10 @@ QString DesktopEnvironment::sessionOrDisplay(const QString &fromEnvironment, con
 
 DesktopEnvironment::DesktopEnvironment(QObject *parent)
     : DesktopEnvironment(QStringLiteral("/usr/share/wayland-sessions"),
-                         {QStringLiteral("pkexec"), QStringLiteral(RAYE_LIBEXECDIR "/desktop-session")},
+                         {QStringLiteral("pkexec"), QStringLiteral(SLATE_LIBEXECDIR "/desktop-session")},
                          qEnvironmentVariable("XDG_CURRENT_DESKTOP"),
                          sessionOrDisplay(qEnvironmentVariable("XDG_SESSION_ID"), loginctlDisplay),
-                         QStringLiteral("raye-settingsrc"), packageKit(), {}, {}, parent)
+                         QStringLiteral("slate-settingsrc"), packageKit(), {}, {}, parent)
 {
     m_apps = liveApps(this);
     m_leaver = liveLeaver();
@@ -137,7 +137,7 @@ DesktopEnvironment::DesktopEnvironment(const QString &sessionDir, const QStringL
     : QObject(parent)
     , m_sessionDir(sessionDir)
     , m_helper(helper)
-    , m_current(desktopOf(currentDesktop, qEnvironmentVariable("RAYE_PROFILE")))
+    , m_current(desktopOf(currentDesktop, qEnvironmentVariable("SLATE_PROFILE")))
     , m_sessionId(sessionId)
     , m_config(KSharedConfig::openConfig(config))
     , m_packages(std::move(packages))
@@ -165,9 +165,9 @@ QString DesktopEnvironment::packageOf(const QString &desktop)
     if (desktop == plasmaKey)
         return QStringLiteral("plasma-workspace");
     if (desktop == hyprlandKey)
-        return QStringLiteral("raye-hyprland");
+        return QStringLiteral("slate-hyprland");
     if (desktop == standardKey)
-        return QStringLiteral("raye-plasma-standard");
+        return QStringLiteral("slate-plasma-standard");
     return {};
 }
 
@@ -176,9 +176,9 @@ QString DesktopEnvironment::sessionFileOf(const QString &desktop)
     if (desktop == plasmaKey)
         return QStringLiteral("plasma.desktop");
     if (desktop == hyprlandKey)
-        return QStringLiteral("raye-hyprland.desktop");
+        return QStringLiteral("slate-hyprland.desktop");
     if (desktop == standardKey)
-        return QStringLiteral("raye-plasma-standard.desktop");
+        return QStringLiteral("slate-plasma-standard.desktop");
     return {};
 }
 
@@ -220,7 +220,7 @@ QString DesktopEnvironment::restoreFile()
     QString base = qEnvironmentVariable("XDG_STATE_HOME");
     if (base.isEmpty())
         base = QDir::homePath() + QStringLiteral("/.local/state");
-    return base + QStringLiteral("/raye/desktop-switch");
+    return base + QStringLiteral("/slate/desktop-switch");
 }
 
 QByteArray DesktopEnvironment::restoreList(const QString &desktop, qint64 when, const QStringList &ids)
@@ -249,7 +249,7 @@ QByteArray DesktopEnvironment::kwinListScript()
            "    if (w.normalWindow && !w.skipTaskbar && id && ids.indexOf(id) < 0)\n"
            "        ids.push(id);\n"
            "}\n"
-           "callDBus(\"org.raye.settings.DesktopSwitch\", \"/DesktopSwitch\", \"org.raye.settings.DesktopSwitch\", \"apps\", ids.join(\"\\n\"));\n";
+           "callDBus(\"org.slate.settings.DesktopSwitch\", \"/DesktopSwitch\", \"org.slate.settings.DesktopSwitch\", \"apps\", ids.join(\"\\n\"));\n";
 }
 
 bool DesktopEnvironment::installed(const QString &desktop) const
@@ -592,7 +592,7 @@ bool DesktopEnvironment::remove(const QString &desktop)
 
 QStringList DesktopEnvironment::openHyprlandSettingsCommand()
 {
-    return {QStringLiteral("raye-hyprland-config"), QStringLiteral("open")};
+    return {QStringLiteral("slate-hyprland-config"), QStringLiteral("open")};
 }
 
 void DesktopEnvironment::openHyprlandSettings()
@@ -655,14 +655,14 @@ DesktopEnvironment::AppLister DesktopEnvironment::liveApps(DesktopEnvironment *s
             };
             return;
         }
-        const QString script = QDir::tempPath() + QStringLiteral("/raye-desktop-switch-%1.js").arg(::getpid());
+        const QString script = QDir::tempPath() + QStringLiteral("/slate-desktop-switch-%1.js").arg(::getpid());
         QFile f(script);
         if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate) || f.write(kwinListScript()) < 0) {
             done({});
             return;
         }
         f.close();
-        const QString plugin = QStringLiteral("raye-desktop-switch-%1").arg(::getpid());
+        const QString plugin = QStringLiteral("slate-desktop-switch-%1").arg(::getpid());
         answers->waiting = done;
         const int asked = ++answers->generation;
         auto finish = [plugin, script, asked] {

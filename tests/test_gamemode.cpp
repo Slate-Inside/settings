@@ -76,13 +76,13 @@ class TestGameMode : public QObject
     QTemporaryDir m_dir;
 
     QString path(const QString &name) const { return m_dir.filePath(name); }
-    QString conf() const { return path(QStringLiteral("config/raye/game-mode.conf")); }
-    QString games() const { return path(QStringLiteral("state/raye/game-mode/games")); }
+    QString conf() const { return path(QStringLiteral("config/slate/game-mode.conf")); }
+    QString games() const { return path(QStringLiteral("state/slate/game-mode/games")); }
 
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         qputenv("XDG_CONFIG_HOME", path(QStringLiteral("config")).toUtf8());
         qputenv("XDG_DATA_HOME", path(QStringLiteral("data")).toUtf8());
@@ -91,13 +91,13 @@ private Q_SLOTS:
         qputenv("HOME", path(QStringLiteral("home")).toUtf8());
         qputenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
         // no profile reader: every Windows program starts off
-        qputenv("RAYE_WINDOWS_PROFILE", path(QStringLiteral("no-reader")).toUtf8());
+        qputenv("SLATE_WINDOWS_PROFILE", path(QStringLiteral("no-reader")).toUtf8());
         // no lister either: the tests say what is installed
-        qputenv("RAYE_WINDOWS_LIST", path(QStringLiteral("no-lister")).toUtf8());
-        qputenv("RAYE_GAME_FLATPAK_SYSTEM", path(QStringLiteral("flatpak")).toUtf8());
+        qputenv("SLATE_WINDOWS_LIST", path(QStringLiteral("no-lister")).toUtf8());
+        qputenv("SLATE_GAME_FLATPAK_SYSTEM", path(QStringLiteral("flatpak")).toUtf8());
         // the watcher is installed
-        writeFile(path(QStringLiteral("raye-game-watch")), "#!/bin/sh\n");
-        qputenv("RAYE_GAME_WATCH", path(QStringLiteral("raye-game-watch")).toUtf8());
+        writeFile(path(QStringLiteral("slate-game-watch")), "#!/bin/sh\n");
+        qputenv("SLATE_GAME_WATCH", path(QStringLiteral("slate-game-watch")).toUtf8());
         QDir().mkpath(path(QStringLiteral("home")));
     }
 
@@ -108,7 +108,7 @@ private Q_SLOTS:
         QDir(path(QStringLiteral("data"))).removeRecursively();
         QDir(path(QStringLiteral("home/.steam"))).removeRecursively();
         QDir(path(QStringLiteral("flatpak"))).removeRecursively();
-        QFile::remove(path(QStringLiteral("run/raye-game-mode/active")));
+        QFile::remove(path(QStringLiteral("run/slate-game-mode/active")));
         QDir().mkpath(path(QStringLiteral("run")));
         QFile::setPermissions(path(QStringLiteral("run")),
                               QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
@@ -195,7 +195,7 @@ private Q_SLOTS:
                   QStringLiteral("\"libraryfolders\" { \"1\" { \"path\" \"%1\" } }\n")
                       .arg(path(QStringLiteral("games-disk/SteamLibrary"))).toUtf8());
         for (const char *space : {"default", "fl-studio", "roblox-studio", "winrar", "notepad-plus"})
-            QDir().mkpath(path(QStringLiteral("data/raye/windows/")) + QLatin1String(space) + QStringLiteral("/drive_c"));
+            QDir().mkpath(path(QStringLiteral("data/slate/windows/")) + QLatin1String(space) + QStringLiteral("/drive_c"));
         GameModeSettings gm;
         gm.setWindowsKinds(QByteArray(
             "{\"fl-studio\": {\"name\": \"FL Studio\", \"game\": null}, \"roblox-studio\": {\"name\": \"Roblox Studio\", \"game\": null},"
@@ -237,9 +237,9 @@ private Q_SLOTS:
 
     void windowsProgramsAreListedOffUnlessAGame()
     {
-        QDir().mkpath(path(QStringLiteral("data/raye/windows/some-tool/drive_c")));
-        QDir().mkpath(path(QStringLiteral("data/raye/windows/battle-net/drive_c")));
-        QDir().mkpath(path(QStringLiteral("data/raye/windows/.template/drive_c")));
+        QDir().mkpath(path(QStringLiteral("data/slate/windows/some-tool/drive_c")));
+        QDir().mkpath(path(QStringLiteral("data/slate/windows/battle-net/drive_c")));
+        QDir().mkpath(path(QStringLiteral("data/slate/windows/.template/drive_c")));
         GameModeSettings gm;
         gm.setWindowsPrograms(QByteArray("[{\"space\": \"some-tool\", \"key\": \"t\", \"name\": \"Some Tool\"},"
                                          " {\"space\": \"battle-net\", \"key\": \"b\", \"name\": \"Battle.net\"}]"));
@@ -278,7 +278,7 @@ private Q_SLOTS:
     {
         GameModeSettings gm;
         QVERIFY(!gm.active());
-        writeFile(path(QStringLiteral("run/raye-game-mode/active")), "");
+        writeFile(path(QStringLiteral("run/slate-game-mode/active")), "");
         gm.refresh();
         QVERIFY(gm.active());
     }
@@ -305,7 +305,7 @@ private Q_SLOTS:
             view.engine()->rootContext()->setContextProperty(QStringLiteral("system"), &system);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/gaming/GamingPage.qml")));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/gaming/GamingPage.qml")));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));
@@ -335,24 +335,24 @@ private Q_SLOTS:
         storeApp(QStringLiteral("org.vinegarhq.Sober"));
         writeFile(games(), "steam:570\tDota 2\napp:org.vinegarhq.Sober\tSober\n");
         // and a Windows program, which comes in after the page is drawn
-        QDir().mkpath(path(QStringLiteral("data/raye/windows/fl-studio/drive_c")));
+        QDir().mkpath(path(QStringLiteral("data/slate/windows/fl-studio/drive_c")));
         const QString lister = path(QStringLiteral("lister"));
         writeFile(lister, "#!/bin/sh\necho '[{\"space\": \"fl-studio\", \"name\": \"FL Studio\"}]'\n");
         QFile::setPermissions(lister, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
-        qputenv("RAYE_WINDOWS_LIST", lister.toUtf8());
+        qputenv("SLATE_WINDOWS_LIST", lister.toUtf8());
         SystemInfo system;
         QQuickView view;
         view.engine()->rootContext()->setContextObject(new KLocalizedContext(view.engine()));
         view.engine()->rootContext()->setContextProperty(QStringLiteral("system"), &system);
         view.setResizeMode(QQuickView::SizeRootObjectToView);
         view.resize(width, 900);
-        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/gaming/GamingPage.qml")));
+        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/gaming/GamingPage.qml")));
         QCOMPARE(view.status(), QQuickView::Ready);
         view.show();
         QVERIFY(QTest::qWaitForWindowExposed(&view));
         QTRY_VERIFY(withProperty(view.rootObject(), "title", QStringLiteral("FL Studio")));
         QTest::qWait(150);
-        qputenv("RAYE_WINDOWS_LIST", path(QStringLiteral("no-lister")).toUtf8());
+        qputenv("SLATE_WINDOWS_LIST", path(QStringLiteral("no-lister")).toUtf8());
         for (const QString &title : {QStringLiteral("Dota 2"), QStringLiteral("Sober"), QStringLiteral("FL Studio")}) {
             // the card is the item titled after the game with a "checked"
             QQuickItem *card = withProperty(view.rootObject(), "title", title);

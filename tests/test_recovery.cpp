@@ -93,7 +93,7 @@ private:
     void wire(Recovery &recovery)
     {
         recovery.setHelperDir(m_helpers);
-        recovery.setBootWindowsProgram(m_fakes + QStringLiteral("/raye-boot-windows"));
+        recovery.setBootWindowsProgram(m_fakes + QStringLiteral("/slate-boot-windows"));
         recovery.setRoot(m_dir.filePath(QStringLiteral("root")));
         recovery.setAskLogind(false);
     }
@@ -112,7 +112,7 @@ private:
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         m_fakes = m_dir.filePath(QStringLiteral("bin"));
         m_helpers = m_dir.filePath(QStringLiteral("helpers"));
@@ -126,7 +126,7 @@ private Q_SLOTS:
                   true);
         fake(m_fakes, QStringLiteral("systemctl"));
         m_path = qgetenv("PATH");
-        // the backend finds pkexec, systemctl and raye-restart-to-windows on PATH
+        // the backend finds pkexec, systemctl and slate-restart-to-windows on PATH
         qputenv("PATH", (m_fakes + QStringLiteral(":/usr/bin:/bin")).toUtf8());
     }
 
@@ -204,10 +204,10 @@ private Q_SLOTS:
 
         // what made a point names it, not its English description
         const QByteArray made = "{\"root\": ["
-            "{\"number\": 11, \"type\": \"pre\", \"date\": \"2026-10-31 07:00:00\", \"description\": \"Before updates of 2026-10-31\", \"userdata\": {\"important\": \"yes\", \"raye\": \"update\"}},"
-            "{\"number\": 12, \"type\": \"post\", \"date\": \"2026-10-31 07:03:00\", \"description\": \"After updates\", \"userdata\": {\"raye\": \"update\"}},"
-            "{\"number\": 13, \"type\": \"single\", \"date\": \"2026-10-31 12:00:00\", \"description\": \"Daily restore point\", \"userdata\": {\"raye\": \"daily\"}},"
-            "{\"number\": 14, \"type\": \"single\", \"date\": \"2026-10-31 13:00:00\", \"description\": \"Before the new driver\", \"userdata\": {\"raye\": \"manual\"}}]}";
+            "{\"number\": 11, \"type\": \"pre\", \"date\": \"2026-10-31 07:00:00\", \"description\": \"Before updates of 2026-10-31\", \"userdata\": {\"important\": \"yes\", \"slate\": \"update\"}},"
+            "{\"number\": 12, \"type\": \"post\", \"date\": \"2026-10-31 07:03:00\", \"description\": \"After updates\", \"userdata\": {\"slate\": \"update\"}},"
+            "{\"number\": 13, \"type\": \"single\", \"date\": \"2026-10-31 12:00:00\", \"description\": \"Daily restore point\", \"userdata\": {\"slate\": \"daily\"}},"
+            "{\"number\": 14, \"type\": \"single\", \"date\": \"2026-10-31 13:00:00\", \"description\": \"Before the new driver\", \"userdata\": {\"slate\": \"manual\"}}]}";
         const QVariantList named = Recovery::parseSnapshots(made, now, QLocale(QLocale::English, QLocale::UnitedKingdom));
         QCOMPARE(named.size(), 3);
         QCOMPARE(named.at(0).toMap().value(QStringLiteral("title")).toString(), QStringLiteral("Before the new driver"));
@@ -242,7 +242,7 @@ private Q_SLOTS:
         QTest::addColumn<bool>("snapper");
         QTest::addColumn<bool>("expected");
         const QByteArray atRoot = "29 1 0:26 /@ / rw,relatime shared:1 - btrfs /dev/vda2 rw,subvol=/@\n";
-        QTest::newRow("raye install") << QByteArray("22 29 0:21 / /proc rw - proc proc rw\n" + atRoot) << true << true;
+        QTest::newRow("slate install") << QByteArray("22 29 0:21 / /proc rw - proc proc rw\n" + atRoot) << true << true;
         QTest::newRow("no snapper") << atRoot << false << false;
         QTest::newRow("ext4") << QByteArray("29 1 8:2 / / rw - ext4 /dev/sda2 rw\n") << true << false;
         QTest::newRow("whole volume") << QByteArray("29 1 0:26 / / rw - btrfs /dev/vda2 rw\n") << true << false;
@@ -281,8 +281,8 @@ private Q_SLOTS:
     void refreshFindsWhatIsThere()
     {
         writeFile(m_dir.filePath(QStringLiteral("root/sys/firmware/efi/runtime")), "");
-        fake(m_fakes, QStringLiteral("raye-boot-windows"), 0, "0003");
-        fake(m_fakes, QStringLiteral("raye-restart-to-windows"));
+        fake(m_fakes, QStringLiteral("slate-boot-windows"), 0, "0003");
+        fake(m_fakes, QStringLiteral("slate-restart-to-windows"));
         fake(m_helpers, QStringLiteral("bootmenu"), 0, "recordfail");
         fake(m_helpers, QStringLiteral("reset-settings"), 0, "pending undo\nundo 20261031142200 12");
         Recovery recovery;
@@ -296,7 +296,7 @@ private Q_SLOTS:
         QVERIFY(recovery.undoAvailable());
         QVERIFY(!recovery.undoDate().isEmpty());
         QVERIFY(!recovery.goBackAvailable());
-        QVERIFY(calls().contains(QLatin1String("raye-boot-windows --check")));
+        QVERIFY(calls().contains(QLatin1String("slate-boot-windows --check")));
         QVERIFY(calls().contains(QLatin1String("bootmenu --check")));
         // looking needs no password
         QVERIFY(!calls().contains(QLatin1String("pkexec")));
@@ -304,8 +304,8 @@ private Q_SLOTS:
 
     void noWindowsNoCard()
     {
-        fake(m_fakes, QStringLiteral("raye-boot-windows"), 1);
-        fake(m_fakes, QStringLiteral("raye-restart-to-windows"));
+        fake(m_fakes, QStringLiteral("slate-boot-windows"), 1);
+        fake(m_fakes, QStringLiteral("slate-restart-to-windows"));
         fake(m_helpers, QStringLiteral("bootmenu"), 3);
         fake(m_helpers, QStringLiteral("reset-settings"), 0, "pending none");
         QFile::remove(m_dir.filePath(QStringLiteral("root/sys/firmware/efi/runtime")));
@@ -313,7 +313,7 @@ private Q_SLOTS:
         Recovery recovery;
         wire(recovery);
         recovery.refresh();
-        QTRY_VERIFY(calls().contains(QLatin1String("raye-boot-windows --check")));
+        QTRY_VERIFY(calls().contains(QLatin1String("slate-boot-windows --check")));
         QTRY_VERIFY(calls().contains(QLatin1String("bootmenu --check")));
         QTest::qWait(50);
         QVERIFY(!recovery.windowsAvailable());
@@ -324,8 +324,8 @@ private Q_SLOTS:
 
     void restartToWindows()
     {
-        fake(m_fakes, QStringLiteral("raye-boot-windows"), 0, "0003");
-        fake(m_fakes, QStringLiteral("raye-restart-to-windows"));
+        fake(m_fakes, QStringLiteral("slate-boot-windows"), 0, "0003");
+        fake(m_fakes, QStringLiteral("slate-restart-to-windows"));
         fake(m_helpers, QStringLiteral("bootmenu"), 3);
         fake(m_helpers, QStringLiteral("reset-settings"), 0, "pending none");
         Recovery recovery;
@@ -335,7 +335,7 @@ private Q_SLOTS:
         QSignalSpy leaving(&recovery, &Recovery::leaving);
         recovery.restartToWindows();
         QTRY_COMPARE(leaving.size(), 1);
-        QVERIFY(calls().contains(QLatin1String("raye-restart-to-windows")));
+        QVERIFY(calls().contains(QLatin1String("slate-restart-to-windows")));
     }
 
     void repairRunsThroughPkexec()
@@ -574,9 +574,9 @@ private Q_SLOTS:
         const QString grub = m_dir.filePath(QStringLiteral("grub"));
         const QString bin = m_dir.filePath(QStringLiteral("bootbin"));
         fake(bin, QStringLiteral("grub-editenv"));
-        const QStringList env{QStringLiteral("RAYE_GRUB_DIR=") + grub};
+        const QStringList env{QStringLiteral("SLATE_GRUB_DIR=") + grub};
 
-        // Raye's entries read menu_show_once
+        // Slate's entries read menu_show_once
         writeFile(grub + QStringLiteral("/grub.cfg"), "if [ \"${menu_show_once}\" ]; then\n  set timeout_style=menu\nfi\n");
         Result r = runHelper(QStringLiteral("bootmenu"), {QStringLiteral("--check")}, bin, env);
         QCOMPARE(r.code, 0);
@@ -604,7 +604,7 @@ private Q_SLOTS:
         r = runHelper(QStringLiteral("bootmenu"), {}, bin, env);
         QCOMPARE(r.code, 3);
         QVERIFY(calls().isEmpty());
-        writeFile(grub + QStringLiteral("/grub.cfg"), "menuentry 'Raye' {\n}\n");
+        writeFile(grub + QStringLiteral("/grub.cfg"), "menuentry 'Slate' {\n}\n");
         QCOMPARE(runHelper(QStringLiteral("bootmenu"), {}, bin, env).code, 3);
 
         // nothing else is accepted, and under pkexec the test folder is ignored
@@ -621,7 +621,7 @@ private Q_SLOTS:
     {
         const QString bin = m_dir.filePath(QStringLiteral("repairbin"));
         const QString log = m_dir.filePath(QStringLiteral("repair.log"));
-        const QStringList env{QStringLiteral("RAYE_REPAIR_LOG=") + log};
+        const QStringList env{QStringLiteral("SLATE_REPAIR_LOG=") + log};
         // debsums: one changed file of bash, one missing file of libfoo1, one
         // of a package installed by hand, one diverted file
         writeFile(bin + QStringLiteral("/debsums"),
@@ -635,7 +635,7 @@ private Q_SLOTS:
 "    case \"$2\" in\n"
 "    /usr/bin/bash) echo \"bash: /usr/bin/bash\" ;;\n"
 "    /opt/local/thing) echo \"handmade: /opt/local/thing\" ;;\n"
-"    /usr/sbin/diverted) echo \"diversion by raye-system from: /usr/sbin/diverted\"; echo \"raye-system, coreutils: /usr/sbin/diverted\" ;;\n"
+"    /usr/sbin/diverted) echo \"diversion by slate-system from: /usr/sbin/diverted\"; echo \"slate-system, coreutils: /usr/sbin/diverted\" ;;\n"
 "    esac ;;\n"
 "-W)\n"
 "    name=$4\n"
@@ -670,7 +670,7 @@ private Q_SLOTS:
         QVERIFY2(r.out.contains(QLatin1String("package bash\n")), qPrintable(r.out));
         QVERIFY(r.out.contains(QLatin1String("package libfoo1\n")));
         QVERIFY(r.out.contains(QLatin1String("package coreutils\n")));
-        QVERIFY(r.out.contains(QLatin1String("package raye-system\n")));
+        QVERIFY(r.out.contains(QLatin1String("package slate-system\n")));
         QVERIFY2(!r.out.contains(QLatin1String("handmade")), qPrintable(r.out));
         QVERIFY(!r.out.contains(QLatin1String("diversion")));
         QVERIFY(r.out.contains(QLatin1String("found 4\n")));
@@ -728,7 +728,7 @@ private Q_SLOTS:
         const QString root = m_dir.filePath(QStringLiteral("snaproot"));
         const QString top = m_dir.filePath(QStringLiteral("snaptop"));
         const QString list = m_dir.filePath(QStringLiteral("subvolumes"));
-        const QStringList env{QStringLiteral("RAYE_GO_BACK_ROOT=") + root, QStringLiteral("RAYE_GO_BACK_TOP=") + top,
+        const QStringList env{QStringLiteral("SLATE_GO_BACK_ROOT=") + root, QStringLiteral("SLATE_GO_BACK_TOP=") + top,
                               QStringLiteral("FAKE_LIST=") + list};
         writeFile(bin + QStringLiteral("/findmnt"), "#!/bin/sh\n"
 "case \"$2\" in\n"
@@ -752,8 +752,8 @@ private Q_SLOTS:
         writeFile(root + QStringLiteral("/etc/fstab"), "UUID=1 / btrfs subvol=/@,defaults 0 1\n");
         writeFile(root + QStringLiteral("/etc/snapper/configs/root"), "SUBVOLUME=\"/\"\n");
         writeFile(root + QStringLiteral("/proc/cmdline"), "BOOT_IMAGE=/vmlinuz root=UUID=1 rootflags=subvol=@ quiet\n");
-        writeFile(root + QStringLiteral("/boot/vmlinuz-6.20.0-1-raye"), "kernel");
-        writeFile(root + QStringLiteral("/usr/lib/modules/6.20.0-1-raye/modules.dep"), "new modules");
+        writeFile(root + QStringLiteral("/boot/vmlinuz-6.20.0-1-slate"), "kernel");
+        writeFile(root + QStringLiteral("/usr/lib/modules/6.20.0-1-slate/modules.dep"), "new modules");
         // the volume: today's system, its snapshots, a nested subvolume, an older swap
         writeFile(top + QStringLiteral("/@/etc/version"), "today");
         writeFile(top + QStringLiteral("/@/.snapshots/5/snapshot/etc/version"), "before");
@@ -761,7 +761,7 @@ private Q_SLOTS:
         QDir().mkpath(top + QStringLiteral("/@/.snapshots/5/snapshot/.snapshots"));
         QDir().mkpath(top + QStringLiteral("/@/.snapshots/5/snapshot/var/lib/machines"));
         writeFile(top + QStringLiteral("/@/var/lib/machines/box/file"), "container");
-        writeFile(top + QStringLiteral("/@.raye-before-20200101-000000/etc/version"), "ancient");
+        writeFile(top + QStringLiteral("/@.slate-before-20200101-000000/etc/version"), "ancient");
         writeFile(list, "ID 260 gen 5 top level 256 path @/.snapshots\n"
                         "ID 261 gen 5 top level 260 path @/.snapshots/5/snapshot\n"
                         "ID 262 gen 5 top level 256 path @/var/lib/machines\n");
@@ -777,7 +777,7 @@ private Q_SLOTS:
         r = runHelper(QStringLiteral("snapshot-restore"), {QStringLiteral("create"), QStringLiteral("Before the new driver")}, bin, env);
         QCOMPARE(r.code, 0);
         QCOMPARE(r.out.trimmed(), QStringLiteral("done 12"));
-        QVERIFY2(calls().contains(QLatin1String("-d Before the new driver -u important=yes,raye=manual")), qPrintable(calls()));
+        QVERIFY2(calls().contains(QLatin1String("-d Before the new driver -u important=yes,slate=manual")), qPrintable(calls()));
         clearCalls();
         for (const QStringList &bad : {QStringList{QStringLiteral("create")}, QStringList{QStringLiteral("create"), QString()},
                                        QStringList{QStringLiteral("create"), QString(61, QLatin1Char('x'))},
@@ -803,11 +803,11 @@ private Q_SLOTS:
         QCOMPARE(r.out.trimmed(), QStringLiteral("error no-snapshot"));
         QCOMPARE(readFile(top + QStringLiteral("/@/etc/version")), QByteArray("today"));
 
-        // Raye Update's "before" point: taken with the install already armed
+        // Slate Update's "before" point: taken with the install already armed
         const QString snap5 = top + QStringLiteral("/@/.snapshots/5/snapshot");
-        QVERIFY(QFile::link(QStringLiteral("/var/lib/raye-update/offline"), snap5 + QStringLiteral("/system-update")));
-        writeFile(snap5 + QStringLiteral("/var/lib/raye-update/offline"), "5df3332586f4\n");
-        writeFile(snap5 + QStringLiteral("/var/lib/raye-update/state.json"),
+        QVERIFY(QFile::link(QStringLiteral("/var/lib/slate-update/offline"), snap5 + QStringLiteral("/system-update")));
+        writeFile(snap5 + QStringLiteral("/var/lib/slate-update/offline"), "5df3332586f4\n");
+        writeFile(snap5 + QStringLiteral("/var/lib/slate-update/state.json"),
                   R"({"phase": "installing", "readyId": "5df3332586f4", "armed": {"then": "restart", "at": 0},)"
                   R"( "installAttempts": 1, "autoRestart": true})");
 
@@ -816,9 +816,9 @@ private Q_SLOTS:
         QCOMPARE(r.out.trimmed(), QStringLiteral("done"));
         // the update it was taken before does not install again at the next start
         QVERIFY(!QFileInfo(top + QStringLiteral("/@/system-update")).isSymLink());
-        QVERIFY(!QFileInfo::exists(top + QStringLiteral("/@/var/lib/raye-update/offline")));
+        QVERIFY(!QFileInfo::exists(top + QStringLiteral("/@/var/lib/slate-update/offline")));
         const QJsonObject state =
-            QJsonDocument::fromJson(readFile(top + QStringLiteral("/@/var/lib/raye-update/state.json"))).object();
+            QJsonDocument::fromJson(readFile(top + QStringLiteral("/@/var/lib/slate-update/state.json"))).object();
         QCOMPARE(state.value(QStringLiteral("phase")).toString(), QStringLiteral("idle"));
         QVERIFY(state.value(QStringLiteral("armed")).isNull());
         QCOMPARE(state.value(QStringLiteral("readyId")).toString(), QString());
@@ -829,12 +829,12 @@ private Q_SLOTS:
         QCOMPARE(readFile(top + QStringLiteral("/@/.snapshots/5/info.xml")), QByteArray("<snapshot/>"));
         QCOMPARE(readFile(top + QStringLiteral("/@/var/lib/machines/box/file")), QByteArray("container"));
         // the kernel in /boot keeps its modules
-        QCOMPARE(readFile(top + QStringLiteral("/@/usr/lib/modules/6.20.0-1-raye/modules.dep")), QByteArray("new modules"));
+        QCOMPARE(readFile(top + QStringLiteral("/@/usr/lib/modules/6.20.0-1-slate/modules.dep")), QByteArray("new modules"));
         // today's system is kept next to it, the older one is gone
-        const QStringList before = QDir(top).entryList({QStringLiteral("@.raye-before-*")}, QDir::Dirs);
+        const QStringList before = QDir(top).entryList({QStringLiteral("@.slate-before-*")}, QDir::Dirs);
         QCOMPARE(before.size(), 1);
         QCOMPARE(readFile(top + QLatin1Char('/') + before.first() + QStringLiteral("/etc/version")), QByteArray("today"));
-        QVERIFY(!QFileInfo::exists(top + QStringLiteral("/@.raye-new")));
+        QVERIFY(!QFileInfo::exists(top + QStringLiteral("/@.slate-new")));
 
         // an offline update armed by another tool is left to it
         QVERIFY(QFile::remove(snap5 + QStringLiteral("/system-update")));

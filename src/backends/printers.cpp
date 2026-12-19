@@ -12,7 +12,7 @@ const QString testPage = QStringLiteral("/usr/share/cups/data/default-testpage.p
 }
 
 PrinterList::PrinterList(QObject *parent)
-    : PrinterList(QStringList{QStringLiteral("pkexec"), QStringLiteral(RAYE_LIBEXECDIR "/printing")}, parent)
+    : PrinterList(QStringList{QStringLiteral("pkexec"), QStringLiteral(SLATE_LIBEXECDIR "/printing")}, parent)
 {
 }
 
@@ -157,7 +157,7 @@ void PrinterList::openScanApp(const QString &device)
     QStringList arguments;
     if (!device.isEmpty())
         arguments << QStringLiteral("--device") << device;
-    if (!QProcess::startDetached(QStringLiteral("raye-scan"), arguments)) {
+    if (!QProcess::startDetached(QStringLiteral("slate-scan"), arguments)) {
         m_error = i18nc("@info", "The Scan app could not be opened.");
         Q_EMIT changed();
     }

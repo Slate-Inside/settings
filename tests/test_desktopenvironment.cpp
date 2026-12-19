@@ -73,11 +73,11 @@ class TestDesktopEnvironment : public QObject
     Q_OBJECT
 
     QTemporaryDir m_dir;
-    // what the fake package manager was asked: "install raye-hyprland"
+    // what the fake package manager was asked: "install slate-hyprland"
     QStringList m_packageCalls;
     bool m_packagesWork = true;
     // what the fake app list says is open, and the sessions left
-    QStringList m_openIds{QStringLiteral("org.kde.kate"), QStringLiteral("org.raye.settings"), QStringLiteral("bad/id")};
+    QStringList m_openIds{QStringLiteral("org.kde.kate"), QStringLiteral("org.slate.settings"), QStringLiteral("bad/id")};
     QStringList m_left;
 
     QString path(const QString &name) const { return m_dir.filePath(name); }
@@ -115,8 +115,8 @@ class TestDesktopEnvironment : public QObject
             progress(40);
             if (m_packagesWork) {
                 for (const QString &name : names) {
-                    const QString file = name == QLatin1String("raye-hyprland") ? QStringLiteral("raye-hyprland.desktop")
-                                       : name == QLatin1String("raye-plasma-standard") ? QStringLiteral("raye-plasma-standard.desktop")
+                    const QString file = name == QLatin1String("slate-hyprland") ? QStringLiteral("slate-hyprland.desktop")
+                                       : name == QLatin1String("slate-plasma-standard") ? QStringLiteral("slate-plasma-standard.desktop")
                                                                                        : QStringLiteral("plasma.desktop");
                     if (operation == QLatin1String("install"))
                         touch(file);
@@ -131,7 +131,7 @@ class TestDesktopEnvironment : public QObject
     std::unique_ptr<DesktopEnvironment> make(const QString &xdgCurrentDesktop, const QString &session = QStringLiteral("2"))
     {
         return std::make_unique<DesktopEnvironment>(
-            sessions(), QStringList{path(QStringLiteral("helper"))}, xdgCurrentDesktop, session, QStringLiteral("raye-settingsrc"),
+            sessions(), QStringList{path(QStringLiteral("helper"))}, xdgCurrentDesktop, session, QStringLiteral("slate-settingsrc"),
             fakePackages(),
             [this](const QString &, std::function<void(const QStringList &)> done) {
                 QTimer::singleShot(0, [this, done] { done(m_openIds); });
@@ -170,7 +170,7 @@ class TestDesktopEnvironment : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         qputenv("XDG_CONFIG_HOME", path(QStringLiteral("config")).toUtf8());
         qputenv("HOME", path(QStringLiteral("home")).toUtf8());
@@ -190,7 +190,7 @@ private Q_SLOTS:
         QDir(sessions()).removeRecursively();
         QDir().mkpath(path(QStringLiteral("config")));
         QFile::remove(path(QStringLiteral("calls")));
-        KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"))->reparseConfiguration();
+        KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"))->reparseConfiguration();
         m_packageCalls.clear();
         m_packagesWork = true;
         m_left.clear();
@@ -206,10 +206,10 @@ private Q_SLOTS:
         QCOMPARE(DesktopEnvironment::desktopOf(QString()), QString());
         // KDE Plasma (standard) is Plasma too: its session says so
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("KDE"), QStringLiteral("standard")), QStringLiteral("plasma-standard"));
-        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("KDE"), QStringLiteral("raye")), QStringLiteral("plasma"));
+        QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("KDE"), QStringLiteral("slate")), QStringLiteral("plasma"));
         QCOMPARE(DesktopEnvironment::desktopOf(QStringLiteral("Hyprland"), QStringLiteral("standard")), QStringLiteral("hyprland"));
         // the session file's DesktopNames, as the theme ships it
-        QFile session(QStringLiteral(SOURCE_DIR "/../theme/hyprland/session/raye-hyprland.desktop"));
+        QFile session(QStringLiteral(SOURCE_DIR "/../theme/hyprland/session/slate-hyprland.desktop"));
         if (session.open(QIODevice::ReadOnly))
             QVERIFY(session.readAll().contains("DesktopNames=Hyprland"));
     }
@@ -251,7 +251,7 @@ private Q_SLOTS:
     void choosingAnInstalledDesktopRunsTheHelperOnly()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         auto d = make(QStringLiteral("KDE"));
         QSignalSpy done(d.get(), &DesktopEnvironment::finished);
         QVERIFY(d->choose(QStringLiteral("hyprland")));
@@ -283,7 +283,7 @@ private Q_SLOTS:
         QVERIFY(done.wait());
         QCOMPARE(done.first().at(0).toString(), QStringLiteral("install"));
         QVERIFY(done.wait());
-        QCOMPARE(m_packageCalls, QStringList{QStringLiteral("install raye-hyprland")});
+        QCOMPARE(m_packageCalls, QStringList{QStringLiteral("install slate-hyprland")});
         QCOMPARE(calls(), QStringList{QStringLiteral("set hyprland")});
         QVERIFY(d->hyprlandInstalled());
         QCOMPARE(d->next(), QStringLiteral("hyprland"));
@@ -309,7 +309,7 @@ private Q_SLOTS:
     void aClosedPasswordBoxIsNotAnError()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         writeHelper(126);
         auto d = make(QStringLiteral("KDE"));
         QSignalSpy done(d.get(), &DesktopEnvironment::finished);
@@ -325,14 +325,14 @@ private Q_SLOTS:
     void aChoiceIsForgottenInTheNextSession()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         {
             auto d = make(QStringLiteral("KDE"), QStringLiteral("2"));
             QSignalSpy done(d.get(), &DesktopEnvironment::finished);
             d->choose(QStringLiteral("hyprland"));
             QVERIFY(done.wait());
         }
-        KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"))->reparseConfiguration();
+        KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"))->reparseConfiguration();
         auto same = make(QStringLiteral("KDE"), QStringLiteral("2"));
         QCOMPARE(same->next(), QStringLiteral("hyprland"));
         auto later = make(QStringLiteral("KDE"), QStringLiteral("3"));
@@ -343,7 +343,7 @@ private Q_SLOTS:
     void hyprlandIsRemovedOnlyWhenItIsNotInUse()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         auto inHyprland = make(QStringLiteral("Hyprland"));
         QVERIFY(!inHyprland->canRemoveHyprland());
         QVERIFY(!inHyprland->removeHyprland());
@@ -354,7 +354,7 @@ private Q_SLOTS:
         QVERIFY(d->removeHyprland());
         QCOMPARE(d->busy(), QStringLiteral("removing"));
         QVERIFY(done.wait());
-        QCOMPARE(m_packageCalls, QStringList{QStringLiteral("remove raye-hyprland")});
+        QCOMPARE(m_packageCalls, QStringList{QStringLiteral("remove slate-hyprland")});
         QVERIFY(done.first().at(2).toBool());
         QVERIFY(!d->hyprlandInstalled());
         QVERIFY(d->plasmaInstalled());
@@ -365,11 +365,11 @@ private Q_SLOTS:
         touch(QStringLiteral("plasma.desktop"));
         auto d = make(QStringLiteral("KDE"));
         QVERIFY(!d->standardInstalled());
-        QCOMPARE(DesktopEnvironment::packageOf(QStringLiteral("plasma-standard")), QStringLiteral("raye-plasma-standard"));
-        QCOMPARE(DesktopEnvironment::sessionFileOf(QStringLiteral("plasma-standard")), QStringLiteral("raye-plasma-standard.desktop"));
+        QCOMPARE(DesktopEnvironment::packageOf(QStringLiteral("plasma-standard")), QStringLiteral("slate-plasma-standard"));
+        QCOMPARE(DesktopEnvironment::sessionFileOf(QStringLiteral("plasma-standard")), QStringLiteral("slate-plasma-standard.desktop"));
         QCOMPARE(DesktopEnvironment::signOutCommand(QStringLiteral("plasma-standard"), QString()),
                  DesktopEnvironment::signOutCommand(QStringLiteral("plasma"), QString()));
-        touch(QStringLiteral("raye-plasma-standard.desktop"));
+        touch(QStringLiteral("slate-plasma-standard.desktop"));
         d->refresh();
         QVERIFY(d->standardInstalled());
         QVERIFY(d->installed(QStringLiteral("plasma-standard")));
@@ -380,7 +380,7 @@ private Q_SLOTS:
         QSignalSpy done(d.get(), &DesktopEnvironment::finished);
         QVERIFY(d->remove(QStringLiteral("plasma-standard")));
         QVERIFY(done.wait());
-        QCOMPARE(m_packageCalls, QStringList{QStringLiteral("remove raye-plasma-standard")});
+        QCOMPARE(m_packageCalls, QStringList{QStringLiteral("remove slate-plasma-standard")});
         QVERIFY(done.first().at(2).toBool());
         QVERIFY(!d->standardInstalled());
         QVERIFY(d->plasmaInstalled());
@@ -388,10 +388,10 @@ private Q_SLOTS:
 
     void myHyprlandSettingsOpenThroughTheConfigTool()
     {
-        // the button runs raye-hyprland-config open, which makes the file
+        // the button runs slate-hyprland-config open, which makes the file
         // if it is not there and opens it; the guide opens in the handbook
         QCOMPARE(DesktopEnvironment::openHyprlandSettingsCommand(),
-                 (QStringList{QStringLiteral("raye-hyprland-config"), QStringLiteral("open")}));
+                 (QStringList{QStringLiteral("slate-hyprland-config"), QStringLiteral("open")}));
     }
 
     void pagesThatOnlyDriveKWinKnowTheyAreOnHyprland()
@@ -466,7 +466,7 @@ private Q_SLOTS:
     void switchingNowBringsTheSavedPasswords()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         auto d = make(QStringLiteral("KDE"), QStringLiteral("5"));
         QVERIFY(!d->walletAsks());
         QList<QByteArray> kept;
@@ -502,7 +502,7 @@ private Q_SLOTS:
     void switchingNowWritesTheAppsArmsOneSignInAndLeaves()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         auto d = make(QStringLiteral("KDE"), QStringLiteral("5"));
         QVERIFY(d->canSwitchNow());
         QSignalSpy ready(d.get(), &DesktopEnvironment::readyToLeave);
@@ -517,8 +517,8 @@ private Q_SLOTS:
         QVERIFY(list.contains("\napp=org.kde.kate\n"));
         QVERIFY(!list.contains("bad/id"));
         // Settings once, last: it opens again on the Desktop environment page
-        QCOMPARE(list.count("app=org.raye.settings"), 1);
-        QVERIFY(list.endsWith("app=org.raye.settings\n"));
+        QCOMPARE(list.count("app=org.slate.settings"), 1);
+        QVERIFY(list.endsWith("app=org.slate.settings\n"));
         QVERIFY(m_left.isEmpty());
         // the page plays its transition, then leaves
         d->leave();
@@ -538,15 +538,15 @@ private Q_SLOTS:
         QFile helper(QStringLiteral(SOURCE_DIR "/data/libexec/desktop-restore"));
         QVERIFY(helper.open(QIODevice::ReadOnly));
         const QByteArray script = helper.readAll();
-        for (const char *word : {"value to", "value at", "s/^app=//p", "/raye/desktop-switch"})
+        for (const char *word : {"value to", "value at", "s/^app=//p", "/slate/desktop-switch"})
             QVERIFY2(script.contains(word), word);
-        QVERIFY(DesktopEnvironment::restoreFile().endsWith(QLatin1String("/raye/desktop-switch")));
+        QVERIFY(DesktopEnvironment::restoreFile().endsWith(QLatin1String("/slate/desktop-switch")));
     }
 
     void anAppThatStaysOpenTakesTheSwitchBack()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         auto d = make(QStringLiteral("KDE"), QStringLiteral("5"));
         QSignalSpy ready(d.get(), &DesktopEnvironment::readyToLeave);
         QSignalSpy done(d.get(), &DesktopEnvironment::finished);
@@ -566,7 +566,7 @@ private Q_SLOTS:
     void aPCThatCannotSwitchRightAwaySetsTheNextSignIn()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         writeHelper(6);
         auto d = make(QStringLiteral("KDE"), QStringLiteral("5"));
         QSignalSpy unavailable(d.get(), &DesktopEnvironment::switchNowUnavailable);
@@ -583,7 +583,7 @@ private Q_SLOTS:
     void aClosedPasswordBoxOrNoSessionSwitchesNothingNow()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         auto noSession = make(QStringLiteral("KDE"), QString());
         QVERIFY(!noSession->switchNow(QStringLiteral("hyprland")));
         auto other = make(QStringLiteral("GNOME"), QStringLiteral("5"));
@@ -607,7 +607,7 @@ private Q_SLOTS:
         QSignalSpy ready(d.get(), &DesktopEnvironment::readyToLeave);
         QVERIFY(d->install(QStringLiteral("hyprland"), true));
         QVERIFY(ready.wait());
-        QCOMPARE(m_packageCalls, QStringList{QStringLiteral("install raye-hyprland")});
+        QCOMPARE(m_packageCalls, QStringList{QStringLiteral("install slate-hyprland")});
         QCOMPARE(calls(), QStringList{QStringLiteral("switch hyprland 5")});
     }
 
@@ -629,7 +629,7 @@ private Q_SLOTS:
     {
         const QByteArray script = DesktopEnvironment::kwinListScript();
         for (const char *word : {"workspace.windowList()", "desktopFileName", "skipTaskbar", "normalWindow",
-                                 "callDBus(\"org.raye.settings.DesktopSwitch\", \"/DesktopSwitch\", \"org.raye.settings.DesktopSwitch\", \"apps\""})
+                                 "callDBus(\"org.slate.settings.DesktopSwitch\", \"/DesktopSwitch\", \"org.slate.settings.DesktopSwitch\", \"apps\""})
             QVERIFY2(script.contains(word), word);
         touch(QStringLiteral("plasma.desktop"));
         auto d = make(QStringLiteral("KDE"));
@@ -649,7 +649,7 @@ private Q_SLOTS:
         view->setResizeMode(QQuickView::SizeRootObjectToView);
         view->resize(1120, 900);
         view->setInitialProperties({{QStringLiteral("desktops"), QVariant::fromValue(d.get())}});
-        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/DesktopEnvironmentPage.qml")));
+        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/personalization/DesktopEnvironmentPage.qml")));
         QCOMPARE(view->status(), QQuickView::Ready);
         view->show();
         QVERIFY(QTest::qWaitForWindowExposed(view.get()));
@@ -707,7 +707,7 @@ private Q_SLOTS:
             QCOMPARE(w->screen(), QGuiApplication::screens().at(overlays.indexOf(w)));
             QCOMPARE(w->size(), w->screen()->size());
         }
-        QCOMPARE(transition->property("backdropColor").value<QColor>(), QColor(QStringLiteral("#0e0a17")));
+        QCOMPARE(transition->property("backdropColor").value<QColor>(), QColor(QStringLiteral("#0c0c0c")));
         QTRY_COMPARE_WITH_TIMEOUT(m_left, QStringList{QStringLiteral("plasma")}, 5000);
         QCOMPARE(calls(), QStringList{QStringLiteral("switch hyprland 5")});
         QVERIFY(root->findChildren<QObject *>(QStringLiteral("installDialog")).isEmpty());
@@ -718,7 +718,7 @@ private Q_SLOTS:
     void thePageAsksThePasswordInlineWhenAWalletComesAlong()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         auto d = make(QStringLiteral("KDE"), QStringLiteral("5"));
         QList<QByteArray> kept;
         d->setWallet(makeWallet(), fakeChkpwd(), [&kept](const QByteArray &key, std::function<void(bool)> done) {
@@ -730,7 +730,7 @@ private Q_SLOTS:
         view->setResizeMode(QQuickView::SizeRootObjectToView);
         view->resize(1120, 900);
         view->setInitialProperties({{QStringLiteral("desktops"), QVariant::fromValue(d.get())}});
-        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/DesktopEnvironmentPage.qml")));
+        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/personalization/DesktopEnvironmentPage.qml")));
         QCOMPARE(view->status(), QQuickView::Ready);
         view->show();
         QVERIFY(QTest::qWaitForWindowExposed(view.get()));
@@ -768,7 +768,7 @@ private Q_SLOTS:
     void laterSetsTheNextSignInAndOffersToSignOut()
     {
         touch(QStringLiteral("plasma.desktop"));
-        touch(QStringLiteral("raye-hyprland.desktop"));
+        touch(QStringLiteral("slate-hyprland.desktop"));
         auto d = make(QStringLiteral("KDE"), QStringLiteral("5"));
         qmlWarnings.clear();
         qInstallMessageHandler(collect);
@@ -777,7 +777,7 @@ private Q_SLOTS:
         view->setResizeMode(QQuickView::SizeRootObjectToView);
         view->resize(1120, 900);
         view->setInitialProperties({{QStringLiteral("desktops"), QVariant::fromValue(d.get())}});
-        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/DesktopEnvironmentPage.qml")));
+        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/personalization/DesktopEnvironmentPage.qml")));
         QCOMPARE(view->status(), QQuickView::Ready);
         view->show();
         QVERIFY(QTest::qWaitForWindowExposed(view.get()));

@@ -5,7 +5,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 import "networktext.js" as Net
 
 Rectangle {
@@ -21,7 +21,7 @@ Rectangle {
     Accessible.role: Accessible.Grouping
     Accessible.name: (network.connected ? network.primaryName + ", " : "") + network.statusText
 
-    // the glow behind the glyph, Raye's mark on every banner
+    // the glow behind the glyph, Slate's mark on every banner
     Item {
         x: banner.LayoutMirroring.enabled ? banner.width - width - Theme.s6 : Theme.s6
         anchors.verticalCenter: parent.verticalCenter

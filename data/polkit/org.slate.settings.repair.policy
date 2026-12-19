@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SlateOS</vendor>
+  <action id="org.slate.settings.repair">
+    <description>Repair Slate</description>
+    <description xml:lang="fr">Réparer Slate</description>
+    <description xml:lang="es">Reparar Slate</description>
+    <description xml:lang="de">Slate reparieren</description>
+    <description xml:lang="pt_BR">Reparar o Slate</description>
+    <description xml:lang="it">Ripara Slate</description>
+    <description xml:lang="ru">Восстановить Slate</description>
+    <description xml:lang="uk">Відновити Slate</description>
+    <message>Repairing Slate's system files needs root access</message>
+    <message xml:lang="fr">La réparation des fichiers système de Slate demande l'accès root</message>
+    <message xml:lang="es">Para reparar los archivos del sistema de Slate se necesita acceso root</message>
+    <message xml:lang="de">Zum Reparieren der Systemdateien von Slate ist Root-Zugriff erforderlich</message>
+    <message xml:lang="pt_BR">Reparar os arquivos do sistema do Slate exige acesso root</message>
+    <message xml:lang="it">Per riparare i file di sistema di Slate serve l'accesso root</message>
+    <message xml:lang="ru">Для восстановления системных файлов Slate требуются права root</message>
+    <message xml:lang="uk">Для відновлення системних файлів Slate потрібні права root</message>
+    <!-- the user's own password if they are a sudo user, asked once for a few minutes -->
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/slate-settings/repair</annotate>
+  </action>
+</policyconfig>

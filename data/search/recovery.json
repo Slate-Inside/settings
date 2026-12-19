@@ -42,13 +42,13 @@
     },
     {
         "id": "system/recovery#repair",
-        "label": "Repair Raye",
-        "label_fr": "Réparer Raye",
-        "label_es": "Reparar Raye",
-        "label_de": "Raye reparieren",
-        "label_pt": "Reparar o Raye",
-        "label_it": "Ripara Raye",
-        "label_uk": "Відновити Raye",
+        "label": "Repair Slate",
+        "label_fr": "Réparer Slate",
+        "label_es": "Reparar Slate",
+        "label_de": "Slate reparieren",
+        "label_pt": "Reparar o Slate",
+        "label_it": "Ripara Slate",
+        "label_uk": "Відновити Slate",
         "keywords": [
             "reinstall system files",
             "fix system",
@@ -161,13 +161,13 @@
         "label_it": "Rimuovi tutto e reinstalla",
         "label_uk": "Видалити все та перевстановити",
         "keywords": [
-            "reinstall raye",
+            "reinstall slate",
             "start over",
             "clean install",
             "usb stick"
         ],
         "keywords_fr": [
-            "réinstaller raye",
+            "réinstaller slate",
             "repartir de zéro",
             "installation propre",
             "clé usb"

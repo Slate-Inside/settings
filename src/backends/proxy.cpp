@@ -130,7 +130,7 @@ QString environment(const ProxyConfig &config)
     if (!config.useManual || config.host.isEmpty())
         return {};
     const QString address = QStringLiteral("http://") + hostForUrl(config.host) + QLatin1Char(':') + QString::number(config.port);
-    QString text = QStringLiteral("# Written by Raye Settings (Network & internet > Proxy)\n");
+    QString text = QStringLiteral("# Written by Slate Settings (Network & internet > Proxy)\n");
     for (const char *name : {"http_proxy", "https_proxy", "ftp_proxy"}) {
         text += QString::fromLatin1(name) + QLatin1Char('=') + address + QLatin1Char('\n');
         text += QString::fromLatin1(name).toUpper() + QLatin1Char('=') + address + QLatin1Char('\n');
@@ -192,7 +192,7 @@ ProxySettings::ProxySettings(QObject *parent)
 {
     const QString config = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
     m_kioFile = config + QStringLiteral("/kioslaverc");
-    m_envFile = config + QStringLiteral("/environment.d/90-raye-proxy.conf");
+    m_envFile = config + QStringLiteral("/environment.d/90-slate-proxy.conf");
     load();
 }
 
@@ -227,7 +227,7 @@ QString ProxySettings::apply(const ProxyConfig &config)
     for (auto it = entries.cbegin(); it != entries.cend(); ++it)
         group.writeEntry(it.key(), it.value());
     if (!file.sync())
-        return i18nc("@info", "Raye couldn't save the proxy settings.");
+        return i18nc("@info", "Slate couldn't save the proxy settings.");
 
     const QString environment = ProxyText::environment(config);
     if (environment.isEmpty()) {
@@ -236,7 +236,7 @@ QString ProxySettings::apply(const ProxyConfig &config)
         QDir().mkpath(QFileInfo(m_envFile).absolutePath());
         QSaveFile save(m_envFile);
         if (!save.open(QIODevice::WriteOnly) || save.write(environment.toUtf8()) < 0 || !save.commit())
-            return i18nc("@info", "Raye couldn't save the proxy settings.");
+            return i18nc("@info", "Slate couldn't save the proxy settings.");
     }
 
     // KDE apps that are running read their proxy again

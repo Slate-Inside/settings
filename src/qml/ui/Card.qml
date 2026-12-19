@@ -7,7 +7,7 @@
 // SliderCard and InfoCard are this card with their control in place.
 //
 //   Card {
-//       iconName: "org.raye.settings-display"
+//       iconName: "org.slate.settings-display"
 //       title: i18n("Brightness")
 //       description: i18n("Change the brightness of the built-in display")
 //       searchId: "brightness"
@@ -23,7 +23,7 @@ T.AbstractButton {
 
     property string title
     property string description
-    // a Raye glyph name, with the icon theme's name as the fallback
+    // a Slate glyph name, with the icon theme's name as the fallback
     property string iconName
     property string iconFallback
     property url iconSource

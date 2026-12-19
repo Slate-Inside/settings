@@ -4,7 +4,7 @@
 // Shown only when the computer has two.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -49,7 +49,7 @@ PageScaffold {
                 title: row.model.name
                 iconName: row.model.iconName
                 iconFallback: "application-x-executable"
-                model: [{ text: i18nc("@item graphics card choice", "Let Raye decide"), value: false },
+                model: [{ text: i18nc("@item graphics card choice", "Let Slate decide"), value: false },
                         { text: i18nc("@item graphics card choice", "High performance"), value: true }]
                 textRole: "text"
                 valueRole: "value"
@@ -62,7 +62,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: apps.count === 0
-        iconName: "org.raye.settings-graphics"
+        iconName: "org.slate.settings-graphics"
         title: i18n("No apps found")
     }
 
@@ -74,7 +74,7 @@ PageScaffold {
         title: i18n("NVIDIA Control Panel")
         description: i18n("Settings of your NVIDIA graphics card, from NVIDIA")
         iconName: "nvidia-settings"
-        iconFallback: "org.raye.settings-graphics"
+        iconFallback: "org.slate.settings-graphics"
         onClicked: apps.openNvidiaPanel()
     }
 }

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Everything the search of Raye Settings can find, and the ranking.
+// Everything the search of Slate Settings can find, and the ranking.
 //
 // The index is made of:
 // - Home, every category and every page of layout.json (name, summary);
 // - every row a page tells about in data/search/<page>.json, one file
-//   per page package, installed in /usr/share/raye-settings/search:
+//   per page package, installed in /usr/share/slate-settings/search:
 //
 //     {"version": 1, "entries": [
 //       {"id": "system/display#night-light", "label": "Night light",
@@ -109,8 +109,8 @@ public:
     void setAvailability(std::function<bool(const QString &requirement)> available);
 
     // The index of the installed Settings, built on first use: the layout
-    // (RAYE_SETTINGS_LAYOUT or /usr/share/raye-settings/layout.json), the
-    // fragments (RAYE_SETTINGS_SEARCH_DIR or .../raye-settings/search),
+    // (SLATE_SETTINGS_LAYOUT or /usr/share/slate-settings/layout.json), the
+    // fragments (SLATE_SETTINGS_SEARCH_DIR or .../slate-settings/search),
     // the module keywords, the session's language and its hardware.
     static SearchIndex *shared();
     // Reads what shared() reads. Files in the home folder never stand in

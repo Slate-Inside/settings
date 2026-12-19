@@ -14,7 +14,7 @@ class PhoneLink : public QObject
     Q_OBJECT
     QML_ELEMENT
     Q_PROPERTY(bool available READ available NOTIFY changed)
-    // the phone service is on this PC (it ships with Raye) and is being
+    // the phone service is on this PC (it ships with Slate) and is being
     // started because it wasn't running
     Q_PROPERTY(bool installed READ installed CONSTANT)
     Q_PROPERTY(bool starting READ starting NOTIFY changed)

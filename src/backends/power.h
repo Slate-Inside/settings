@@ -17,10 +17,10 @@
 //   shows the one number.
 // - Energy saver turning on by itself at a battery level is done by the
 //   session's energy saver service; its settings are here, in
-//   raye-settingsrc [EnergySaver] TurnOnAt (percent, 0 = never) and
+//   slate-settingsrc [EnergySaver] TurnOnAt (percent, 0 = never) and
 //   LowerBrightness.
-// - Sleep turned off on a PC where it does not wake up: Raye's sleep guard
-//   (raye-base) keeps its state in /var/lib/raye/sleep-guard/state.json,
+// - Sleep turned off on a PC where it does not wake up: Slate's sleep guard
+//   (slate-base) keeps its state in /var/lib/slate/sleep-guard/state.json,
 //   readable by anyone; "Turn sleep back on" runs its "enable" through
 //   pkexec. While sleep is off, the lid's default is to turn the screen
 //   off (the power daemon's own rule when the PC cannot sleep) and Sleep
@@ -79,7 +79,7 @@ class PowerSettings : public QObject
     Q_PROPERTY(int buttonBattery READ buttonBattery WRITE setButtonBattery NOTIFY timeoutsChanged)
     Q_PROPERTY(bool canHibernate READ canHibernate NOTIFY batteryChanged)
 
-    // sleep turned off on this PC by Raye's sleep guard
+    // sleep turned off on this PC by Slate's sleep guard
     Q_PROPERTY(bool sleepOff READ sleepOff NOTIFY sleepGuardChanged)
     // "failed" (it did not wake up twice) or "model" (a PC known not to)
     Q_PROPERTY(QString sleepOffReason READ sleepOffReason NOTIFY sleepGuardChanged)
@@ -211,7 +211,7 @@ private:
     QDBusConnection m_bus;
     QString m_root;
     KSharedConfigPtr m_config; // powerdevilrc
-    KSharedConfigPtr m_own;    // raye-settingsrc
+    KSharedConfigPtr m_own;    // slate-settingsrc
     bool m_isVM = false;
 
     bool m_hasBattery = false;

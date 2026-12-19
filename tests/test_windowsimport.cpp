@@ -72,7 +72,7 @@ class TestWindowsImport : public QObject
                                                     "EOF\n"
                                                     "  exit 0\n"
                                                     "fi\n"
-                                                    "RAYE_WINDOWS_IMPORT_AS_ROOT=1 exec python3 -I " SOURCE_DIR
+                                                    "SLATE_WINDOWS_IMPORT_AS_ROOT=1 exec python3 -I " SOURCE_DIR
                                                     "/data/libexec/windows-import \"$@\"\n");
         write(path(QStringLiteral("bin/windows-import")), helper, true);
         write(path(QStringLiteral("bin/pkexec")),
@@ -108,15 +108,15 @@ private Q_SLOTS:
     void initTestCase()
     {
         QStandardPaths::setTestModeEnabled(true);
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_tmp.isValid());
         makeDrive();
     }
 
     void holdLines()
     {
-        QCOMPARE(parseHoldLine("mounted /run/raye-windows-import/1000/sda3\n"),
-                 qMakePair(QStringLiteral("mounted"), QStringLiteral("/run/raye-windows-import/1000/sda3")));
+        QCOMPARE(parseHoldLine("mounted /run/slate-windows-import/1000/sda3\n"),
+                 qMakePair(QStringLiteral("mounted"), QStringLiteral("/run/slate-windows-import/1000/sda3")));
         QCOMPARE(parseHoldLine("refused hibernated\n").second, QStringLiteral("hibernated"));
         QCOMPARE(parseHoldLine("warning dirty").first, QStringLiteral("warning"));
         QVERIFY(parseHoldLine("mounted").first.isEmpty());
@@ -164,7 +164,7 @@ private Q_SLOTS:
         QCOMPARE(secondsLeft(1000, 1000, 10000), 0);
     }
 
-    void firstSignInAsksOnlyAboutWindowsNextToRaye()
+    void firstSignInAsksOnlyAboutWindowsNextToSlate()
     {
         auto volume = [](bool windows, const char *state) {
             return QVariantMap{{QStringLiteral("windows"), windows}, {QStringLiteral("state"), QLatin1String(state)}};
@@ -245,7 +245,7 @@ private Q_SLOTS:
 
     void aStoppedCopyPicksUp()
     {
-        const QString state = path(QStringLiteral("state/raye-settings/windows-import"));
+        const QString state = path(QStringLiteral("state/slate-settings/windows-import"));
         {
             WindowsImport transfer;
             setUp(transfer);

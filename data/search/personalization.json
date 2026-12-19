@@ -33,13 +33,13 @@
             "keywords": [
                 "back to kde",
                 "back to plasma",
-                "raye desktop",
+                "slate desktop",
                 "plasma session"
             ],
             "keywords_fr": [
                 "revenir à kde",
                 "revenir à plasma",
-                "bureau raye",
+                "bureau slate",
                 "session plasma"
             ]
         },
@@ -79,12 +79,12 @@
                 "kde default",
                 "plain kde",
                 "vanilla plasma",
-                "kde without raye"
+                "kde without slate"
             ],
             "keywords_fr": [
                 "kde normal",
                 "kde par défaut",
-                "plasma sans raye"
+                "plasma sans slate"
             ]
         },
         {
@@ -184,11 +184,11 @@
             "label_uk": "Останні зображення",
             "keywords": [
                 "recent wallpapers",
-                "raye wallpaper"
+                "slate wallpaper"
             ],
             "keywords_fr": [
                 "fonds d'écran récents",
-                "fond d'écran raye"
+                "fond d'écran slate"
             ]
         },
         {
@@ -411,8 +411,8 @@
                 "light theme",
                 "night",
                 "day",
-                "raye night",
-                "raye day"
+                "slate night",
+                "slate day"
             ],
             "keywords_fr": [
                 "mode sombre",
@@ -421,8 +421,8 @@
                 "thème clair",
                 "nuit",
                 "jour",
-                "raye nuit",
-                "raye jour"
+                "slate nuit",
+                "slate jour"
             ]
         },
         {
@@ -503,15 +503,15 @@
             "label_it": "Cambia tema",
             "label_uk": "Змінити тему",
             "keywords": [
-                "raye night",
-                "raye day",
+                "slate night",
+                "slate day",
                 "look and feel",
                 "global theme",
                 "desktop theme"
             ],
             "keywords_fr": [
-                "raye nuit",
-                "raye jour",
+                "slate nuit",
+                "slate jour",
                 "apparence",
                 "thème global",
                 "thème du bureau"

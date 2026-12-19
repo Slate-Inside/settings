@@ -7,7 +7,7 @@
 
 namespace {
 const QStringList layouts = {QStringLiteral("default"), QStringLiteral("pins"), QStringLiteral("recommendations")};
-const QString installedMenu = QStringLiteral("/usr/share/plasma/plasmoids/org.raye.start/contents/ui");
+const QString installedMenu = QStringLiteral("/usr/share/plasma/plasmoids/org.slate.start/contents/ui");
 }
 
 StartSettings::StartSettings(QObject *parent)
@@ -17,7 +17,7 @@ StartSettings::StartSettings(QObject *parent)
 
 StartSettings::StartSettings(const QString &menuFolder, QObject *parent)
     : QObject(parent)
-    , m_config(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
+    , m_config(KSharedConfig::openConfig(QStringLiteral("slateshellrc")))
     , m_read(namedIn(menuFolder, {QStringLiteral("startRecentApps"), QStringLiteral("startMostUsed"),
                                   QStringLiteral("startFolders"), QStringLiteral("startIconSize")}))
 {

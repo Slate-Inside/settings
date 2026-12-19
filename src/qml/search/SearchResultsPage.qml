@@ -6,7 +6,7 @@
 //   SearchResultsPage { query: "night" }
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -57,7 +57,7 @@ PageScaffold {
     EmptyState {
         visible: results.count === 0 && !results.pending
         Layout.topMargin: Theme.s8
-        iconName: "org.raye.settings-status-info"
+        iconName: "org.slate.settings-status-info"
         title: i18n("No results")
         message: i18n("Try other words.")
     }

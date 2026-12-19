@@ -3,7 +3,7 @@
 // a search box (TimeZonePicker) instead of a plain list of 400 zones.
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: control

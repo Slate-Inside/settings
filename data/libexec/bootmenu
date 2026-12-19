@@ -1,21 +1,21 @@
 #!/bin/sh
 # Recovery › Advanced startup › Start-up menu: show the boot menu at the
 # next start, once, then boot as usual again. Run through pkexec
-# (org.raye.settings.bootmenu); Settings restarts the computer after.
+# (org.slate.settings.bootmenu); Settings restarts the computer after.
 #
 #   bootmenu            ask for the menu at the next start
 #   bootmenu --check    say how it would be asked, change nothing
 #
 # Prints the way it is done: "menu_show_once" when the boot menu reads
-# that variable (Raye's own boot entries), else "recordfail" (the stock
+# that variable (Slate's own boot entries), else "recordfail" (the stock
 # boot menu shows itself after a start that did not finish). Exit 3: the
 # boot menu here can be shown neither way.
 set -u
 
 grubdir=/boot/grub
 # the tests point it at a folder of their own; never under pkexec
-if [ -z "${PKEXEC_UID:-}" ] && [ -n "${RAYE_GRUB_DIR:-}" ]; then
-    grubdir=$RAYE_GRUB_DIR
+if [ -z "${PKEXEC_UID:-}" ] && [ -n "${SLATE_GRUB_DIR:-}" ]; then
+    grubdir=$SLATE_GRUB_DIR
 fi
 envfile=$grubdir/grubenv
 cfg=$grubdir/grub.cfg

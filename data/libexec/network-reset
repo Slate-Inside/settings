@@ -1,5 +1,5 @@
 #!/bin/sh
-# Network reset, run by Raye Settings through pkexec: forget every saved
+# Network reset, run by Slate Settings through pkexec: forget every saved
 # Wi-Fi network, VPN and hotspot, then restart NetworkManager. Wired
 # connections stay, so a PC on a cable comes back online by itself.
 #

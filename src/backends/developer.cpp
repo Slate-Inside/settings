@@ -22,7 +22,7 @@
 
 namespace {
 constexpr int pkexecDismissed = 126;
-const QString rcName = QStringLiteral("raye-developerrc");
+const QString rcName = QStringLiteral("slate-developerrc");
 
 KConfigGroup modeGroup()
 {
@@ -32,11 +32,11 @@ KConfigGroup modeGroup()
 
 DeveloperSettings::DeveloperSettings(QObject *parent)
     : QObject(parent)
-    , m_portal{QStringLiteral(RAYE_LIBEXECDIR "/device-portal")}
-    , m_helper{QStringLiteral("pkexec"), QStringLiteral(RAYE_LIBEXECDIR "/developer")}
+    , m_portal{QStringLiteral(SLATE_LIBEXECDIR "/device-portal")}
+    , m_helper{QStringLiteral("pkexec"), QStringLiteral(SLATE_LIBEXECDIR "/developer")}
     , m_systemctl{QStringLiteral("systemctl")}
     , m_sshd(QStringLiteral("/usr/sbin/sshd"))
-    , m_keysFile(QStringLiteral("/etc/ssh/sshd_config.d/01-raye-keys-only.conf"))
+    , m_keysFile(QStringLiteral("/etc/ssh/sshd_config.d/01-slate-keys-only.conf"))
 {
     m_developerMode = modeGroup().readEntry("DeveloperMode", false);
     refresh();
@@ -45,7 +45,7 @@ DeveloperSettings::DeveloperSettings(QObject *parent)
 QString DeveloperSettings::environmentFile() const
 {
     return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
-        + QStringLiteral("/environment.d/90-raye-developer.conf");
+        + QStringLiteral("/environment.d/90-slate-developer.conf");
 }
 
 void DeveloperSettings::writeEnvironment(bool on)
@@ -60,8 +60,8 @@ void DeveloperSettings::writeEnvironment(bool on)
     if (file.open(QIODevice::WriteOnly)) {
         // read by the session at the next sign-in
         file.write("# Settings > System > Advanced > Developer Mode\n"
-                   "QT_LOGGING_RULES=raye.*.debug=true;org.raye.*.debug=true\n"
-                   "RAYE_DEBUG=1\n");
+                   "QT_LOGGING_RULES=slate.*.debug=true;org.slate.*.debug=true\n"
+                   "SLATE_DEBUG=1\n");
         file.commit();
     }
 }

@@ -87,9 +87,9 @@ HelperRun runHelper(const QString &bin, const QString &home, const QString &root
     env.insert(QStringLiteral("PATH"), bin + QStringLiteral(":/usr/bin:/bin:/usr/sbin:/sbin"));
     env.insert(QStringLiteral("HOME"), home);
     env.remove(QStringLiteral("XDG_DATA_HOME"));
-    env.insert(QStringLiteral("RAYE_TROUBLESHOOT_TEST"), QStringLiteral("1"));
-    env.insert(QStringLiteral("RAYE_TROUBLESHOOT_UID"), uid);
-    env.insert(QStringLiteral("RAYE_TROUBLESHOOT_ROOT"), root);
+    env.insert(QStringLiteral("SLATE_TROUBLESHOOT_TEST"), QStringLiteral("1"));
+    env.insert(QStringLiteral("SLATE_TROUBLESHOOT_UID"), uid);
+    env.insert(QStringLiteral("SLATE_TROUBLESHOOT_ROOT"), root);
     env.insert(QStringLiteral("FAKE_LOG"), home + QStringLiteral("/calls.log"));
     for (const QString &kv : extraEnv)
         env.insert(kv.section(QLatin1Char('='), 0, 0), kv.section(QLatin1Char('='), 1));
@@ -163,7 +163,7 @@ class TestTroubleshoot : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         QVERIFY(QFile::exists(realHelper));
     }
@@ -636,7 +636,7 @@ private Q_SLOTS:
         const QString bin = home.filePath(QStringLiteral("bin"));
         const QString root = home.filePath(QStringLiteral("root"));
         QDir().mkpath(bin);
-        QDir().mkpath(root + QStringLiteral("/var/lib/raye-update"));
+        QDir().mkpath(root + QStringLiteral("/var/lib/slate-update"));
         QDir().mkpath(root + QStringLiteral("/var/lib/dpkg/updates"));
         writeScript(bin + QStringLiteral("/systemctl"), "echo \"systemctl $*\" >> \"$FAKE_LOG\"\nexit 0\n");
         writeScript(bin + QStringLiteral("/df"),
@@ -644,7 +644,7 @@ private Q_SLOTS:
                     "echo \"/dev/x 100000000 10000000 ${FAKE_AVAIL:-50000000} 10% /\"\n");
         writeScript(bin + QStringLiteral("/dpkg"), "echo \"dpkg $*\" >> \"$FAKE_LOG\"\n");
         {
-            QFile s(root + QStringLiteral("/var/lib/raye-update/state.json"));
+            QFile s(root + QStringLiteral("/var/lib/slate-update/state.json"));
             QVERIFY(s.open(QIODevice::WriteOnly));
             s.write("{\n  \"version\": 2,\n  \"phase\": \"idle\"\n}\n");
         }
@@ -655,7 +655,7 @@ private Q_SLOTS:
                                        "begin update-space\ncheck update-space ok\n"));
 
         {
-            QFile s(root + QStringLiteral("/var/lib/raye-update/state.json"));
+            QFile s(root + QStringLiteral("/var/lib/slate-update/state.json"));
             QVERIFY(s.open(QIODevice::WriteOnly | QIODevice::Truncate));
             s.write("{\"version\": 2, \"phase\": \"error\", \"error\": {\"code\": \"apt\"}}");
             QFile u(root + QStringLiteral("/var/lib/dpkg/updates/0001"));
@@ -672,8 +672,8 @@ private Q_SLOTS:
         QCOMPARE(r.out, QStringLiteral("fixed repair-updates\n"));
         const QString calls = readAll(home.filePath(QStringLiteral("calls.log")));
         QVERIFY(calls.contains(QStringLiteral("dpkg --configure -a")));
-        QVERIFY(calls.contains(QStringLiteral("systemctl enable --now raye-update.timer")));
-        QVERIFY(calls.contains(QStringLiteral("systemctl start --no-block raye-update.service")));
+        QVERIFY(calls.contains(QStringLiteral("systemctl enable --now slate-update.timer")));
+        QVERIFY(calls.contains(QStringLiteral("systemctl start --no-block slate-update.service")));
     }
 
     // every check and remedy the helper can print has its words in

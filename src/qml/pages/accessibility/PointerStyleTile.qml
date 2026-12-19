@@ -3,7 +3,7 @@
 // drawing when it has one), the chosen one ringed in the accent colour.
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: tile

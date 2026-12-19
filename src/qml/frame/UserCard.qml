@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Who is signed in: the picture, the name, and the Raye account's email
+// Who is signed in: the picture, the name, and the Slate account's email
 // (or the kind of local account). On the launch screen ("hero") it is the
 // big 72 px picture with a "Manage your account" link, to the account's
-// website when signed in to a Raye account, else to Your info; at the top
+// website when signed in to a Slate account, else to Your info; at the top
 // of the navigation pane ("pane") a 56 px picture and the whole block
 // opens Your info; in the narrow pane ("icon") only the picture.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: card

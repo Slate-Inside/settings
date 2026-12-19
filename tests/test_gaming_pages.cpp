@@ -89,7 +89,7 @@ class TestGamingPages : public QObject
         view->engine()->rootContext()->setContextProperty(QStringLiteral("system"), m_system);
         view->setResizeMode(QQuickView::SizeRootObjectToView);
         view->resize(1120, 760);
-        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + file));
+        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + file));
         if (view->status() != QQuickView::Ready)
             return nullptr;
         view->show();
@@ -102,7 +102,7 @@ class TestGamingPages : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         qputenv("XDG_CONFIG_HOME", path(QStringLiteral("config")).toUtf8());
         qputenv("XDG_DATA_HOME", path(QStringLiteral("data")).toUtf8());
@@ -133,12 +133,12 @@ private Q_SLOTS:
                 if (page.type != QLatin1String("qml"))
                     continue;
                 ++found;
-                QVERIFY2(QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/") + page.component), qPrintable(page.component));
+                QVERIFY2(QFile::exists(QStringLiteral(":/qt/qml/org/slate/settings/") + page.component), qPrintable(page.component));
             }
         }
         QCOMPARE(found, 4);
         // and the old one is gone: a type is named after its file
-        QVERIFY(!QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/GamingPage.qml")));
+        QVERIFY(!QFile::exists(QStringLiteral(":/qt/qml/org/slate/settings/GamingPage.qml")));
     }
 
     void pages_data()
@@ -232,12 +232,12 @@ private Q_SLOTS:
         const auto restorePath = qScopeGuard([previousPath] { qputenv("PATH", previousPath); });
         const QString bin = path(QStringLiteral("bin"));
         QVERIFY(QDir().mkpath(bin));
-        QFile tool(bin + QStringLiteral("/raye-windows"));
+        QFile tool(bin + QStringLiteral("/slate-windows"));
         QVERIFY(tool.open(QIODevice::WriteOnly));
         tool.write("#!/bin/sh\n"
                    "if [ \"$1\" = list ]; then echo '[]'; exit 0; fi\n"
                    "[ \"$1\" = remove-space ] && [ \"$2\" = notepad-plus ] || exit 1\n"
-                   "rm -r \"$XDG_DATA_HOME/raye/windows/$2\"\n"
+                   "rm -r \"$XDG_DATA_HOME/slate/windows/$2\"\n"
                    "touch \"$XDG_DATA_HOME/removed-by-tool\"\n");
         QVERIFY(tool.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner));
         tool.close();
@@ -263,7 +263,7 @@ private Q_SLOTS:
 private:
     QString windowsRootForTest() const
     {
-        return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye/windows");
+        return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/slate/windows");
     }
 };
 

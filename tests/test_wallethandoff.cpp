@@ -91,9 +91,9 @@ private Q_SLOTS:
         QTemporaryDir runtime;
         QFile::setPermissions(runtime.path(), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
         qputenv("XDG_RUNTIME_DIR", runtime.path().toLocal8Bit());
-        const QString binary = QStringLiteral(BUILD_DIR "/bin/raye-settings");
+        const QString binary = QStringLiteral(BUILD_DIR "/bin/slate-settings");
         if (!QFile::exists(binary))
-            QSKIP("raye-settings is not built");
+            QSKIP("slate-settings is not built");
         QProcess keeper;
         QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
         env.insert(QStringLiteral("XDG_RUNTIME_DIR"), runtime.path());
@@ -129,9 +129,9 @@ private Q_SLOTS:
     void openerWithoutKeeperDoesNothing()
     {
         QTemporaryDir runtime;
-        const QString binary = QStringLiteral(BUILD_DIR "/bin/raye-settings");
+        const QString binary = QStringLiteral(BUILD_DIR "/bin/slate-settings");
         if (!QFile::exists(binary))
-            QSKIP("raye-settings is not built");
+            QSKIP("slate-settings is not built");
         // keep() takes its time limit from the caller; the program uses 180 s.
         // Here: the opener with no keeper says nothing and does nothing.
         QProcess opener;

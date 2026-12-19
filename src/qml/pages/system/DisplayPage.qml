@@ -5,7 +5,7 @@
 // itself after 15 seconds.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -80,7 +80,7 @@ PageScaffold {
         visible: page.several
         title: i18n("Multiple displays")
         description: i18n("Choose how your displays are used")
-        iconName: "org.raye.settings-display"
+        iconName: "org.slate.settings-display"
         iconFallback: "preferences-desktop-display"
         headerContent: ComboBox {
             id: modeBox
@@ -151,7 +151,7 @@ PageScaffold {
         searchId: "night-light"
         title: i18n("Night light")
         description: i18n("Use warmer colors to help block blue light")
-        iconName: "org.raye.settings-night-light"
+        iconName: "org.slate.settings-night-light"
         iconFallback: "redshift-status-on"
         clickable: true
         actionGlyph: "chevron-right"
@@ -272,7 +272,7 @@ PageScaffold {
         visible: Router.has("two-gpus")
         title: i18n("Graphics")
         description: i18n("Choose which graphics card each app uses")
-        iconName: "org.raye.settings-graphics"
+        iconName: "org.slate.settings-graphics"
         iconFallback: "preferences-desktop-display"
         target: "system/graphics"
     }
@@ -282,7 +282,7 @@ PageScaffold {
         title: i18n("NVIDIA Control Panel")
         description: i18n("Settings of your NVIDIA graphics card, from NVIDIA")
         iconName: "nvidia-settings"
-        iconFallback: "org.raye.settings-graphics"
+        iconFallback: "org.slate.settings-graphics"
         onClicked: display.openNvidiaPanel()
     }
 }

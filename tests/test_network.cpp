@@ -56,7 +56,7 @@ struct PretendNetwork {
     void start()
     {
         // without a bus of our own, nothing may reach the real one
-        qputenv("DBUS_SYSTEM_BUS_ADDRESS", "unix:path=/nonexistent/raye-test-bus");
+        qputenv("DBUS_SYSTEM_BUS_ADDRESS", "unix:path=/nonexistent/slate-test-bus");
         if (QStandardPaths::findExecutable(QStringLiteral("dbus-daemon")).isEmpty())
             return;
         bus.start(QStringLiteral("dbus-daemon"),
@@ -77,7 +77,7 @@ struct PretendNetwork {
                                                QStringLiteral("networkmanager")});
         if (!mock.waitForStarted())
             return;
-        QDBusConnection connection = QDBusConnection::connectToBus(address, QStringLiteral("raye-test-setup"));
+        QDBusConnection connection = QDBusConnection::connectToBus(address, QStringLiteral("slate-test-setup"));
         for (int i = 0; i < 100 && !running; ++i) {
             QTest::qWait(50);
             running = connection.isConnected() && connection.interface()->isServiceRegistered(mockService);
@@ -97,7 +97,7 @@ PretendNetwork *pretend = nullptr;
 
 QDBusConnection setupBus()
 {
-    return QDBusConnection::connectToBus(pretend->address, QStringLiteral("raye-test-setup"));
+    return QDBusConnection::connectToBus(pretend->address, QStringLiteral("slate-test-setup"));
 }
 
 QString callMock(const QString &method, const QList<QVariant> &arguments)
@@ -506,7 +506,7 @@ private Q_SLOTS:
 
         QCOMPARE(VpnText::interfaceName(QStringLiteral("My very long VPN name")), QStringLiteral("My-very-long-VP"));
         QCOMPARE(VpnText::interfaceName(QStringLiteral("../$(x)")), QStringLiteral("x"));
-        QCOMPARE(VpnText::interfaceName(QStringLiteral("!!!")), QStringLiteral("wg-raye"));
+        QCOMPARE(VpnText::interfaceName(QStringLiteral("!!!")), QStringLiteral("wg-slate"));
         QCOMPARE(VpnText::uuidFromImport(QStringLiteral("Connection 'work' (3f1b2c4d-0000-4000-8000-1234567890ab) successfully added.\n")),
                  QStringLiteral("3f1b2c4d-0000-4000-8000-1234567890ab"));
         QCOMPARE(VpnText::uuidFromImport(QStringLiteral("Error: failed")), QString());
@@ -517,7 +517,7 @@ private Q_SLOTS:
 
     void hotspot()
     {
-        QCOMPARE(HotspotText::defaultName(QStringLiteral("raye-pc")), QStringLiteral("raye-pc hotspot"));
+        QCOMPARE(HotspotText::defaultName(QStringLiteral("slate-pc")), QStringLiteral("slate-pc hotspot"));
         QVERIFY(HotspotText::defaultName(QString(40, QLatin1Char('x'))).toUtf8().size() <= 32);
         QVERIFY(HotspotText::nameAcceptable(HotspotText::defaultName(QString(40, QChar(0xe9)))));
         const QString a = HotspotText::newPassword();
@@ -620,7 +620,7 @@ private Q_SLOTS:
     {
         QTemporaryDir dir;
         const QString kio = dir.filePath(QStringLiteral("kioslaverc"));
-        const QString env = dir.filePath(QStringLiteral("environment.d/90-raye-proxy.conf"));
+        const QString env = dir.filePath(QStringLiteral("environment.d/90-slate-proxy.conf"));
         {
             QFile f(kio);
             QVERIFY(f.open(QIODevice::WriteOnly));
@@ -692,11 +692,11 @@ private Q_SLOTS:
             QCOMPARE(run.exitCode(), 1); // not root: nothing is done
         }
 
-        QFile policy(QStringLiteral(SOURCE_DIR "/data/polkit/org.raye.settings.network.policy"));
+        QFile policy(QStringLiteral(SOURCE_DIR "/data/polkit/org.slate.settings.network.policy"));
         QVERIFY(policy.open(QIODevice::ReadOnly));
         const QByteArray xml = policy.readAll();
-        QVERIFY(xml.contains("<action id=\"org.raye.settings.network.reset\">"));
-        QVERIFY(xml.contains("/usr/libexec/raye-settings/network-reset"));
+        QVERIFY(xml.contains("<action id=\"org.slate.settings.network.reset\">"));
+        QVERIFY(xml.contains("/usr/libexec/slate-settings/network-reset"));
         QVERIFY(xml.contains("<allow_any>auth_admin</allow_any>"));
         QVERIFY(xml.contains("xml:lang=\"fr\""));
     }
@@ -890,7 +890,7 @@ private:
     {
         QQmlEngine engine;
         engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
-        QQmlComponent component(&engine, QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/network/") + page));
+        QQmlComponent component(&engine, QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/network/") + page));
         std::unique_ptr<QObject> object(component.create());
         if (!object) {
             qWarning("%s: %s", qPrintable(page), qPrintable(component.errorString()));
@@ -929,7 +929,7 @@ private:
                                       .entryList({QStringLiteral("*Page.qml")}, QDir::Files);
         QVERIFY(pages.size() >= 9);
         for (const QString &page : pages) {
-            QQmlComponent component(&engine, QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/network/") + page));
+            QQmlComponent component(&engine, QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/network/") + page));
             QVERIFY2(!component.isError(), qPrintable(component.errorString()));
             std::unique_ptr<QObject> object(component.create());
             QVERIFY2(object, qPrintable(page + QLatin1String(": ") + component.errorString()));
@@ -947,7 +947,7 @@ int main(int argc, char *argv[])
     // the pretend NetworkManager must be on the bus before anything in
     // here opens a connection to it
     QGuiApplication app(argc, argv);
-    KLocalizedString::setApplicationDomain("raye-settings");
+    KLocalizedString::setApplicationDomain("slate-settings");
     PretendNetwork network;
     pretend = &network;
     network.start();

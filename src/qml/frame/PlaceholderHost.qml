@@ -4,7 +4,7 @@
 // that says so plainly.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: holder

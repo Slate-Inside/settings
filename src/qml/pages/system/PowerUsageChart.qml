@@ -4,7 +4,7 @@
 // nothing where the battery said nothing.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: chart

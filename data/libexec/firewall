@@ -1,6 +1,6 @@
 #!/bin/sh
-# Turns Raye's firewall on or off, for Device security in Settings.
-# Run as root through pkexec (org.raye.settings.firewall).
+# Turns Slate's firewall on or off, for Device security in Settings.
+# Run as root through pkexec (org.slate.settings.firewall).
 #
 #   firewall on     block the connections other computers start, let
 #                   this PC's own go out
@@ -12,10 +12,10 @@ set -eu
 
 root=
 # the tests stand a folder in for the computer (never under pkexec)
-if [ -z "${PKEXEC_UID:-}" ] && [ -n "${RAYE_ROOT:-}" ]; then
-    root=$RAYE_ROOT
+if [ -z "${PKEXEC_UID:-}" ] && [ -n "${SLATE_ROOT:-}" ]; then
+    root=$SLATE_ROOT
 fi
-mark=$root/var/lib/raye/firewall-off
+mark=$root/var/lib/slate/firewall-off
 
 case "${1:-}" in
 on)

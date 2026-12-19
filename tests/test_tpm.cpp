@@ -2,7 +2,7 @@
 // "Use the security chip again": the disk password goes to the helper on
 // its standard input and nowhere else (not in its arguments, not in its
 // environment), with one newline after it, and the page learns how it
-// went from the exit code. A fake raye-kernel-setup stands in for the
+// went from the exit code. A fake slate-kernel-setup stands in for the
 // real one and writes down what it was given.
 #include "tpm.h"
 
@@ -25,12 +25,12 @@ class TestTpm : public QObject
         return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
     }
 
-    // A raye-kernel-setup that records its arguments, its environment and
+    // A slate-kernel-setup that records its arguments, its environment and
     // its standard input, then answers with `code` (or with its stdin
     // compared to "expected": 0 when equal, 1 otherwise).
     QString fakeHelper(const QString &code)
     {
-        const QString script = path(QStringLiteral("raye-kernel-setup"));
+        const QString script = path(QStringLiteral("slate-kernel-setup"));
         QFile f(script);
         if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate))
             return {};
@@ -115,8 +115,8 @@ private Q_SLOTS:
     {
         Tpm tpm;
         QCOMPARE(tpm.statusCommand(),
-                 (QStringList{QStringLiteral("/usr/libexec/raye-kernel-setup"), QStringLiteral("tpm-status")}));
-        QCOMPARE(tpm.rebindCommand(), (QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-kernel-setup"),
+                 (QStringList{QStringLiteral("/usr/libexec/slate-kernel-setup"), QStringLiteral("tpm-status")}));
+        QCOMPARE(tpm.rebindCommand(), (QStringList{QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/slate-kernel-setup"),
                                                    QStringLiteral("rebind")}));
         QCOMPARE(tpm.state(), QStringLiteral("unknown"));
         QVERIFY(!tpm.busy());
@@ -133,7 +133,7 @@ private Q_SLOTS:
         // only the first line counts
         QCOMPARE(Tpm::parseStatus("ok\nsomething else\n"), QStringLiteral("ok"));
         QCOMPARE(Tpm::parseStatus(""), QStringLiteral("unknown"));
-        QCOMPARE(Tpm::parseStatus("usage: raye-kernel-setup status|enroll\n"), QStringLiteral("unknown"));
+        QCOMPARE(Tpm::parseStatus("usage: slate-kernel-setup status|enroll\n"), QStringLiteral("unknown"));
         QCOMPARE(Tpm::parseStatus("OK"), QStringLiteral("unknown"));
     }
 
@@ -165,7 +165,7 @@ private Q_SLOTS:
         Tpm tpm;
         const QString helper = fakeHelper(QStringLiteral("0"));
         tpm.setStatusCommand({helper, QStringLiteral("tpm-status")});
-        write(QStringLiteral("status"), "usage: raye-kernel-setup status|enroll\n");
+        write(QStringLiteral("status"), "usage: slate-kernel-setup status|enroll\n");
         write(QStringLiteral("needs-password"), "");
         tpm.setNeedsPasswordFlag(path(QStringLiteral("needs-password")));
         QSignalSpy changed(&tpm, &Tpm::stateChanged);

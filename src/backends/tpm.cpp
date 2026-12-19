@@ -12,9 +12,9 @@
 #include <unistd.h>
 
 namespace {
-constexpr char kernelSetup[] = "/usr/libexec/raye-kernel-setup";
+constexpr char kernelSetup[] = "/usr/libexec/slate-kernel-setup";
 // left by the boot check when a TPM disk was opened with its password
-constexpr char needsPasswordFlag[] = "/var/lib/raye-tpm/needs-password";
+constexpr char needsPasswordFlag[] = "/var/lib/slate-tpm/needs-password";
 // a disk password is a line typed at start-up, not a file
 constexpr qsizetype maxPassword = 4096;
 // pkexec: the prompt was dismissed, or the user may not do this

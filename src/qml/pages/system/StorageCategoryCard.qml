@@ -4,7 +4,7 @@
 // the right. A folder category opens in Files, Apps opens Installed
 // apps, Temporary files opens Clean up.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 Card {
     id: card

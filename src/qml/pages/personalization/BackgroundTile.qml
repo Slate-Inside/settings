@@ -3,7 +3,7 @@
 // radius 6, an accent ring when it is the one on the desktop.
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: tile

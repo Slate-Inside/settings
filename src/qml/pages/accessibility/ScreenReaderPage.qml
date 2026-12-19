@@ -2,7 +2,7 @@
 // Accessibility > Screen reader: have what is on the screen read out.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -19,11 +19,11 @@ PageScaffold {
         severity: "warning"
         closable: false
         title: i18n("The screen reader isn't installed")
-        message: i18n("Raye needs the screen reader to read out what is on the screen. Install it with Raye Update or from the Store, then come back to this page.")
+        message: i18n("Slate needs the screen reader to read out what is on the screen. Install it with Slate Update or from the Store, then come back to this page.")
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-screen-reader"
+        iconName: "org.slate.settings-screen-reader"
         iconFallback: "preferences-desktop-accessibility"
         title: i18n("Screen reader")
         description: i18n("Reads out what is on the screen. Press the Windows key + Alt + S to turn it on or off.")
@@ -34,7 +34,7 @@ PageScaffold {
     }
 
     Card {
-        iconName: "org.raye.settings-screen-reader"
+        iconName: "org.slate.settings-screen-reader"
         iconFallback: "preferences-desktop-accessibility"
         title: i18n("Screen reader settings")
         description: i18n("Voice, speed, and how much it says")
@@ -48,7 +48,7 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-accessibility-audio"
+        iconName: "org.slate.settings-accessibility-audio"
         iconFallback: "audio-volume-high"
         title: i18n("Audio")
         description: i18n("Flash the screen for alerts")

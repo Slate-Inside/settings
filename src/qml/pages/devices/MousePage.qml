@@ -3,7 +3,7 @@
 // KWin applies each one at once and remembers it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -40,7 +40,7 @@ PageScaffold {
 
     ComboCard {
         searchId: "primary-button"
-        iconName: "org.raye.settings-mouse"
+        iconName: "org.slate.settings-mouse"
         iconFallback: "input-mouse"
         title: i18nc("@title", "Primary mouse button")
         enabled: page.can("supportsLeftHanded")
@@ -51,7 +51,7 @@ PageScaffold {
 
     SliderCard {
         searchId: "pointer-speed"
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "input-mouse"
         title: i18nc("@title", "Mouse pointer speed")
         description: page.hasMouse && !enabled ? i18nc("@info", "This mouse does not let its speed be changed.") : ""
@@ -66,7 +66,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "pointer-precision"
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "input-mouse"
         title: i18nc("@title", "Enhance pointer precision")
         description: i18nc("@info", "The pointer moves further the faster you move the mouse")
@@ -82,7 +82,7 @@ PageScaffold {
 
     SliderCard {
         searchId: "scroll-speed"
-        iconName: "org.raye.settings-mouse"
+        iconName: "org.slate.settings-mouse"
         iconFallback: "input-mouse"
         title: i18nc("@title", "Scroll speed")
         description: i18nc("@info", "How far one notch of the wheel scrolls")
@@ -97,7 +97,7 @@ PageScaffold {
 
     ComboCard {
         searchId: "scroll-direction"
-        iconName: "org.raye.settings-mouse"
+        iconName: "org.slate.settings-mouse"
         iconFallback: "input-mouse"
         title: i18nc("@title", "Scrolling direction")
         enabled: page.can("supportsNaturalScroll")
@@ -110,7 +110,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "input-mouse"
         title: i18nc("@title settings page", "Mouse pointer")
         description: i18nc("@info", "Pointer size and color")

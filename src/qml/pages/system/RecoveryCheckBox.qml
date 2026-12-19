@@ -4,7 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 T.CheckBox {
     id: box

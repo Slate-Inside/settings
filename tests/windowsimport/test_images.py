@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """windows-import-mount and windows-import on real NTFS volumes, in image
 files on loop devices. Root only: they skip elsewhere (the package build),
-and run under RAYE_TESTS_STRICT=1 or they fail."""
+and run under SLATE_TESTS_STRICT=1 or they fail."""
 import json
 import os
 import pathlib
@@ -40,7 +40,7 @@ def as_person():
     os.setuid(PERSON)
 
 
-@unittest.skipIf(missing() and not os.environ.get("RAYE_TESTS_STRICT"), missing())
+@unittest.skipIf(missing() and not os.environ.get("SLATE_TESTS_STRICT"), missing())
 class Images(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -82,7 +82,7 @@ class Images(unittest.TestCase):
 
     def hold(self, device):
         env = {"PATH": os.environ["PATH"], "PKEXEC_UID": str(PERSON),
-               "RAYE_WINDOWS_IMPORT_RUN": str(self.tmp / "run")}
+               "SLATE_WINDOWS_IMPORT_RUN": str(self.tmp / "run")}
         process = subprocess.Popen(["sh", str(MOUNT), "hold", device], stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, text=True, env=env)
         self.addCleanup(process.stdout.close)

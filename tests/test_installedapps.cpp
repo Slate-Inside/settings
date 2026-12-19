@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Apps > Installed apps: what dpkg, raye-windows and the uninstallers
+// Apps > Installed apps: what dpkg, slate-windows and the uninstallers
 // say, read the way the page needs it; the list sorted and filtered;
 // and the model on an empty Flatpak installation of the test's own.
 #include "installedapps.h"
@@ -71,7 +71,7 @@ class TestInstalledApps : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         qputenv("XDG_DATA_HOME", m_dir.filePath(QStringLiteral("data")).toUtf8());
         qputenv("XDG_DATA_DIRS", m_dir.filePath(QStringLiteral("share")).toUtf8());
@@ -88,7 +88,7 @@ private Q_SLOTS:
     {
         const QByteArray out = "kate: /usr/share/applications/org.kde.kate.desktop\n"
                                "libfoo:amd64, foo-common: /usr/share/applications/foo.desktop\n"
-                               "diversion by raye-settings from: /usr/share/applications/systemsettings.desktop\n"
+                               "diversion by slate-settings from: /usr/share/applications/systemsettings.desktop\n"
                                "dpkg-query: no path found matching pattern /x\n";
         const auto owners = InstalledApps::parsePackageOwners(out);
         QCOMPARE(owners.size(), 2);
@@ -108,7 +108,7 @@ private Q_SLOTS:
     void versions()
     {
         QCOMPARE(InstalledApps::displayVersion(QStringLiteral("4:25.12.3-0build1")), QStringLiteral("25.12.3"));
-        QCOMPARE(InstalledApps::displayVersion(QStringLiteral("25.12.3+raye1")), QStringLiteral("25.12.3"));
+        QCOMPARE(InstalledApps::displayVersion(QStringLiteral("25.12.3+slate1")), QStringLiteral("25.12.3"));
         QCOMPARE(InstalledApps::displayVersion(QStringLiteral("8:7.1.2.18+dfsg1-1")), QStringLiteral("7.1.2.18"));
         QCOMPARE(InstalledApps::displayVersion(QStringLiteral("1.0~rc1-2")), QStringLiteral("1.0"));
         QCOMPARE(InstalledApps::displayVersion(QStringLiteral("2024.1")), QStringLiteral("2024.1"));
@@ -118,22 +118,22 @@ private Q_SLOTS:
     void depends()
     {
         const QStringList d = InstalledApps::parseDepends(
-            QStringLiteral("plasma-desktop (>= 4:6.6), raye-settings, kate | kwrite, foo:any, , python3 [amd64]\nbar"));
-        QCOMPARE(d, (QStringList{QStringLiteral("plasma-desktop"), QStringLiteral("raye-settings"), QStringLiteral("kate"),
+            QStringLiteral("plasma-desktop (>= 4:6.6), slate-settings, kate | kwrite, foo:any, , python3 [amd64]\nbar"));
+        QCOMPARE(d, (QStringList{QStringLiteral("plasma-desktop"), QStringLiteral("slate-settings"), QStringLiteral("kate"),
                                  QStringLiteral("kwrite"), QStringLiteral("foo"), QStringLiteral("python3"), QStringLiteral("bar")}));
     }
 
     void aptCacheDepends()
     {
         const QString out = QStringLiteral(
-            "raye-desktop\n"
+            "slate-desktop\n"
             "  Depends: plasma-desktop\n"
             "  Depends: <kwin-wayland>\n"
             " |PreDepends: libc6:amd64\n"
             "plasma-desktop\n"
             "  Depends: plasma-workspace\n");
         const QStringList parsed = InstalledApps::parseAptCacheDepends(out);
-        QVERIFY(parsed.contains(QStringLiteral("raye-desktop")));
+        QVERIFY(parsed.contains(QStringLiteral("slate-desktop")));
         QVERIFY(parsed.contains(QStringLiteral("plasma-desktop")));
         QVERIFY(parsed.contains(QStringLiteral("kwin-wayland")));
         QVERIFY(parsed.contains(QStringLiteral("libc6")));
@@ -145,7 +145,7 @@ private Q_SLOTS:
         const QByteArray json = R"([
             {"space": "notepad", "key": "Notepad++", "name": "Notepad++", "publisher": "Notepad++ Team",
              "version": "8.7.9", "size": 4096, "installDate": "2026-10-01", "icon": "/home/u/.cache/i.png",
-             "removable": true, "desktopFiles": ["/home/u/.local/share/applications/raye-win-notepad-notepad.desktop"]},
+             "removable": true, "desktopFiles": ["/home/u/.local/share/applications/slate-win-notepad-notepad.desktop"]},
             {"space": "x", "key": "", "name": "no key"},
             {"space": "game", "key": "{GUID}", "name": "Game", "size": null, "icon": "relative.png", "removable": false}
         ])";
@@ -289,7 +289,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + file));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + file));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));

@@ -281,7 +281,7 @@ QString AccountUsers::passwordProblem(const QString &password, const QString &co
 QStringList AccountUsers::avatars() const
 {
     QStringList found;
-    const QStringList folders = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("raye-settings/avatars"),
+    const QStringList folders = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("slate-settings/avatars"),
                                                           QStandardPaths::LocateDirectory);
     for (const QString &folder : folders) {
         const QDir dir(folder);

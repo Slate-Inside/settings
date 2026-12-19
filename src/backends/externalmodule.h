@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The two things Raye's pages hand over to a settings window of their own:
+// The two things Slate's pages hand over to a settings window of their own:
 // a drawing tablet's fine settings, and adding an online account. Also
 // whether adding an account can do anything here at all: the module has
 // nothing to offer without providers, and the page says so instead of

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// "Restart now" on the home page and on Raye Update: downloaded updates
-// are armed with raye-update first (a fake here, that writes down how it
+// "Restart now" on the home page and on Slate Update: downloaded updates
+// are armed with slate-update first (a fake here, that writes down how it
 // was called and exits with the code the test picks), then the restart
 // is asked for. The restart itself is a stand-in: nothing here restarts.
 #include "updatestatus.h"
@@ -32,10 +32,10 @@ private:
         f.write("{\"version\": 2, \"state\": \"" + state + "\", \"phase\": \"" + state + "\", \"updates\": 3}");
     }
 
-    // raye-update as the test wants it: exits with `code`
+    // slate-update as the test wants it: exits with `code`
     void writeTool(int code)
     {
-        QFile f(path(QStringLiteral("raye-update")));
+        QFile f(path(QStringLiteral("slate-update")));
         QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
         f.write("#!/bin/sh\necho \"$@\" >> '" + path(QStringLiteral("calls")).toUtf8() + "'\nexit "
                 + QByteArray::number(code) + "\n");
@@ -52,9 +52,9 @@ private:
     std::unique_ptr<UpdateStatus> make()
     {
         auto u = std::make_unique<UpdateStatus>(path(QStringLiteral("state.json")));
-        u->setToolPath(path(QStringLiteral("raye-update")));
+        u->setToolPath(path(QStringLiteral("slate-update")));
         u->setRebootRequiredPath(path(QStringLiteral("reboot-required")));
-        u->setInsiderSourcePath(path(QStringLiteral("raye-insider.sources")));
+        u->setInsiderSourcePath(path(QStringLiteral("slate-insider.sources")));
         u->setRestartRequest([this](std::function<void(bool)> done) {
             ++m_restarts;
             done(m_restartOk);
@@ -67,8 +67,8 @@ private Q_SLOTS:
     {
         QFile::remove(path(QStringLiteral("calls")));
         QFile::remove(path(QStringLiteral("reboot-required")));
-        QFile::remove(path(QStringLiteral("raye-update")));
-        QFile::remove(path(QStringLiteral("raye-insider.sources")));
+        QFile::remove(path(QStringLiteral("slate-update")));
+        QFile::remove(path(QStringLiteral("slate-insider.sources")));
         m_restarts = 0;
         m_restartOk = true;
     }
@@ -153,7 +153,7 @@ private Q_SLOTS:
         QCOMPARE(u->armedThen(), QStringLiteral("restart"));
     }
 
-    // both go through raye-update (pkexec): a standard user may take as
+    // both go through slate-update (pkexec): a standard user may take as
     // long as needed to type an administrator's password; systemctl's own
     // prompt gave up after 25 s
     void checkAndInstallGoThroughTheTool()
@@ -190,16 +190,16 @@ private Q_SLOTS:
         QVERIFY(u->checkProblem().isEmpty());
     }
 
-    // a fresh 1.0 Beta had no /var/lib/raye-update: the watch on it failed
+    // a fresh 1.0 Beta had no /var/lib/slate-update: the watch on it failed
     // without a word and the page never saw the check the press started
     void aStateFolderMadeAfterTheStartIsFollowed()
     {
         writeTool(0);
-        const QString folder = path(QStringLiteral("fresh/var-lib-raye-update"));
+        const QString folder = path(QStringLiteral("fresh/var-lib-slate-update"));
         QDir(folder).removeRecursively();
         QDir(path(QStringLiteral("fresh"))).mkpath(QStringLiteral("."));
         auto u = std::make_unique<UpdateStatus>(folder + QStringLiteral("/state.json"));
-        u->setToolPath(path(QStringLiteral("raye-update")));
+        u->setToolPath(path(QStringLiteral("slate-update")));
         u->setRebootRequiredPath(path(QStringLiteral("reboot-required")));
         // a long give-up: only the watch can bring the change in time
         u->setCheckStartTimeout(600000);
@@ -253,9 +253,9 @@ private Q_SLOTS:
         QVERIFY(u->checkProblem().isEmpty());
     }
 
-    void rayeKernelIsNotASecondKernel()
+    void slateKernelIsNotASecondKernel()
     {
-        QCOMPARE(UpdateStatus::kindOf(QStringLiteral("raye-kernel")), QStringLiteral("system"));
+        QCOMPARE(UpdateStatus::kindOf(QStringLiteral("slate-kernel")), QStringLiteral("system"));
         QCOMPARE(UpdateStatus::kindOf(QStringLiteral("linux-image-7.0.0-12-generic")), QStringLiteral("kernel"));
     }
 
@@ -383,7 +383,7 @@ private Q_SLOTS:
         QFile f(path(QStringLiteral("state.json")));
         QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
         f.write(R"({"version": 2, "phase": "idle", "state": "idle", "checkedEverything": false,
-            "brokenSources": [{"uri": "mirror+file:/etc/apt/mirrors/raye.list", "problem": "missing"}]})");
+            "brokenSources": [{"uri": "mirror+file:/etc/apt/mirrors/slate.list", "problem": "missing"}]})");
         f.close();
         auto u = make();
         QVERIFY(!u->property("checkedEverything").toBool());
@@ -423,9 +423,9 @@ private Q_SLOTS:
         writeRaw(R"({"version": 2, "phase": "ready", "needsRestart": true,
                      "pending": [{"name": "libc6", "restart": true}],
                      "lastInstall": {"time": 1793376000, "count": 2, "firmware": 0, "ok": true,
-                                     "packages": ["firefox", "raye-settings"]}})");
+                                     "packages": ["firefox", "slate-settings"]}})");
         auto u = make();
-        QCOMPARE(u->installedPackages(), QStringList({QStringLiteral("firefox"), QStringLiteral("raye-settings")}));
+        QCOMPARE(u->installedPackages(), QStringList({QStringLiteral("firefox"), QStringLiteral("slate-settings")}));
         // per-row state rides along in pending
         writeRaw(R"({"version": 2, "phase": "installing", "pending": [{"name": "firefox", "restart": false, "state": "installing"}]})");
         u->reload();
@@ -541,14 +541,14 @@ End-Date: 2026-11-01  07:00:09
         QVERIFY(!UpdateStatus::validActiveHours(8, 24));
     }
 
-    void optionsGoThroughRayeUpdate()
+    void optionsGoThroughSlateUpdate()
     {
         writeState("ready");
         writeTool(0);
         auto u = make();
         u->pause(2);
         QTRY_COMPARE(calls(), QByteArray("pause 2\n"));
-        u->pause(9);                     // refused here, never reaches raye-update
+        u->pause(9);                     // refused here, never reaches slate-update
         u->resume();
         QTRY_COMPARE(calls(), QByteArray("pause 2\nresume\n"));
         u->setActiveHours(9, 19);
@@ -560,8 +560,8 @@ End-Date: 2026-11-01  07:00:09
         QTRY_VERIFY(calls().endsWith("disarm\n"));
         QVERIFY(!calls().contains("active-hours 0 20"));
     }
-    // Raye Insider: the channel is the first suite raye-update's file names, no
-    // file is Stable, and a change goes through raye-update
+    // Slate Insider: the channel is the first suite slate-update's file names, no
+    // file is Stable, and a change goes through slate-update
     void theChannelIsTheSuiteOfTheInsiderSource()
     {
         QCOMPARE(UpdateStatus::channelOfSource("Suites: resolute-dev resolute-beta resolute-public-beta"), QStringLiteral("dev"));
@@ -577,14 +577,14 @@ End-Date: 2026-11-01  07:00:09
         QCOMPARE(u->channel(), QStringLiteral("stable"));
     }
 
-    void aChannelChangeGoesThroughRayeUpdate()
+    void aChannelChangeGoesThroughSlateUpdate()
     {
         writeState("idle");
-        // a raye-update that writes the file the way the real one does
-        QFile f(path(QStringLiteral("raye-update")));
+        // a slate-update that writes the file the way the real one does
+        QFile f(path(QStringLiteral("slate-update")));
         QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
         f.write("#!/bin/sh\necho \"$@\" >> '" + path(QStringLiteral("calls")).toUtf8() + "'\n"
-                "printf 'Suites: resolute-%s\\n' \"$3\" > '" + path(QStringLiteral("raye-insider.sources")).toUtf8() + "'\n");
+                "printf 'Suites: resolute-%s\\n' \"$3\" > '" + path(QStringLiteral("slate-insider.sources")).toUtf8() + "'\n");
         f.close();
         f.setPermissions(f.permissions() | QFileDevice::ExeOwner);
         auto u = make();

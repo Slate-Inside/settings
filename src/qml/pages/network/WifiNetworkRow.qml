@@ -6,7 +6,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: row
@@ -169,7 +169,7 @@ T.AbstractButton {
             Text {
                 visible: !row.connected && !row.canJoin
                 Layout.fillWidth: true
-                text: i18nc("@info", "This network needs a sign-in that Raye can't set up here.")
+                text: i18nc("@info", "This network needs a sign-in that Slate can't set up here.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 font: Theme.caption

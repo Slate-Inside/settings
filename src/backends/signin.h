@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Accounts > Sign-in options: changing your password, signing in without
-// one, and when Raye asks for it again.
+// one, and when Slate asks for it again.
 //
 // Your own password goes through the passwd program, as in a terminal: it
 // is PAM that checks the current one and judges the new one, so a standard
@@ -9,7 +9,7 @@
 // the passwords travel on it, never on a command line.
 //
 // Automatic sign-in is a line in the sign-in screen's configuration:
-// /usr/libexec/raye-settings/autologin writes it, through pkexec.
+// /usr/libexec/slate-settings/autologin writes it, through pkexec.
 #pragma once
 
 #include <KSharedConfig>

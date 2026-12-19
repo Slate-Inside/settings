@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update › Advanced options: the hours the PC never restarts on its
+// Slate Update › Advanced options: the hours the PC never restarts on its
 // own, and whether it may restart outside them to finish updating.
 // Pausing is on the main page, as in Windows.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "updatetext.js" as U
 
 PageScaffold {
     id: page
 
-    crumbs: [{ text: i18nc("@title settings page", "Raye Update"), target: "update" },
+    crumbs: [{ text: i18nc("@title settings page", "Slate Update"), target: "update" },
              { text: i18nc("@title settings page", "Advanced options") }]
 
     readonly property var status: typeof updates !== "undefined" ? updates : null
@@ -36,7 +36,7 @@ PageScaffold {
     Expander {
         searchId: "active-hours"
         expanded: true
-        iconName: "org.raye.settings-time"
+        iconName: "org.slate.settings-time"
         iconFallback: "clock"
         title: i18nc("@title", "Active hours")
         description: i18nc("@info", "Your PC won't restart on its own during these hours")
@@ -76,10 +76,10 @@ PageScaffold {
 
     ToggleCard {
         searchId: "auto-restart"
-        iconName: "org.raye.settings-status-restart"
+        iconName: "org.slate.settings-status-restart"
         iconFallback: "system-reboot"
         title: i18nc("@title", "Restart outside active hours to finish updating")
-        description: i18nc("@info", "Raye restarts on its own when updates are ready, never while you're playing or on battery.")
+        description: i18nc("@info", "Slate restarts on its own when updates are ready, never while you're playing or on battery.")
         enabled: page.status !== null
         checked: page.status ? page.status.autoRestart : false
         onToggled: page.status.setAutoRestart(checked)
@@ -88,7 +88,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-recovery"
+        iconName: "org.slate.settings-recovery"
         iconFallback: "edit-undo"
         title: i18nc("@title settings page", "Recovery")
         description: i18nc("@info", "Go back to how your PC was before an update")

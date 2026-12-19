@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Personalization > Desktop environment: KDE Plasma (the Raye desktop) or
+// Personalization > Desktop environment: KDE Plasma (the Slate desktop) or
 // Hyprland, the desktop this account signs in to.
 //
 // Switching now (switchNow): the open apps are written down, the
@@ -29,13 +29,13 @@
 
 #include <functional>
 
-// Where KWin's script answers (org.raye.settings.DesktopSwitch on the
+// Where KWin's script answers (org.slate.settings.DesktopSwitch on the
 // session bus): one for the whole app, so a page that is gone is never
 // called; it hands the answer to whoever waits for it.
 class DesktopSwitchBus : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.raye.settings.DesktopSwitch")
+    Q_CLASSINFO("D-Bus Interface", "org.slate.settings.DesktopSwitch")
 
 public:
     static DesktopSwitchBus *instance();

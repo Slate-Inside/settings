@@ -2,13 +2,13 @@
 set -eu
 
 root=
-key=/usr/share/raye-settings/duxlabs-ppa.asc
-if [ -z "${PKEXEC_UID:-}" ] && [ -n "${RAYE_ROOT:-}" ]; then
-    root=$RAYE_ROOT
-    key=${RAYE_DMS_KEY:-$key}
+key=/usr/share/slate-settings/duxlabs-ppa.asc
+if [ -z "${PKEXEC_UID:-}" ] && [ -n "${SLATE_ROOT:-}" ]; then
+    root=$SLATE_ROOT
+    key=${SLATE_DMS_KEY:-$key}
 fi
-sources=$root/etc/apt/sources.list.d/raye-dms.sources
-pins=$root/etc/apt/preferences.d/raye-dms
+sources=$root/etc/apt/sources.list.d/slate-dms.sources
+pins=$root/etc/apt/preferences.d/slate-dms
 
 die() { echo "dms-setup: $2" >&2; exit "$1"; }
 
@@ -27,7 +27,7 @@ add_source() {
     [ -r "$key" ] || die 1 "the signing key of the Dux Labs PPAs is missing ($key)"
     s=$(suite)
     write "$sources" <<SOURCES
-# Written by Raye Settings (Personalization > Desktop environment):
+# Written by Slate Settings (Personalization > Desktop environment):
 # DankMaterialShell and what it needs, from its makers' PPAs.
 Types: deb
 URIs: https://ppa.launchpadcontent.net/duxlabs/dms/ubuntu
@@ -42,8 +42,8 @@ Components: main
 Signed-By: $key
 SOURCES
     write "$pins" <<'PINS'
-# Written by Raye Settings: the Dux Labs PPAs only bring what Ubuntu and
-# Raye do not have. A package of theirs never replaces one of ours.
+# Written by Slate Settings: the Dux Labs PPAs only bring what Ubuntu and
+# Slate do not have. A package of theirs never replaces one of ours.
 Package: *
 Pin: release o=LP-PPA-duxlabs-dms
 Pin-Priority: 100

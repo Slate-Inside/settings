@@ -163,10 +163,10 @@ private Q_SLOTS:
         }
     }
 
-    // The six languages Raye is written in, as an install of Raye has
+    // The six languages Slate is written in, as an install of Slate has
     // them: one entry each. Portuguese is Brazilian only, even though
     // the language packs carry a "pt" translation too.
-    void theSixLanguagesOfRaye()
+    void theSixLanguagesOfSlate()
     {
         const QStringList locales = {QStringLiteral("de_DE.UTF-8"), QStringLiteral("en_US.UTF-8"), QStringLiteral("es_ES.UTF-8"),
                                      QStringLiteral("fr_FR.UTF-8"), QStringLiteral("it_IT.UTF-8"), QStringLiteral("pt_BR.UTF-8")};

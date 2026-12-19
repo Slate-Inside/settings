@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Apps > Optional features: packs of Raye that can be added or removed
+// Apps > Optional features: packs of Slate that can be added or removed
 // (gaming tools, Windows programs, more languages), each a few system
 // packages installed or removed through PackageKit, which asks for the
-// administrator password itself. The Raye kernel is a pack too, but it
-// is turned on in Raye Update: its row only leads there.
+// administrator password itself. The Slate kernel is a pack too, but it
+// is turned on in Slate Update: its row only leads there.
 // (The file is not named features.h: that is a system header, and this
 // folder is on the include path.)
 #pragma once

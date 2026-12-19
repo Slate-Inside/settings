@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Personalization > Desktop style: rayeshellrc [Appearance] Look. The
+// Personalization > Desktop style: slateshellrc [Appearance] Look. The
 // taskbar, Start and the window frames follow it at once (KConfig::Notify):
 // "windows11" (the default) or "windows10", left-aligned with square
 // corners and tiles in Start.

@@ -21,14 +21,14 @@
             ]
         },
         {
-            "id": "accounts/your-info#raye-pictures",
-            "label": "Pick a Raye picture",
-            "label_fr": "Choisir une image Raye",
-            "label_es": "Elegir una imagen de Raye",
-            "label_de": "Raye-Bild auswählen",
-            "label_pt": "Escolher uma imagem do Raye",
-            "label_it": "Scegli un'immagine di Raye",
-            "label_uk": "Вибір зображення Raye",
+            "id": "accounts/your-info#slate-pictures",
+            "label": "Pick a Slate picture",
+            "label_fr": "Choisir une image Slate",
+            "label_es": "Elegir una imagen de Slate",
+            "label_de": "Slate-Bild auswählen",
+            "label_pt": "Escolher uma imagem do Slate",
+            "label_it": "Scegli un'immagine di Slate",
+            "label_uk": "Вибір зображення Slate",
             "keywords": [
                 "avatar"
             ],

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // System › About: the PC with its name and "Rename this PC", the device
-// specifications and the Raye Linux ones, each with Copy, then the
+// specifications and the SlateOS ones, each with Copy, then the
 // related links (Hardware details, Performance options, Device
 // security, the licence).
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -51,7 +51,7 @@ PageScaffold {
     Expander {
         id: specs
         searchId: "device-specifications"
-        iconName: "org.raye.settings-about"
+        iconName: "org.slate.settings-about"
         iconFallback: "computer"
         title: i18nc("@title", "Device specifications")
         description: info.model !== "" ? info.model : ""
@@ -82,35 +82,35 @@ PageScaffold {
         AboutSpecRow { label: i18nc("@label device specification", "Device model"); value: info.model; last: true }
     }
 
-    // --- Raye Linux specifications ----------------------------------------
+    // --- SlateOS specifications ----------------------------------------
     Expander {
-        searchId: "raye-specifications"
-        iconName: "org.raye.settings"
-        iconFallback: "raye-eye"
-        title: i18nc("@title", "Raye Linux specifications")
+        searchId: "slate-specifications"
+        iconName: "org.slate.settings"
+        iconFallback: "slate-eye"
+        title: i18nc("@title", "SlateOS specifications")
         expanded: true
         headerContent: Button {
-            text: copiedRaye.running ? i18nc("@action:button the text is on the clipboard", "Copied")
+            text: copiedSlate.running ? i18nc("@action:button the text is on the clipboard", "Copied")
                                      : i18nc("@action:button", "Copy")
             enabled: info.ready
-            Accessible.description: i18nc("@info", "Copy the Raye Linux specifications")
+            Accessible.description: i18nc("@info", "Copy the SlateOS specifications")
             onClicked: {
-                info.copyToClipboard(info.rayeSpecificationsText())
-                copiedRaye.restart()
+                info.copyToClipboard(info.slateSpecificationsText())
+                copiedSlate.restart()
             }
-            Timer { id: copiedRaye; interval: 2000 }
+            Timer { id: copiedSlate; interval: 2000 }
         }
 
-        AboutSpecRow { label: i18nc("@label Raye specification", "Edition"); value: info.edition }
-        AboutSpecRow { label: i18nc("@label Raye specification", "Version"); value: info.version }
+        AboutSpecRow { label: i18nc("@label Slate specification", "Edition"); value: info.edition }
+        AboutSpecRow { label: i18nc("@label Slate specification", "Version"); value: info.version }
         AboutSpecRow {
-            label: i18nc("@label Raye specification", "Installed on")
+            label: i18nc("@label Slate specification", "Installed on")
             value: !isNaN(info.installedOn) && info.installedOn.getFullYear() > 1971
                    ? info.installedOn.toLocaleDateString(Qt.locale(), Locale.LongFormat) : ""
         }
         AboutSpecRow {
-            label: i18nc("@label Raye specification", "Kernel")
-            value: info.ready ? (info.kernelKind === "raye" ? i18nc("@info kernel kind", "Raye")
+            label: i18nc("@label Slate specification", "Kernel")
+            value: info.ready ? (info.kernelKind === "slate" ? i18nc("@info kernel kind", "Slate")
                                                                 : i18nc("@info kernel kind", "Standard")) : ""
             detail: info.kernelRelease
             last: true
@@ -121,21 +121,21 @@ PageScaffold {
 
     NavCard {
         searchId: "hardware-details"
-        iconName: "org.raye.settings-hardware"
+        iconName: "org.slate.settings-hardware"
         iconFallback: "preferences-system-hardware"
         title: i18nc("@title settings page", "Hardware details")
         description: i18nc("@info", "Processor, memory, graphics, disks and devices in depth")
         target: "system/hardware-details"
     }
     NavCard {
-        iconName: "org.raye.settings-performance"
+        iconName: "org.slate.settings-performance"
         iconFallback: "speedometer"
         title: i18nc("@title settings page", "Performance options")
         description: i18nc("@info", "Visual effects, or the best performance this PC can give")
         target: "system/performance"
     }
     NavCard {
-        iconName: "org.raye.settings-device-security"
+        iconName: "org.slate.settings-device-security"
         iconFallback: "security-high"
         title: i18nc("@title settings page", "Device security")
         description: i18nc("@info", "Secure Boot, disk encryption and the security chip")
@@ -143,9 +143,9 @@ PageScaffold {
     }
     Card {
         searchId: "licence"
-        iconName: "org.raye.settings"
-        iconFallback: "raye-eye"
-        title: i18nc("@title", "Raye Linux is free software")
+        iconName: "org.slate.settings"
+        iconFallback: "slate-eye"
+        title: i18nc("@title", "SlateOS is free software")
         description: i18nc("@info", "No activation, no license key. You can use it, share it and change it.")
         clickable: true
         actionGlyph: "chevron-right"
@@ -161,11 +161,11 @@ PageScaffold {
     ContentDialog {
         id: licence
         objectName: "licence"
-        title: i18nc("@title:window", "Raye Linux is free software")
+        title: i18nc("@title:window", "SlateOS is free software")
         closeText: i18nc("@action:button", "Close")
         Repeater {
             model: [
-                i18nc("@info license", "Raye Linux is free. It needs no activation and no product key, on as many PCs as you like."),
+                i18nc("@info license", "SlateOS is free. It needs no activation and no product key, on as many PCs as you like."),
                 i18nc("@info license", "It is made of free and open source software, based on Ubuntu. Each program keeps its own license, most of them the GNU General Public License: you may use, study, share and change them."),
                 i18nc("@info license", "The license texts are in the folder /usr/share/common-licenses and next to each program in /usr/share/doc."),
             ]

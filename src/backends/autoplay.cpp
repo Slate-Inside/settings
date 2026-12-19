@@ -4,7 +4,7 @@
 #include <KConfigGroup>
 
 AutoPlaySettings::AutoPlaySettings(QObject *parent)
-    : AutoPlaySettings(QStringLiteral("rayeshellrc"), parent)
+    : AutoPlaySettings(QStringLiteral("slateshellrc"), parent)
 {
 }
 

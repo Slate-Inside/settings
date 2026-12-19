@@ -7,7 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.bluezqt as BluezQt
-import org.raye.settings
+import org.slate.settings
 
 ForYouCard {
     id: card

@@ -4,7 +4,7 @@
 // the choices when something is plugged in.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -25,7 +25,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "autoplay"
-        iconName: "org.raye.settings-autoplay"
+        iconName: "org.slate.settings-autoplay"
         iconFallback: "media-removable"
         title: i18nc("@title", "Use AutoPlay for all media and devices")
         checked: autoPlay.enabled

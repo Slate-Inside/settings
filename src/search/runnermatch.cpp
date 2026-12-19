@@ -27,10 +27,10 @@ QList<RunnerMatch> runnerMatches(const SearchIndex &index, const QString &query,
         // a name typed in full or nearly is a result to put first
         m.categoryRelevance = r.score >= strongScore ? 70 : 50;
         m.relevance = qBound(0.0, r.score / bestScore, 1.0);
-        const QString where = r.breadcrumb.isEmpty() ? i18nd("raye-settings", "Settings")
-                                                     : i18nd("raye-settings", "Settings › %1", r.breadcrumb);
+        const QString where = r.breadcrumb.isEmpty() ? i18nd("slate-settings", "Settings")
+                                                     : i18nd("slate-settings", "Settings › %1", r.breadcrumb);
         m.properties.insert(QStringLiteral("subtext"), where);
-        m.properties.insert(QStringLiteral("category"), i18nd("raye-settings", "Settings"));
+        m.properties.insert(QStringLiteral("category"), i18nd("slate-settings", "Settings"));
         matches.append(m);
     }
     return matches;
@@ -40,9 +40,9 @@ bool runnerCommand(const SearchIndex &index, const QString &id, QString *program
 {
     if (!index.entry(id))
         return false;
-    QString settings = QStandardPaths::findExecutable(QStringLiteral("raye-settings"));
+    QString settings = QStandardPaths::findExecutable(QStringLiteral("slate-settings"));
     if (settings.isEmpty())
-        settings = QStringLiteral("/usr/bin/raye-settings");
+        settings = QStringLiteral("/usr/bin/slate-settings");
     if (program)
         *program = settings;
     if (arguments)

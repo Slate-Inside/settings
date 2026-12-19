@@ -3,7 +3,7 @@
 // small (320 x 200, radius 8) with a window and the taskbar in the
 // current colours and accent. It follows every change on the page.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: preview
@@ -12,7 +12,7 @@ Item {
     property url image
     property color color: Theme.backdropSolid
     property color accent: Theme.accent
-    // draw it as Raye Day ("day") or Raye Night ("night"), else as now
+    // draw it as Slate Day ("day") or Slate Night ("night"), else as now
     property string mode: ""
     readonly property bool night: mode === "" ? Theme.night : mode === "night"
     // the Windows 10 style: taskbar on the left, square corners
@@ -48,9 +48,9 @@ Item {
             width: parent.width * 0.58
             height: parent.height * 0.56
             radius: preview.windows10 ? 0 : 4
-            color: preview.night ? "#212026" : "#ffffff"
+            color: preview.night ? "#202121" : "#ffffff"
             border.width: 1
-            border.color: preview.night ? "#33ffffff" : "#1a17151c"
+            border.color: preview.night ? "#33ffffff" : "#1a161617"
             // everything inside scales with the window, so a small preview
             // (a theme card) looks like the big one
             readonly property real unit: width / 186
@@ -62,7 +62,7 @@ Item {
                     model: 3
                     Rectangle {
                         width: 22 * win.unit; height: Math.max(2, 4 * win.unit); radius: height / 2
-                        color: preview.night ? "#3df1f0f4" : "#3317151c"
+                        color: preview.night ? "#3df0f1f1" : "#33161617"
                     }
                 }
             }
@@ -76,7 +76,7 @@ Item {
                         required property int index
                         required property int modelData
                         width: modelData * win.unit; height: Math.max(3, 6 * win.unit); radius: height / 2
-                        color: preview.night ? (index === 0 ? "#59f1f0f4" : "#33f1f0f4") : (index === 0 ? "#4d17151c" : "#2617151c")
+                        color: preview.night ? (index === 0 ? "#59f0f1f1" : "#33f0f1f1") : (index === 0 ? "#4d161617" : "#26161617")
                     }
                 }
             }
@@ -92,18 +92,18 @@ Item {
             }
         }
 
-        // the taskbar, centred as in Raye, or on the left
+        // the taskbar, centred as in Slate, or on the left
         Rectangle {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             height: Math.round(22 * win.unit)
-            color: preview.night ? "#d9141318" : "#e6f5f4f7"
+            color: preview.night ? "#d9131414" : "#e6f4f4f4"
             Row {
                 x: preview.windows10 ? 6 * win.unit : (parent.width - width) / 2
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 6 * win.unit
-                // Start: the Raye eye's colours
+                // Start: the SlateOS logo's colours
                 Rectangle {
                     width: 12 * win.unit; height: width; radius: preview.windows10 ? 0 : 3 * win.unit
                     gradient: Gradient {
@@ -117,7 +117,7 @@ Item {
                     Rectangle {
                         required property int index
                         width: 12 * win.unit; height: width; radius: preview.windows10 ? 0 : 3 * win.unit
-                        color: preview.night ? "#4df1f0f4" : "#4017151c"
+                        color: preview.night ? "#4df0f1f1" : "#40161617"
                         Rectangle {
                             visible: index === 0
                             anchors.horizontalCenter: parent.horizontalCenter

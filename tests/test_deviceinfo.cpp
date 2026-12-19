@@ -70,10 +70,10 @@ void makeLaptop(const QString &r)
     put(r, QStringLiteral("proc/cpuinfo"), laptopCpuinfo);
     put(r, QStringLiteral("proc/meminfo"), "MemTotal:       16114848 kB\nMemFree:  100 kB\n");
     put(r, QStringLiteral("proc/bus/input/devices"), touchscreen);
-    put(r, QStringLiteral("proc/sys/kernel/osrelease"), "7.0.14-2-raye\n");
+    put(r, QStringLiteral("proc/sys/kernel/osrelease"), "7.0.14-2-slate\n");
     put(r, QStringLiteral("etc/machine-id"), "3f2a9c1e0b7d4e8f9a6b5c4d3e2f1a0b\n");
     put(r, QStringLiteral("etc/os-release"),
-        "PRETTY_NAME=\"Raye Linux 2.0\"\nNAME=\"Raye Linux\"\nVERSION_ID=\"2.0\"\nVERSION=\"2.0\"\nID=raye\n");
+        "PRETTY_NAME=\"SlateOS 2.0\"\nNAME=\"SlateOS\"\nVERSION_ID=\"2.0\"\nVERSION=\"2.0\"\nID=slate\n");
     put(r, QStringLiteral("usr/share/misc/pci.ids"), pciIds);
     put(r, QStringLiteral("sys/class/drm/card1/device/vendor"), "0x8086\n");
     put(r, QStringLiteral("sys/class/drm/card1/device/device"), "0x9a49\n");
@@ -98,7 +98,7 @@ class TestDeviceInfo : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         qputenv("LANGUAGE", "en");
         QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
     }
@@ -218,10 +218,10 @@ private Q_SLOTS:
     void osRelease()
     {
         const auto os = DeviceInfo::parseOsRelease(
-            QStringLiteral("# comment\nNAME=\"Raye Linux\"\nVERSION_ID=0.1\nPRETTY_NAME='Raye Linux 0.1'\nBAD LINE\n"));
-        QCOMPARE(os.value(QStringLiteral("NAME")), QStringLiteral("Raye Linux"));
+            QStringLiteral("# comment\nNAME=\"SlateOS\"\nVERSION_ID=0.1\nPRETTY_NAME='SlateOS 0.1'\nBAD LINE\n"));
+        QCOMPARE(os.value(QStringLiteral("NAME")), QStringLiteral("SlateOS"));
         QCOMPARE(os.value(QStringLiteral("VERSION_ID")), QStringLiteral("0.1"));
-        QCOMPARE(os.value(QStringLiteral("PRETTY_NAME")), QStringLiteral("Raye Linux 0.1"));
+        QCOMPARE(os.value(QStringLiteral("PRETTY_NAME")), QStringLiteral("SlateOS 0.1"));
     }
 
     void gpus()
@@ -252,9 +252,9 @@ private Q_SLOTS:
         QCOMPARE(f.disks, QStringList{QStringLiteral("477 GB SSD SAMSUNG MZVL2512HCJQ-00B00")});
         QCOMPARE(f.penAndTouch, QStringLiteral("touch"));
         QCOMPARE(f.deviceId, QStringLiteral("3F2A9C1E-0B7D-4E8F-9A6B-5C4D3E2F1A0B"));
-        QCOMPARE(f.edition, QStringLiteral("Raye Linux"));
+        QCOMPARE(f.edition, QStringLiteral("SlateOS"));
         QCOMPARE(f.version, QStringLiteral("2.0"));
-        QCOMPARE(f.kernelRelease, QStringLiteral("7.0.14-2-raye"));
+        QCOMPARE(f.kernelRelease, QStringLiteral("7.0.14-2-slate"));
         QVERIFY(f.installedOn.isValid());
     }
 
@@ -283,14 +283,14 @@ private Q_SLOTS:
         QVERIFY(info.ready());
         QCOMPARE(info.chassis(), QStringLiteral("laptop"));
         QCOMPARE(info.memory(), QStringLiteral("16.0 GB (15.4 GB usable)"));
-        QCOMPARE(info.kernelKind(), QStringLiteral("raye"));
+        QCOMPARE(info.kernelKind(), QStringLiteral("slate"));
         QCOMPARE(info.penAndTouch(), QStringLiteral("Touch support"));
         QVERIFY(info.systemType().startsWith(QLatin1String("64-bit operating system")));
         const QString text = info.specificationsText(QStringLiteral("iris"));
         QVERIFY(text.contains(QLatin1String("Device name\tiris")));
         QVERIFY(text.contains(QLatin1String("Processor\t11th Gen Intel Core i7-1165G7 @ 2.80GHz")));
         QVERIFY(text.contains(QLatin1String("Installed RAM\t16.0 GB (15.4 GB usable)")));
-        QVERIFY(info.rayeSpecificationsText().contains(QLatin1String("Edition\tRaye Linux")));
+        QVERIFY(info.slateSpecificationsText().contains(QLatin1String("Edition\tSlateOS")));
     }
 
     void names_data()

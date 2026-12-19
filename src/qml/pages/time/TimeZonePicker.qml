@@ -4,7 +4,7 @@
 // Up/Down move, Enter takes the highlighted zone, Esc closes.
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 Flyout {
     id: picker

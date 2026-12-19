@@ -45,7 +45,7 @@ void stampOf(const QString &path, int depth, QCryptographicHash &hash)
 QString moduleKeywordFile()
 {
     return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation)
-        + QStringLiteral("/raye-settings/module-keywords");
+        + QStringLiteral("/slate-settings/module-keywords");
 }
 
 QStringList moduleKeywordRoots()

@@ -71,7 +71,7 @@ private Q_SLOTS:
         QVERIFY(VpnImportRequest::instance()->request(path));
         QQmlEngine engine;
         QQmlComponent component(&engine);
-        component.setData("import QtQml\nimport org.raye.settings\nQtObject { property string seen: VpnImportRequest.take() }\n", QUrl());
+        component.setData("import QtQml\nimport org.slate.settings\nQtObject { property string seen: VpnImportRequest.take() }\n", QUrl());
         QScopedPointer<QObject> object(component.create());
         QVERIFY2(object, qPrintable(component.errorString()));
         QCOMPARE(object->property("seen").toString(), path);

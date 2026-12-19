@@ -2,7 +2,7 @@
 // A drop-down of the Power page: `choices` is a list of { value, text }
 // and `value` the one in use; chosen() gives the value picked.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 ComboBox {
     id: box

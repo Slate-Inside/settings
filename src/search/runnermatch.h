@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // What the Start menu gets from Settings: the answers of the search
-// runner (raye-settings-runner, org.kde.krunner1 on D-Bus), and the
+// runner (slate-settings-runner, org.kde.krunner1 on D-Bus), and the
 // command that opens one of them. Kept apart from the D-Bus side so the
 // tests can check it.
 #pragma once
@@ -15,7 +15,7 @@
 struct RunnerMatch {
     QString id;       // an index id: "network/wifi", "system/display#night-light"
     QString text;     // the page or row name, in the session's language
-    QString iconName; // a Raye glyph
+    QString iconName; // a Slate glyph
     int categoryRelevance = 50; // 0..100, as KRunner ranks its groups
     double relevance = 0;       // 0..1 inside the group
     QVariantMap properties;     // "subtext": where it is ("System › Display")

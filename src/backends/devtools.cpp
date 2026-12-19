@@ -90,9 +90,9 @@ bool DevTools::logViewerInstalled() const
     return QFileInfo::exists(m_root + QStringLiteral("/usr/bin/ksystemlog"));
 }
 
-bool DevTools::rayeKeyEnrolled() const
+bool DevTools::slateKeyEnrolled() const
 {
-    return std::any_of(m_mokKeys.cbegin(), m_mokKeys.cend(), [](const QString &k) { return isRayeKey(k); });
+    return std::any_of(m_mokKeys.cbegin(), m_mokKeys.cend(), [](const QString &k) { return isSlateKey(k); });
 }
 
 QStringList DevTools::parseMokSubjects(const QString &out)
@@ -111,9 +111,9 @@ QStringList DevTools::parseMokSubjects(const QString &out)
     return keys;
 }
 
-bool DevTools::isRayeKey(const QString &name)
+bool DevTools::isSlateKey(const QString &name)
 {
-    return name.startsWith(QLatin1String("Raye Linux"));
+    return name.startsWith(QLatin1String("SlateOS"));
 }
 
 bool DevTools::hasUnsignedModules(const QByteArray &tainted)
@@ -176,7 +176,7 @@ void DevTools::install(const QString &id)
         if (tool.id != id)
             continue;
         if (!tool.storeId.isEmpty()) {
-            launch({QStringLiteral("raye-store"), QStringLiteral("--open"), tool.storeId});
+            launch({QStringLiteral("slate-store"), QStringLiteral("--open"), tool.storeId});
             return;
         }
         if (!installed(tool))

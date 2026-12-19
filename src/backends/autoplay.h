@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Devices > AutoPlay: what happens when a USB drive or a memory card is
 // plugged in. The devices applet of the taskbar reads it from
-// rayeshellrc:
+// slateshellrc:
 //   [AutoPlay] Enabled          false: nothing happens, whatever is below
 //   [AutoPlay] RemovableDrive   ask | open | nothing
 //   [AutoPlay] MemoryCard       ask | open | nothing (unset: as RemovableDrive)
@@ -21,7 +21,7 @@ class AutoPlaySettings : public QObject
 
 public:
     explicit AutoPlaySettings(QObject *parent = nullptr);
-    // for the tests: another file than the user's rayeshellrc
+    // for the tests: another file than the user's slateshellrc
     explicit AutoPlaySettings(const QString &configFile, QObject *parent = nullptr);
 
     bool enabled() const;

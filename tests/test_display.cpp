@@ -167,7 +167,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         QStandardPaths::setTestModeEnabled(true);
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         m_thread.start();
     }
 
@@ -523,7 +523,7 @@ private Q_SLOTS:
             QVERIFY(f.open(QIODevice::WriteOnly));
             f.write(text);
         };
-        write(system.filePath(QStringLiteral("org.raye.game.desktop")),
+        write(system.filePath(QStringLiteral("org.slate.game.desktop")),
               "[Desktop Entry]\nType=Application\nName=Space Game\nExec=spacegame\nIcon=spacegame\n");
         write(system.filePath(QStringLiteral("hidden.desktop")),
               "[Desktop Entry]\nType=Application\nName=Hidden\nExec=x\nNoDisplay=true\n");
@@ -540,9 +540,9 @@ private Q_SLOTS:
 
         // on: a marked copy in the user's folder, the system's untouched
         QVERIFY(apps.setDedicated(1, true));
-        const QString copy = user + QStringLiteral("/org.raye.game.desktop");
+        const QString copy = user + QStringLiteral("/org.slate.game.desktop");
         QVERIFY(QFile::exists(copy));
-        QFile original(system.filePath(QStringLiteral("org.raye.game.desktop")));
+        QFile original(system.filePath(QStringLiteral("org.slate.game.desktop")));
         QVERIFY(original.open(QIODevice::ReadOnly));
         QVERIFY(!original.readAll().contains("PrefersNonDefaultGPU"));
         GpuApps reread(user, {system.path()});

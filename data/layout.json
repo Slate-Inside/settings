@@ -53,7 +53,7 @@
     "categories": [
         {
             "id": "system",
-            "icon": "org.raye.settings-system",
+            "icon": "org.slate.settings-system",
             "icon_fallback": "preferences-system",
             "name": "System",
             "name_fr": "Système",
@@ -73,7 +73,7 @@
             "pages": [
                 {
                     "id": "system/display",
-                    "icon": "org.raye.settings-display",
+                    "icon": "org.slate.settings-display",
                     "icon_fallback": "preferences-desktop-display",
                     "name": "Display",
                     "name_fr": "Écran",
@@ -98,7 +98,7 @@
                 },
                 {
                     "id": "system/night-light",
-                    "icon": "org.raye.settings-night-light",
+                    "icon": "org.slate.settings-night-light",
                     "icon_fallback": "redshift-status-on",
                     "name": "Night light",
                     "name_fr": "Éclairage nocturne",
@@ -123,7 +123,7 @@
                 },
                 {
                     "id": "system/graphics",
-                    "icon": "org.raye.settings-graphics",
+                    "icon": "org.slate.settings-graphics",
                     "icon_fallback": "preferences-desktop-display",
                     "name": "Graphics",
                     "name_fr": "Graphismes",
@@ -145,7 +145,7 @@
                 },
                 {
                     "id": "system/sound",
-                    "icon": "org.raye.settings-sound",
+                    "icon": "org.slate.settings-sound",
                     "icon_fallback": "audio-volume-high",
                     "name": "Sound",
                     "name_fr": "Son",
@@ -169,7 +169,7 @@
                 },
                 {
                     "id": "system/volume-mixer",
-                    "icon": "org.raye.settings-volume-mixer",
+                    "icon": "org.slate.settings-volume-mixer",
                     "icon_fallback": "audio-volume-medium",
                     "name": "Volume mixer",
                     "name_fr": "Mélangeur de volume",
@@ -190,7 +190,7 @@
                 },
                 {
                     "id": "system/sound-devices",
-                    "icon": "org.raye.settings-sound-devices",
+                    "icon": "org.slate.settings-sound-devices",
                     "icon_fallback": "audio-card",
                     "name": "All sound devices",
                     "name_fr": "Tous les périphériques audio",
@@ -211,7 +211,7 @@
                 },
                 {
                     "id": "system/notifications",
-                    "icon": "org.raye.settings-notifications",
+                    "icon": "org.slate.settings-notifications",
                     "icon_fallback": "preferences-desktop-notification-bell",
                     "name": "Notifications",
                     "name_fr": "Notifications",
@@ -235,7 +235,7 @@
                 },
                 {
                     "id": "system/focus",
-                    "icon": "org.raye.settings-focus",
+                    "icon": "org.slate.settings-focus",
                     "icon_fallback": "clock",
                     "name": "Focus",
                     "name_fr": "Concentration",
@@ -256,7 +256,7 @@
                 },
                 {
                     "id": "system/power",
-                    "icon": "org.raye.settings-power",
+                    "icon": "org.slate.settings-power",
                     "icon_fallback": "battery",
                     "name": "Power & battery",
                     "name_fr": "Alimentation et batterie",
@@ -283,7 +283,7 @@
                 },
                 {
                     "id": "system/storage",
-                    "icon": "org.raye.settings-storage",
+                    "icon": "org.slate.settings-storage",
                     "icon_fallback": "drive-harddisk",
                     "name": "Storage",
                     "name_fr": "Stockage",
@@ -304,7 +304,7 @@
                 },
                 {
                     "id": "system/multitasking",
-                    "icon": "org.raye.settings-multitasking",
+                    "icon": "org.slate.settings-multitasking",
                     "icon_fallback": "preferences-system-windows-effect-presentwindows",
                     "name": "Multitasking",
                     "name_fr": "Multitâche",
@@ -330,7 +330,7 @@
                 },
                 {
                     "id": "system/clipboard",
-                    "icon": "org.raye.settings-clipboard",
+                    "icon": "org.slate.settings-clipboard",
                     "icon_fallback": "edit-paste",
                     "name": "Clipboard",
                     "name_fr": "Presse-papiers",
@@ -351,7 +351,7 @@
                 },
                 {
                     "id": "system/remote-desktop",
-                    "icon": "org.raye.settings-remote-desktop",
+                    "icon": "org.slate.settings-remote-desktop",
                     "icon_fallback": "krdc",
                     "name": "Remote Desktop",
                     "name_fr": "Bureau à distance",
@@ -375,7 +375,7 @@
                 },
                 {
                     "id": "system/advanced",
-                    "icon": "org.raye.settings-advanced",
+                    "icon": "org.slate.settings-advanced",
                     "icon_fallback": "preferences-other",
                     "name": "Advanced",
                     "name_fr": "Avancé",
@@ -396,7 +396,7 @@
                 },
                 {
                     "id": "system/performance",
-                    "icon": "org.raye.settings-performance",
+                    "icon": "org.slate.settings-performance",
                     "icon_fallback": "speedometer",
                     "name": "Performance options",
                     "name_fr": "Options de performances",
@@ -420,7 +420,7 @@
                 },
                 {
                     "id": "system/troubleshoot",
-                    "icon": "org.raye.settings-troubleshoot",
+                    "icon": "org.slate.settings-troubleshoot",
                     "icon_fallback": "tools-wizard",
                     "name": "Troubleshoot",
                     "name_fr": "Dépannage",
@@ -441,7 +441,7 @@
                 },
                 {
                     "id": "system/recovery",
-                    "icon": "org.raye.settings-recovery",
+                    "icon": "org.slate.settings-recovery",
                     "icon_fallback": "system-reboot",
                     "name": "Recovery",
                     "name_fr": "Récupération",
@@ -450,19 +450,19 @@
                     "name_pt": "Recuperação",
                     "name_it": "Ripristino",
                     "name_uk": "Відновлення",
-                    "summary": "Repair Raye, go back, advanced startup",
-                    "summary_fr": "Réparer Raye, revenir en arrière, démarrage avancé",
-                    "summary_es": "Reparar Raye, volver atrás, inicio avanzado",
-                    "summary_de": "Raye reparieren, zurückkehren, erweiterter Start",
-                    "summary_pt": "Reparar o Raye, voltar, inicialização avançada",
-                    "summary_it": "Ripara Raye, torna indietro, avvio avanzato",
-                    "summary_uk": "Відновлення Raye, повернення назад, додаткові параметри запуску",
+                    "summary": "Repair Slate, go back, advanced startup",
+                    "summary_fr": "Réparer Slate, revenir en arrière, démarrage avancé",
+                    "summary_es": "Reparar Slate, volver atrás, inicio avanzado",
+                    "summary_de": "Slate reparieren, zurückkehren, erweiterter Start",
+                    "summary_pt": "Reparar o Slate, voltar, inicialização avançada",
+                    "summary_it": "Ripara Slate, torna indietro, avvio avanzato",
+                    "summary_uk": "Відновлення Slate, повернення назад, додаткові параметри запуску",
                     "type": "qml",
                     "component": "pages/system/RecoveryPage.qml"
                 },
                 {
                     "id": "system/about",
-                    "icon": "org.raye.settings-about",
+                    "icon": "org.slate.settings-about",
                     "icon_fallback": "help-about",
                     "name": "About",
                     "name_fr": "Informations système",
@@ -471,13 +471,13 @@
                     "name_pt": "Sobre",
                     "name_it": "Informazioni su",
                     "name_uk": "Про систему",
-                    "summary": "Device name, specifications, Raye version",
-                    "summary_fr": "Nom de l'appareil, caractéristiques, version de Raye",
-                    "summary_es": "Nombre del dispositivo, especificaciones, versión de Raye",
-                    "summary_de": "Gerätename, Spezifikationen, Raye-Version",
-                    "summary_pt": "Nome do dispositivo, especificações, versão do Raye",
-                    "summary_it": "Nome del dispositivo, specifiche, versione di Raye",
-                    "summary_uk": "Назва пристрою, характеристики, версія Raye",
+                    "summary": "Device name, specifications, Slate version",
+                    "summary_fr": "Nom de l'appareil, caractéristiques, version de Slate",
+                    "summary_es": "Nombre del dispositivo, especificaciones, versión de Slate",
+                    "summary_de": "Gerätename, Spezifikationen, Slate-Version",
+                    "summary_pt": "Nome do dispositivo, especificações, versão do Slate",
+                    "summary_it": "Nome del dispositivo, specifiche, versione di Slate",
+                    "summary_uk": "Назва пристрою, характеристики, версія Slate",
                     "type": "qml",
                     "component": "pages/system/AboutPage.qml",
                     "aliases": [
@@ -486,7 +486,7 @@
                 },
                 {
                     "id": "system/hardware-details",
-                    "icon": "org.raye.settings-hardware",
+                    "icon": "org.slate.settings-hardware",
                     "icon_fallback": "preferences-system-hardware",
                     "name": "Hardware details",
                     "name_fr": "Détails du matériel",
@@ -530,7 +530,7 @@
         },
         {
             "id": "devices",
-            "icon": "org.raye.settings-devices",
+            "icon": "org.slate.settings-devices",
             "icon_fallback": "preferences-system-bluetooth",
             "name": "Bluetooth & devices",
             "name_fr": "Bluetooth et appareils",
@@ -550,7 +550,7 @@
             "pages": [
                 {
                     "id": "devices/bluetooth",
-                    "icon": "org.raye.settings-bluetooth",
+                    "icon": "org.slate.settings-bluetooth",
                     "icon_fallback": "preferences-system-bluetooth",
                     "name": "Bluetooth",
                     "name_fr": "Bluetooth",
@@ -575,7 +575,7 @@
                 },
                 {
                     "id": "devices/printers",
-                    "icon": "org.raye.settings-printers",
+                    "icon": "org.slate.settings-printers",
                     "icon_fallback": "printer",
                     "name": "Printers & scanners",
                     "name_fr": "Imprimantes et scanneurs",
@@ -599,7 +599,7 @@
                 },
                 {
                     "id": "devices/phone",
-                    "icon": "org.raye.settings-phone",
+                    "icon": "org.slate.settings-phone",
                     "icon_fallback": "smartphone",
                     "name": "Phone",
                     "name_fr": "Téléphone",
@@ -623,7 +623,7 @@
                 },
                 {
                     "id": "devices/cameras",
-                    "icon": "org.raye.settings-cameras",
+                    "icon": "org.slate.settings-cameras",
                     "icon_fallback": "camera-web",
                     "name": "Cameras",
                     "name_fr": "Caméras",
@@ -644,7 +644,7 @@
                 },
                 {
                     "id": "devices/mouse",
-                    "icon": "org.raye.settings-mouse",
+                    "icon": "org.slate.settings-mouse",
                     "icon_fallback": "input-mouse",
                     "name": "Mouse",
                     "name_fr": "Souris",
@@ -668,7 +668,7 @@
                 },
                 {
                     "id": "devices/touchpad",
-                    "icon": "org.raye.settings-touchpad",
+                    "icon": "org.slate.settings-touchpad",
                     "icon_fallback": "input-touchpad",
                     "name": "Touchpad",
                     "name_fr": "Pavé tactile",
@@ -693,7 +693,7 @@
                 },
                 {
                     "id": "devices/pen",
-                    "icon": "org.raye.settings-pen",
+                    "icon": "org.slate.settings-pen",
                     "icon_fallback": "input-tablet",
                     "name": "Pen & tablet",
                     "name_fr": "Stylet et tablette",
@@ -718,7 +718,7 @@
                 },
                 {
                     "id": "devices/autoplay",
-                    "icon": "org.raye.settings-autoplay",
+                    "icon": "org.slate.settings-autoplay",
                     "icon_fallback": "media-removable",
                     "name": "AutoPlay",
                     "name_fr": "Exécution automatique",
@@ -745,7 +745,7 @@
         },
         {
             "id": "network",
-            "icon": "org.raye.settings-network",
+            "icon": "org.slate.settings-network",
             "icon_fallback": "preferences-system-network",
             "name": "Network & internet",
             "name_fr": "Réseau et Internet",
@@ -775,7 +775,7 @@
             "pages": [
                 {
                     "id": "network/wifi",
-                    "icon": "org.raye.settings-wifi",
+                    "icon": "org.slate.settings-wifi",
                     "icon_fallback": "network-wireless",
                     "name": "Wi-Fi",
                     "name_fr": "Wi-Fi",
@@ -800,7 +800,7 @@
                 },
                 {
                     "id": "network/known-networks",
-                    "icon": "org.raye.settings-known-networks",
+                    "icon": "org.slate.settings-known-networks",
                     "icon_fallback": "network-wireless-connected-100",
                     "name": "Manage known networks",
                     "name_fr": "Gérer les réseaux connus",
@@ -822,7 +822,7 @@
                 },
                 {
                     "id": "network/ethernet",
-                    "icon": "org.raye.settings-ethernet",
+                    "icon": "org.slate.settings-ethernet",
                     "icon_fallback": "network-wired",
                     "name": "Ethernet",
                     "name_fr": "Ethernet",
@@ -846,7 +846,7 @@
                 },
                 {
                     "id": "network/vpn",
-                    "icon": "org.raye.settings-vpn",
+                    "icon": "org.slate.settings-vpn",
                     "icon_fallback": "network-vpn",
                     "name": "VPN",
                     "name_fr": "VPN",
@@ -867,7 +867,7 @@
                 },
                 {
                     "id": "network/hotspot",
-                    "icon": "org.raye.settings-hotspot",
+                    "icon": "org.slate.settings-hotspot",
                     "icon_fallback": "network-wireless-hotspot",
                     "name": "Mobile hotspot",
                     "name_fr": "Point d'accès mobile",
@@ -892,7 +892,7 @@
                 },
                 {
                     "id": "network/airplane-mode",
-                    "icon": "org.raye.settings-airplane-mode",
+                    "icon": "org.slate.settings-airplane-mode",
                     "icon_fallback": "airplane-mode",
                     "name": "Airplane mode",
                     "name_fr": "Mode avion",
@@ -914,7 +914,7 @@
                 },
                 {
                     "id": "network/proxy",
-                    "icon": "org.raye.settings-proxy",
+                    "icon": "org.slate.settings-proxy",
                     "icon_fallback": "preferences-system-network-proxy",
                     "name": "Proxy",
                     "name_fr": "Proxy",
@@ -938,7 +938,7 @@
                 },
                 {
                     "id": "network/advanced",
-                    "icon": "org.raye.settings-network-advanced",
+                    "icon": "org.slate.settings-network-advanced",
                     "icon_fallback": "preferences-system-network",
                     "name": "Advanced network settings",
                     "name_fr": "Paramètres réseau avancés",
@@ -964,7 +964,7 @@
         },
         {
             "id": "personalization",
-            "icon": "org.raye.settings-personalization",
+            "icon": "org.slate.settings-personalization",
             "icon_fallback": "preferences-desktop-theme-global",
             "name": "Personalization",
             "name_fr": "Personnalisation",
@@ -984,7 +984,7 @@
             "pages": [
                 {
                     "id": "personalization/background",
-                    "icon": "org.raye.settings-background",
+                    "icon": "org.slate.settings-background",
                     "icon_fallback": "preferences-desktop-wallpaper",
                     "name": "Background",
                     "name_fr": "Arrière-plan",
@@ -1008,7 +1008,7 @@
                 },
                 {
                     "id": "personalization/colors",
-                    "icon": "org.raye.settings-colors",
+                    "icon": "org.slate.settings-colors",
                     "icon_fallback": "preferences-desktop-color",
                     "name": "Colors",
                     "name_fr": "Couleurs",
@@ -1032,7 +1032,7 @@
                 },
                 {
                     "id": "personalization/themes",
-                    "icon": "org.raye.settings-themes",
+                    "icon": "org.slate.settings-themes",
                     "icon_fallback": "preferences-desktop-theme-global",
                     "name": "Themes",
                     "name_fr": "Thèmes",
@@ -1041,13 +1041,13 @@
                     "name_pt": "Temas",
                     "name_it": "Temi",
                     "name_uk": "Теми",
-                    "summary": "Raye Night, Raye Day and your own",
-                    "summary_fr": "Raye Nuit, Raye Jour et les vôtres",
-                    "summary_es": "Raye Night, Raye Day y los tuyos",
-                    "summary_de": "Raye Night, Raye Day und eigene Designs",
-                    "summary_pt": "Raye Night, Raye Day e os seus",
-                    "summary_it": "Raye Night, Raye Day e i tuoi",
-                    "summary_uk": "Raye Night, Raye Day та ваші власні",
+                    "summary": "Slate Night, Slate Day and your own",
+                    "summary_fr": "Slate Nuit, Slate Jour et les vôtres",
+                    "summary_es": "Slate Night, Slate Day y los tuyos",
+                    "summary_de": "Slate Night, Slate Day und eigene Designs",
+                    "summary_pt": "Slate Night, Slate Day e os seus",
+                    "summary_it": "Slate Night, Slate Day e i tuoi",
+                    "summary_uk": "Slate Night, Slate Day та ваші власні",
                     "type": "qml",
                     "component": "pages/personalization/ThemesPage.qml",
                     "aliases": [
@@ -1061,7 +1061,7 @@
                 },
                 {
                     "id": "personalization/desktop",
-                    "icon": "org.raye.settings-personalization",
+                    "icon": "org.slate.settings-personalization",
                     "icon_fallback": "preferences-desktop",
                     "name": "Desktop environment",
                     "name_fr": "Environnement de bureau",
@@ -1082,7 +1082,7 @@
                 },
                 {
                     "id": "personalization/lock-screen",
-                    "icon": "org.raye.settings-lock-screen",
+                    "icon": "org.slate.settings-lock-screen",
                     "icon_fallback": "system-lock-screen",
                     "name": "Lock screen",
                     "name_fr": "Écran de verrouillage",
@@ -1103,7 +1103,7 @@
                 },
                 {
                     "id": "personalization/text-input",
-                    "icon": "org.raye.settings-text-input",
+                    "icon": "org.slate.settings-text-input",
                     "icon_fallback": "input-keyboard-virtual",
                     "name": "Text input",
                     "name_fr": "Saisie de texte",
@@ -1127,7 +1127,7 @@
                 },
                 {
                     "id": "personalization/start",
-                    "icon": "org.raye.settings-start",
+                    "icon": "org.slate.settings-start",
                     "icon_fallback": "start-here",
                     "name": "Start",
                     "name_fr": "Démarrer",
@@ -1148,7 +1148,7 @@
                 },
                 {
                     "id": "personalization/start-folders",
-                    "icon": "org.raye.settings-start-folders",
+                    "icon": "org.slate.settings-start-folders",
                     "icon_fallback": "folder",
                     "name": "Folders",
                     "name_fr": "Dossiers",
@@ -1169,7 +1169,7 @@
                 },
                 {
                     "id": "personalization/taskbar",
-                    "icon": "org.raye.settings-taskbar",
+                    "icon": "org.slate.settings-taskbar",
                     "icon_fallback": "configure",
                     "name": "Taskbar",
                     "name_fr": "Barre des tâches",
@@ -1190,7 +1190,7 @@
                 },
                 {
                     "id": "personalization/fonts",
-                    "icon": "org.raye.settings-fonts",
+                    "icon": "org.slate.settings-fonts",
                     "icon_fallback": "preferences-desktop-font",
                     "name": "Fonts",
                     "name_fr": "Polices",
@@ -1215,7 +1215,7 @@
                 },
                 {
                     "id": "personalization/sounds",
-                    "icon": "org.raye.settings-sounds",
+                    "icon": "org.slate.settings-sounds",
                     "icon_fallback": "preferences-desktop-notification",
                     "name": "Sounds",
                     "name_fr": "Sons",
@@ -1241,7 +1241,7 @@
         },
         {
             "id": "apps",
-            "icon": "org.raye.settings-apps",
+            "icon": "org.slate.settings-apps",
             "icon_fallback": "preferences-desktop-default-applications",
             "name": "Apps",
             "name_fr": "Applications",
@@ -1260,7 +1260,7 @@
             "pages": [
                 {
                     "id": "apps/installed",
-                    "icon": "org.raye.settings-installed-apps",
+                    "icon": "org.slate.settings-installed-apps",
                     "icon_fallback": "applications-other",
                     "name": "Installed apps",
                     "name_fr": "Applications installées",
@@ -1284,7 +1284,7 @@
                 },
                 {
                     "id": "apps/default",
-                    "icon": "org.raye.settings-default-apps",
+                    "icon": "org.slate.settings-default-apps",
                     "icon_fallback": "preferences-desktop-default-applications",
                     "name": "Default apps",
                     "name_fr": "Applications par défaut",
@@ -1309,7 +1309,7 @@
                 },
                 {
                     "id": "apps/startup",
-                    "icon": "org.raye.settings-startup",
+                    "icon": "org.slate.settings-startup",
                     "icon_fallback": "system-run",
                     "name": "Startup",
                     "name_fr": "Démarrage",
@@ -1333,7 +1333,7 @@
                 },
                 {
                     "id": "apps/features",
-                    "icon": "org.raye.settings-features",
+                    "icon": "org.slate.settings-features",
                     "icon_fallback": "package-x-generic",
                     "name": "Optional features",
                     "name_fr": "Fonctionnalités facultatives",
@@ -1356,7 +1356,7 @@
         },
         {
             "id": "accounts",
-            "icon": "org.raye.settings-accounts",
+            "icon": "org.slate.settings-accounts",
             "icon_fallback": "system-users",
             "name": "Accounts",
             "name_fr": "Comptes",
@@ -1376,7 +1376,7 @@
             "pages": [
                 {
                     "id": "accounts/your-info",
-                    "icon": "org.raye.settings-your-info",
+                    "icon": "org.slate.settings-your-info",
                     "icon_fallback": "user-identity",
                     "name": "Your info",
                     "name_fr": "Vos informations",
@@ -1399,16 +1399,16 @@
                     ]
                 },
                 {
-                    "id": "accounts/raye-account",
-                    "icon": "org.raye.settings-your-info",
+                    "id": "accounts/slate-account",
+                    "icon": "org.slate.settings-your-info",
                     "icon_fallback": "user-identity",
-                    "name": "Raye account",
-                    "name_fr": "Compte Raye",
-                    "name_es": "Cuenta de Raye",
-                    "name_de": "Raye-Konto",
-                    "name_pt": "Conta Raye",
-                    "name_it": "Account Raye",
-                    "name_uk": "Обліковий запис Raye",
+                    "name": "Slate account",
+                    "name_fr": "Compte Slate",
+                    "name_es": "Cuenta de Slate",
+                    "name_de": "Slate-Konto",
+                    "name_pt": "Conta Slate",
+                    "name_it": "Account Slate",
+                    "name_uk": "Обліковий запис Slate",
                     "summary": "Sign in, sync your settings across your PCs",
                     "summary_fr": "Se connecter, synchroniser vos paramètres entre vos PC",
                     "summary_es": "Inicia sesión, sincroniza tu configuración entre tus PC",
@@ -1417,20 +1417,20 @@
                     "summary_it": "Accedi, sincronizza le impostazioni tra i tuoi PC",
                     "summary_uk": "Увійдіть, синхронізуйте свої параметри між ПК",
                     "type": "qml",
-                    "component": "pages/accounts/RayeAccountPage.qml",
-                    "requires": "raye-account"
+                    "component": "pages/accounts/SlateAccountPage.qml",
+                    "requires": "slate-account"
                 },
                 {
-                    "id": "accounts/raye-backup",
-                    "icon": "org.raye.settings-backup",
+                    "id": "accounts/slate-backup",
+                    "icon": "org.slate.settings-backup",
                     "icon_fallback": "folder-sync",
-                    "name": "Raye backup",
-                    "name_fr": "Sauvegarde Raye",
-                    "name_es": "Copia de seguridad de Raye",
-                    "name_de": "Raye-Sicherung",
-                    "name_pt": "Backup do Raye",
-                    "name_it": "Backup di Raye",
-                    "name_uk": "Резервне копіювання Raye",
+                    "name": "Slate backup",
+                    "name_fr": "Sauvegarde Slate",
+                    "name_es": "Copia de seguridad de Slate",
+                    "name_de": "Slate-Sicherung",
+                    "name_pt": "Backup do Slate",
+                    "name_it": "Backup di Slate",
+                    "name_uk": "Резервне копіювання Slate",
                     "summary": "What follows you to your other PCs",
                     "summary_fr": "Ce qui vous suit sur vos autres PC",
                     "summary_es": "Lo que te acompaña a tus otros PC",
@@ -1439,12 +1439,12 @@
                     "summary_it": "Cosa ti segue sugli altri PC",
                     "summary_uk": "Що синхронізується з іншими вашими ПК",
                     "type": "qml",
-                    "component": "pages/accounts/RayeBackupPage.qml",
-                    "requires": "raye-account"
+                    "component": "pages/accounts/SlateBackupPage.qml",
+                    "requires": "slate-account"
                 },
                 {
                     "id": "accounts/windows-files",
-                    "icon": "org.raye.settings-backup",
+                    "icon": "org.slate.settings-backup",
                     "icon_fallback": "folder-download",
                     "name": "Files from Windows",
                     "name_fr": "Fichiers de Windows",
@@ -1465,7 +1465,7 @@
                 },
                 {
                     "id": "accounts/your-devices",
-                    "icon": "org.raye.settings-devices",
+                    "icon": "org.slate.settings-devices",
                     "icon_fallback": "computer",
                     "name": "Your devices",
                     "name_fr": "Vos appareils",
@@ -1474,20 +1474,20 @@
                     "name_pt": "Seus dispositivos",
                     "name_it": "I tuoi dispositivi",
                     "name_uk": "Ваші пристрої",
-                    "summary": "The PCs signed in to your Raye account",
-                    "summary_fr": "Les PC connectés à votre compte Raye",
-                    "summary_es": "Los PC con sesión iniciada en tu cuenta de Raye",
-                    "summary_de": "Die bei Ihrem Raye-Konto angemeldeten PCs",
-                    "summary_pt": "Os PCs conectados à sua conta Raye",
-                    "summary_it": "I PC connessi all'account Raye",
-                    "summary_uk": "ПК, на яких виконано вхід до вашого облікового запису Raye",
+                    "summary": "The PCs signed in to your Slate account",
+                    "summary_fr": "Les PC connectés à votre compte Slate",
+                    "summary_es": "Los PC con sesión iniciada en tu cuenta de Slate",
+                    "summary_de": "Die bei Ihrem Slate-Konto angemeldeten PCs",
+                    "summary_pt": "Os PCs conectados à sua conta Slate",
+                    "summary_it": "I PC connessi all'account Slate",
+                    "summary_uk": "ПК, на яких виконано вхід до вашого облікового запису Slate",
                     "type": "qml",
                     "component": "pages/accounts/YourDevicesPage.qml",
-                    "requires": "raye-account"
+                    "requires": "slate-account"
                 },
                 {
                     "id": "accounts/sign-in",
-                    "icon": "org.raye.settings-sign-in",
+                    "icon": "org.slate.settings-sign-in",
                     "icon_fallback": "preferences-desktop-user-password",
                     "name": "Sign-in options",
                     "name_fr": "Options de connexion",
@@ -1508,7 +1508,7 @@
                 },
                 {
                     "id": "accounts/email",
-                    "icon": "org.raye.settings-email",
+                    "icon": "org.slate.settings-email",
                     "icon_fallback": "preferences-system-users",
                     "name": "Email & accounts",
                     "name_fr": "Courrier et comptes",
@@ -1533,7 +1533,7 @@
                 },
                 {
                     "id": "accounts/other-users",
-                    "icon": "org.raye.settings-other-users",
+                    "icon": "org.slate.settings-other-users",
                     "icon_fallback": "system-users",
                     "name": "Other users",
                     "name_fr": "Autres utilisateurs",
@@ -1556,7 +1556,7 @@
         },
         {
             "id": "time",
-            "icon": "org.raye.settings-time",
+            "icon": "org.slate.settings-time",
             "icon_fallback": "preferences-system-time",
             "name": "Time & language",
             "name_fr": "Heure et langue",
@@ -1575,7 +1575,7 @@
             "pages": [
                 {
                     "id": "time/date-time",
-                    "icon": "org.raye.settings-date-time",
+                    "icon": "org.slate.settings-date-time",
                     "icon_fallback": "preferences-system-time",
                     "name": "Date & time",
                     "name_fr": "Date et heure",
@@ -1599,7 +1599,7 @@
                 },
                 {
                     "id": "time/language",
-                    "icon": "org.raye.settings-language",
+                    "icon": "org.slate.settings-language",
                     "icon_fallback": "preferences-desktop-locale",
                     "name": "Language & region",
                     "name_fr": "Langue et région",
@@ -1625,7 +1625,7 @@
                 },
                 {
                     "id": "time/typing",
-                    "icon": "org.raye.settings-typing",
+                    "icon": "org.slate.settings-typing",
                     "icon_fallback": "input-keyboard",
                     "name": "Typing",
                     "name_fr": "Saisie",
@@ -1651,7 +1651,7 @@
         },
         {
             "id": "gaming",
-            "icon": "org.raye.settings-gaming",
+            "icon": "org.slate.settings-gaming",
             "icon_fallback": "applications-games",
             "name": "Gaming",
             "name_fr": "Jeux",
@@ -1670,7 +1670,7 @@
             "pages": [
                 {
                     "id": "gaming/game-mode",
-                    "icon": "org.raye.settings-game-mode",
+                    "icon": "org.slate.settings-game-mode",
                     "icon_fallback": "applications-games",
                     "name": "Game Mode",
                     "name_fr": "Mode jeu",
@@ -1688,11 +1688,11 @@
                     "summary_uk": "Швидкодія під час гри",
                     "type": "qml",
                     "component": "pages/gaming/GamingPage.qml",
-                    "kcm": "raye:gaming"
+                    "kcm": "slate:gaming"
                 },
                 {
                     "id": "gaming/controllers",
-                    "icon": "org.raye.settings-controllers",
+                    "icon": "org.slate.settings-controllers",
                     "icon_fallback": "input-gamepad",
                     "name": "Controllers",
                     "name_fr": "Manettes",
@@ -1716,7 +1716,7 @@
                 },
                 {
                     "id": "gaming/captures",
-                    "icon": "org.raye.settings-captures",
+                    "icon": "org.slate.settings-captures",
                     "icon_fallback": "folder-videos",
                     "name": "Captures",
                     "name_fr": "Captures",
@@ -1737,7 +1737,7 @@
                 },
                 {
                     "id": "gaming/windows-programs",
-                    "icon": "org.raye.settings-windows-programs",
+                    "icon": "org.slate.settings-windows-programs",
                     "icon_fallback": "application-x-ms-dos-executable",
                     "name": "Windows programs",
                     "name_fr": "Programmes Windows",
@@ -1760,7 +1760,7 @@
         },
         {
             "id": "accessibility",
-            "icon": "org.raye.settings-accessibility",
+            "icon": "org.slate.settings-accessibility",
             "icon_fallback": "preferences-desktop-accessibility",
             "name": "Accessibility",
             "name_fr": "Accessibilité",
@@ -1779,7 +1779,7 @@
             "pages": [
                 {
                     "id": "accessibility/text-size",
-                    "icon": "org.raye.settings-text-size",
+                    "icon": "org.slate.settings-text-size",
                     "icon_fallback": "format-font-size-more",
                     "name": "Text size",
                     "name_fr": "Taille du texte",
@@ -1800,7 +1800,7 @@
                 },
                 {
                     "id": "accessibility/visual-effects",
-                    "icon": "org.raye.settings-visual-effects",
+                    "icon": "org.slate.settings-visual-effects",
                     "icon_fallback": "preferences-desktop-effects",
                     "name": "Visual effects",
                     "name_fr": "Effets visuels",
@@ -1824,7 +1824,7 @@
                 },
                 {
                     "id": "accessibility/mouse-pointer",
-                    "icon": "org.raye.settings-mouse-pointer",
+                    "icon": "org.slate.settings-mouse-pointer",
                     "icon_fallback": "cursor-arrow",
                     "name": "Mouse pointer and touch",
                     "name_fr": "Pointeur de souris et toucher",
@@ -1848,7 +1848,7 @@
                 },
                 {
                     "id": "accessibility/magnifier",
-                    "icon": "org.raye.settings-magnifier",
+                    "icon": "org.slate.settings-magnifier",
                     "icon_fallback": "zoom-in",
                     "name": "Magnifier",
                     "name_fr": "Loupe",
@@ -1869,7 +1869,7 @@
                 },
                 {
                     "id": "accessibility/color-filters",
-                    "icon": "org.raye.settings-color-filters",
+                    "icon": "org.slate.settings-color-filters",
                     "icon_fallback": "preferences-desktop-color",
                     "name": "Color filters",
                     "name_fr": "Filtres de couleur",
@@ -1890,7 +1890,7 @@
                 },
                 {
                     "id": "accessibility/screen-reader",
-                    "icon": "org.raye.settings-screen-reader",
+                    "icon": "org.slate.settings-screen-reader",
                     "icon_fallback": "preferences-desktop-accessibility",
                     "name": "Screen reader",
                     "name_fr": "Lecteur d'écran",
@@ -1911,7 +1911,7 @@
                 },
                 {
                     "id": "accessibility/audio",
-                    "icon": "org.raye.settings-accessibility-audio",
+                    "icon": "org.slate.settings-accessibility-audio",
                     "icon_fallback": "audio-volume-high",
                     "name": "Audio",
                     "name_fr": "Audio",
@@ -1932,7 +1932,7 @@
                 },
                 {
                     "id": "accessibility/keyboard",
-                    "icon": "org.raye.settings-accessibility-keyboard",
+                    "icon": "org.slate.settings-accessibility-keyboard",
                     "icon_fallback": "input-keyboard",
                     "name": "Keyboard",
                     "name_fr": "Clavier",
@@ -1956,7 +1956,7 @@
                 },
                 {
                     "id": "accessibility/mouse",
-                    "icon": "org.raye.settings-accessibility-mouse",
+                    "icon": "org.slate.settings-accessibility-mouse",
                     "icon_fallback": "input-mouse",
                     "name": "Mouse",
                     "name_fr": "Souris",
@@ -1979,7 +1979,7 @@
         },
         {
             "id": "privacy",
-            "icon": "org.raye.settings-privacy",
+            "icon": "org.slate.settings-privacy",
             "icon_fallback": "preferences-security",
             "name": "Privacy & security",
             "name_fr": "Confidentialité et sécurité",
@@ -1998,7 +1998,7 @@
             "pages": [
                 {
                     "id": "privacy/device-security",
-                    "icon": "org.raye.settings-device-security",
+                    "icon": "org.slate.settings-device-security",
                     "icon_fallback": "security-high",
                     "name": "Device security",
                     "name_fr": "Sécurité de l'appareil",
@@ -2016,14 +2016,14 @@
                     "summary_uk": "Secure Boot, шифрування диска, брандмауер",
                     "type": "qml",
                     "component": "pages/privacy/DeviceSecurityPage.qml",
-                    "kcm": "raye:security",
+                    "kcm": "slate:security",
                     "aliases": [
                         "kcm_firewall"
                     ]
                 },
                 {
                     "id": "privacy/virus",
-                    "icon": "org.raye.settings-virus",
+                    "icon": "org.slate.settings-virus",
                     "icon_fallback": "security-high",
                     "name": "Virus & threat protection",
                     "name_fr": "Protection contre les virus et les menaces",
@@ -2032,19 +2032,19 @@
                     "name_pt": "Proteção contra vírus e ameaças",
                     "name_it": "Protezione da virus e minacce",
                     "name_uk": "Захист від вірусів і загроз",
-                    "summary": "How Raye keeps your PC safe",
-                    "summary_fr": "Comment Raye protège votre PC",
-                    "summary_es": "Cómo mantiene Raye seguro tu PC",
-                    "summary_de": "Wie Raye Ihren PC schützt",
-                    "summary_pt": "Como o Raye mantém seu PC seguro",
-                    "summary_it": "Come Raye protegge il PC",
-                    "summary_uk": "Як Raye захищає ваш ПК",
+                    "summary": "How Slate keeps your PC safe",
+                    "summary_fr": "Comment Slate protège votre PC",
+                    "summary_es": "Cómo mantiene Slate seguro tu PC",
+                    "summary_de": "Wie Slate Ihren PC schützt",
+                    "summary_pt": "Como o Slate mantém seu PC seguro",
+                    "summary_it": "Come Slate protegge il PC",
+                    "summary_uk": "Як Slate захищає ваш ПК",
                     "type": "qml",
                     "component": "pages/privacy/VirusPage.qml"
                 },
                 {
                     "id": "privacy/location",
-                    "icon": "org.raye.settings-location",
+                    "icon": "org.slate.settings-location",
                     "icon_fallback": "mark-location",
                     "name": "Location",
                     "name_fr": "Localisation",
@@ -2065,7 +2065,7 @@
                 },
                 {
                     "id": "privacy/camera",
-                    "icon": "org.raye.settings-privacy-camera",
+                    "icon": "org.slate.settings-privacy-camera",
                     "icon_fallback": "camera-web",
                     "name": "Camera",
                     "name_fr": "Caméra",
@@ -2086,7 +2086,7 @@
                 },
                 {
                     "id": "privacy/microphone",
-                    "icon": "org.raye.settings-microphone",
+                    "icon": "org.slate.settings-microphone",
                     "icon_fallback": "audio-input-microphone",
                     "name": "Microphone",
                     "name_fr": "Microphone",
@@ -2107,7 +2107,7 @@
                 },
                 {
                     "id": "privacy/screenshots",
-                    "icon": "org.raye.settings-screenshots",
+                    "icon": "org.slate.settings-screenshots",
                     "icon_fallback": "camera-photo",
                     "name": "Screenshots",
                     "name_fr": "Captures d'écran",
@@ -2128,7 +2128,7 @@
                 },
                 {
                     "id": "privacy/background-apps",
-                    "icon": "org.raye.settings-background-apps",
+                    "icon": "org.slate.settings-background-apps",
                     "icon_fallback": "system-run",
                     "name": "Background apps",
                     "name_fr": "Applications en arrière-plan",
@@ -2149,7 +2149,7 @@
                 },
                 {
                     "id": "privacy/files",
-                    "icon": "org.raye.settings-privacy-files",
+                    "icon": "org.slate.settings-privacy-files",
                     "icon_fallback": "folder",
                     "name": "File system",
                     "name_fr": "Système de fichiers",
@@ -2170,7 +2170,7 @@
                 },
                 {
                     "id": "privacy/diagnostics",
-                    "icon": "org.raye.settings-diagnostics",
+                    "icon": "org.slate.settings-diagnostics",
                     "icon_fallback": "help-feedback",
                     "name": "Diagnostics & feedback",
                     "name_fr": "Diagnostics et retours",
@@ -2179,13 +2179,13 @@
                     "name_pt": "Diagnóstico e comentários",
                     "name_it": "Diagnostica e feedback",
                     "name_uk": "Діагностика та відгуки",
-                    "summary": "What Raye sends, and what it does not",
-                    "summary_fr": "Ce que Raye envoie, et ce qu'il n'envoie pas",
-                    "summary_es": "Lo que envía Raye y lo que no",
-                    "summary_de": "Was Raye sendet und was nicht",
-                    "summary_pt": "O que o Raye envia e o que não envia",
-                    "summary_it": "Cosa invia Raye e cosa no",
-                    "summary_uk": "Що надсилає Raye, а що — ні",
+                    "summary": "What Slate sends, and what it does not",
+                    "summary_fr": "Ce que Slate envoie, et ce qu'il n'envoie pas",
+                    "summary_es": "Lo que envía Slate y lo que no",
+                    "summary_de": "Was Slate sendet und was nicht",
+                    "summary_pt": "O que o Slate envia e o que não envia",
+                    "summary_it": "Cosa invia Slate e cosa no",
+                    "summary_uk": "Що надсилає Slate, а що — ні",
                     "type": "qml",
                     "component": "pages/privacy/DiagnosticsPage.qml",
                     "aliases": [
@@ -2194,7 +2194,7 @@
                 },
                 {
                     "id": "privacy/activity-history",
-                    "icon": "org.raye.settings-activity-history",
+                    "icon": "org.slate.settings-activity-history",
                     "icon_fallback": "document-open-recent",
                     "name": "Activity history",
                     "name_fr": "Historique d'activité",
@@ -2219,7 +2219,7 @@
                 },
                 {
                     "id": "privacy/file-search",
-                    "icon": "org.raye.settings-file-search",
+                    "icon": "org.slate.settings-file-search",
                     "icon_fallback": "search",
                     "name": "Searching your files",
                     "name_fr": "Recherche dans vos fichiers",
@@ -2246,15 +2246,15 @@
         },
         {
             "id": "update",
-            "icon": "org.raye.settings-update",
+            "icon": "org.slate.settings-update",
             "icon_fallback": "system-software-update",
-            "name": "Raye Update",
-            "name_fr": "Raye Update",
-            "name_es": "Raye Update",
-            "name_de": "Raye Update",
-            "name_pt": "Raye Update",
-            "name_it": "Raye Update",
-            "name_uk": "Оновлення Raye",
+            "name": "Slate Update",
+            "name_fr": "Slate Update",
+            "name_es": "Slate Update",
+            "name_de": "Slate Update",
+            "name_pt": "Slate Update",
+            "name_it": "Slate Update",
+            "name_uk": "Оновлення Slate",
             "summary": "Updates, drivers, firmware",
             "summary_fr": "Mises à jour, pilotes, micrologiciels",
             "summary_es": "Actualizaciones, controladores, firmware",
@@ -2265,16 +2265,16 @@
             "landing": "pages/update/UpdatePage.qml",
             "pages": [
                 {
-                    "id": "update/raye-update",
-                    "icon": "org.raye.settings-raye-update",
+                    "id": "update/slate-update",
+                    "icon": "org.slate.settings-slate-update",
                     "icon_fallback": "system-software-update",
-                    "name": "Raye Update",
-                    "name_fr": "Raye Update",
-                    "name_es": "Raye Update",
-                    "name_de": "Raye Update",
-                    "name_pt": "Raye Update",
-                    "name_it": "Raye Update",
-                    "name_uk": "Оновлення Raye",
+                    "name": "Slate Update",
+                    "name_fr": "Slate Update",
+                    "name_es": "Slate Update",
+                    "name_de": "Slate Update",
+                    "name_pt": "Slate Update",
+                    "name_it": "Slate Update",
+                    "name_uk": "Оновлення Slate",
                     "summary": "Check for updates and install them",
                     "summary_fr": "Rechercher des mises à jour et les installer",
                     "summary_es": "Busca actualizaciones e instálalas",
@@ -2284,11 +2284,11 @@
                     "summary_uk": "Перевірка та інсталяція оновлень",
                     "type": "qml",
                     "component": "pages/update/UpdatePage.qml",
-                    "kcm": "raye:update"
+                    "kcm": "slate:update"
                 },
                 {
                     "id": "update/history",
-                    "icon": "org.raye.settings-update-history",
+                    "icon": "org.slate.settings-update-history",
                     "icon_fallback": "view-history",
                     "name": "Update history",
                     "name_fr": "Historique des mises à jour",
@@ -2309,7 +2309,7 @@
                 },
                 {
                     "id": "update/drivers",
-                    "icon": "org.raye.settings-drivers",
+                    "icon": "org.slate.settings-drivers",
                     "icon_fallback": "preferences-system-hardware",
                     "name": "Optional updates",
                     "name_fr": "Mises à jour facultatives",
@@ -2327,11 +2327,11 @@
                     "summary_uk": "Драйвери для вашого обладнання",
                     "type": "qml",
                     "component": "pages/update/DriversPage.qml",
-                    "kcm": "raye:drivers"
+                    "kcm": "slate:drivers"
                 },
                 {
                     "id": "update/firmware",
-                    "icon": "org.raye.settings-firmware",
+                    "icon": "org.slate.settings-firmware",
                     "icon_fallback": "cpu",
                     "name": "Firmware updates",
                     "name_fr": "Mises à jour du micrologiciel",
@@ -2352,7 +2352,7 @@
                 },
                 {
                     "id": "update/advanced",
-                    "icon": "org.raye.settings-update-advanced",
+                    "icon": "org.slate.settings-update-advanced",
                     "icon_fallback": "preferences-other",
                     "name": "Advanced options",
                     "name_fr": "Options avancées",
@@ -2373,15 +2373,15 @@
                 },
                 {
                     "id": "update/insider",
-                    "icon": "org.raye.settings-update",
+                    "icon": "org.slate.settings-update",
                     "icon_fallback": "system-software-update",
-                    "name": "Raye Insider",
-                    "name_fr": "Raye Insider",
-                    "name_es": "Raye Insider",
-                    "name_de": "Raye Insider",
-                    "name_pt": "Raye Insider",
-                    "name_it": "Raye Insider",
-                    "name_uk": "Raye Insider",
+                    "name": "Slate Insider",
+                    "name_fr": "Slate Insider",
+                    "name_es": "Slate Insider",
+                    "name_de": "Slate Insider",
+                    "name_pt": "Slate Insider",
+                    "name_it": "Slate Insider",
+                    "name_uk": "Slate Insider",
                     "summary": "Get new features early: Public Beta, Beta, Dev",
                     "summary_fr": "Les nouveautés en avance : bêta publique, bêta, dev",
                     "summary_es": "Obtén funciones nuevas antes: Beta pública, Beta, Dev",

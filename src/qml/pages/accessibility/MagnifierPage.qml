@@ -4,7 +4,7 @@
 // zoomed view follows.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -23,7 +23,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-magnifier"
+        iconName: "org.slate.settings-magnifier"
         iconFallback: "zoom-in"
         title: i18n("Magnifier")
         description: i18n("Press the Windows key + Plus (+) to zoom in, and the Windows key + Minus (-) to zoom out")
@@ -33,7 +33,7 @@ PageScaffold {
     }
 
     ComboCard {
-        iconName: "org.raye.settings-magnifier"
+        iconName: "org.slate.settings-magnifier"
         iconFallback: "zoom-select"
         title: i18n("View")
         description: i18n("Zoom the whole screen, or only a lens around the pointer")
@@ -45,7 +45,7 @@ PageScaffold {
     }
 
     ComboCard {
-        iconName: "org.raye.settings-magnifier"
+        iconName: "org.slate.settings-magnifier"
         iconFallback: "zoom-in"
         title: i18n("Zoom increment")
         description: i18n("How much the view grows each time you zoom in")
@@ -59,7 +59,7 @@ PageScaffold {
 
     Expander {
         id: follow
-        iconName: "org.raye.settings-magnifier"
+        iconName: "org.slate.settings-magnifier"
         iconFallback: "transform-move"
         title: i18n("What the magnified view follows")
         description: i18n("The pointer, the keyboard and the text cursor")
@@ -115,7 +115,7 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-text-size"
+        iconName: "org.slate.settings-text-size"
         iconFallback: "format-font-size-more"
         title: i18n("Text size")
         description: i18n("Make text bigger everywhere")

@@ -164,7 +164,7 @@ class TestPermissions : public QObject
 
     void resetPrivacyConfig()
     {
-        auto config = KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"));
+        auto config = KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"));
         config->deleteGroup(QStringLiteral("Privacy"));
         config->sync();
     }
@@ -203,8 +203,8 @@ private Q_SLOTS:
 
         // what the apps call themselves
         const QString apps = QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation);
-        writeFile(apps + QStringLiteral("/org.raye.Paint.desktop"),
-                  "[Desktop Entry]\nType=Application\nName=Paint\nIcon=org.raye.Paint\nExec=paint\n");
+        writeFile(apps + QStringLiteral("/org.slate.Paint.desktop"),
+                  "[Desktop Entry]\nType=Application\nName=Paint\nIcon=org.slate.Paint\nExec=paint\n");
         writeFile(apps + QStringLiteral("/com.example.Chat.desktop"),
                   "[Desktop Entry]\nType=Application\nName=Chat\nIcon=chat\nExec=chat\n");
 
@@ -261,7 +261,7 @@ private Q_SLOTS:
     void listsTheAppsThatAsked()
     {
         m_store->entries[QStringLiteral("devices/camera")] = {
-            {QStringLiteral("org.raye.Paint"), {QStringLiteral("yes")}},
+            {QStringLiteral("org.slate.Paint"), {QStringLiteral("yes")}},
             {QStringLiteral("com.example.Chat"), {QStringLiteral("no")}},
             {QStringLiteral("org.unknown.App"), {QStringLiteral("yes")}},
             // an app outside the sandbox: not limited, not listed
@@ -273,13 +273,13 @@ private Q_SLOTS:
         QCOMPARE(model.count(), 3);
         // sorted by the name people see; no .desktop file: the id
         QCOMPARE(ids(model), (QStringList{QStringLiteral("com.example.Chat"), QStringLiteral("org.unknown.App"),
-                                          QStringLiteral("org.raye.Paint")}));
+                                          QStringLiteral("org.slate.Paint")}));
         QCOMPARE(model.data(model.index(0), AppPermissions::NameRole).toString(), QStringLiteral("Chat"));
         QCOMPARE(model.data(model.index(1), AppPermissions::NameRole).toString(), QStringLiteral("org.unknown.App"));
         QCOMPARE(model.data(model.index(2), AppPermissions::NameRole).toString(), QStringLiteral("Paint"));
-        QCOMPARE(model.data(model.index(2), AppPermissions::IconRole).toString(), QStringLiteral("org.raye.Paint"));
+        QCOMPARE(model.data(model.index(2), AppPermissions::IconRole).toString(), QStringLiteral("org.slate.Paint"));
         QVERIFY(!model.isAllowed(QStringLiteral("com.example.Chat")));
-        QVERIFY(model.isAllowed(QStringLiteral("org.raye.Paint")));
+        QVERIFY(model.isAllowed(QStringLiteral("org.slate.Paint")));
     }
 
     void writesOneApp()
@@ -302,22 +302,22 @@ private Q_SLOTS:
     void locationKeepsItsTimestamp()
     {
         m_store->entries[QStringLiteral("location/location")] = {
-            {QStringLiteral("org.raye.Paint"), {QStringLiteral("EXACT"), QStringLiteral("1761900000")}}};
+            {QStringLiteral("org.slate.Paint"), {QStringLiteral("EXACT"), QStringLiteral("1761900000")}}};
         AppPermissions model;
         QVERIFY(load(model, QStringLiteral("location")));
-        QVERIFY(model.isAllowed(QStringLiteral("org.raye.Paint")));
-        QVERIFY(model.setAllowed(QStringLiteral("org.raye.Paint"), false));
-        QCOMPARE(m_store->entries.value(QStringLiteral("location/location")).value(QStringLiteral("org.raye.Paint")),
+        QVERIFY(model.isAllowed(QStringLiteral("org.slate.Paint")));
+        QVERIFY(model.setAllowed(QStringLiteral("org.slate.Paint"), false));
+        QCOMPARE(m_store->entries.value(QStringLiteral("location/location")).value(QStringLiteral("org.slate.Paint")),
                  (QStringList{QStringLiteral("NONE"), QStringLiteral("1761900000")}));
     }
 
     void screenshotAndBackgroundTables()
     {
-        m_store->entries[QStringLiteral("screenshot/screenshot")] = {{QStringLiteral("org.raye.Paint"), {QStringLiteral("yes")}}};
+        m_store->entries[QStringLiteral("screenshot/screenshot")] = {{QStringLiteral("org.slate.Paint"), {QStringLiteral("yes")}}};
         m_store->entries[QStringLiteral("background/background")] = {{QStringLiteral("com.example.Chat"), {QStringLiteral("yes")}}};
         AppPermissions shots;
         QVERIFY(load(shots, QStringLiteral("screenshot")));
-        QCOMPARE(ids(shots), QStringList{QStringLiteral("org.raye.Paint")});
+        QCOMPARE(ids(shots), QStringList{QStringLiteral("org.slate.Paint")});
         AppPermissions background;
         QVERIFY(load(background, QStringLiteral("background")));
         QCOMPARE(ids(background), QStringList{QStringLiteral("com.example.Chat")});
@@ -345,10 +345,10 @@ private Q_SLOTS:
     // an app's prompt answered elsewhere: the page follows
     void followsTheStore()
     {
-        m_store->entries[QStringLiteral("devices/camera")] = {{QStringLiteral("org.raye.Paint"), {QStringLiteral("no")}}};
+        m_store->entries[QStringLiteral("devices/camera")] = {{QStringLiteral("org.slate.Paint"), {QStringLiteral("no")}}};
         AppPermissions model;
         QVERIFY(load(model, QStringLiteral("camera")));
-        QVERIFY(!model.isAllowed(QStringLiteral("org.raye.Paint")));
+        QVERIFY(!model.isAllowed(QStringLiteral("org.slate.Paint")));
         QSignalSpy loaded(&model, &AppPermissions::loaded);
         storeChange(QStringLiteral("devices"), QStringLiteral("camera"), QStringLiteral("com.example.Chat"),
                     {QStringLiteral("yes")});
@@ -357,7 +357,7 @@ private Q_SLOTS:
         QVERIFY(model.isAllowed(QStringLiteral("com.example.Chat")));
         // another table changing is not this page's business
         loaded.clear();
-        storeChange(QStringLiteral("devices"), QStringLiteral("microphone"), QStringLiteral("org.raye.Paint"),
+        storeChange(QStringLiteral("devices"), QStringLiteral("microphone"), QStringLiteral("org.slate.Paint"),
                     {QStringLiteral("yes")});
         QVERIFY(!loaded.wait(500));
     }
@@ -367,7 +367,7 @@ private Q_SLOTS:
     void masterSwitch()
     {
         m_store->entries[QStringLiteral("devices/camera")] = {
-            {QStringLiteral("org.raye.Paint"), {QStringLiteral("yes")}},
+            {QStringLiteral("org.slate.Paint"), {QStringLiteral("yes")}},
             {QStringLiteral("com.example.Chat"), {QStringLiteral("no")}},
         };
         AppPermissions model;
@@ -378,18 +378,18 @@ private Q_SLOTS:
         QCOMPARE(master.count(), 1);
         QVERIFY(!model.masterEnabled());
         const PermissionTable after = m_store->entries.value(QStringLiteral("devices/camera"));
-        QCOMPARE(after.value(QStringLiteral("org.raye.Paint")), QStringList{QStringLiteral("no")});
+        QCOMPARE(after.value(QStringLiteral("org.slate.Paint")), QStringList{QStringLiteral("no")});
         QCOMPARE(after.value(QStringLiteral("com.example.Chat")), QStringList{QStringLiteral("no")});
         // remembered for other pages and the permission prompt
-        const KConfigGroup group(KSharedConfig::openConfig(QStringLiteral("raye-settingsrc")), QStringLiteral("Privacy"));
+        const KConfigGroup group(KSharedConfig::openConfig(QStringLiteral("slate-settingsrc")), QStringLiteral("Privacy"));
         QCOMPARE(group.readEntry("CameraAccess", true), false);
         // one by one, nothing comes back while it is off
-        QVERIFY(!model.setAllowed(QStringLiteral("org.raye.Paint"), true));
+        QVERIFY(!model.setAllowed(QStringLiteral("org.slate.Paint"), true));
 
         model.setMasterEnabled(true);
         QVERIFY(model.masterEnabled());
         const PermissionTable restored = m_store->entries.value(QStringLiteral("devices/camera"));
-        QCOMPARE(restored.value(QStringLiteral("org.raye.Paint")), QStringList{QStringLiteral("yes")});
+        QCOMPARE(restored.value(QStringLiteral("org.slate.Paint")), QStringList{QStringLiteral("yes")});
         QCOMPARE(restored.value(QStringLiteral("com.example.Chat")), QStringList{QStringLiteral("no")});
         QVERIFY(!group.hasKey("CameraRestore"));
     }
@@ -429,7 +429,7 @@ private Q_SLOTS:
 
     void filesListsBroadApps()
     {
-        installApp(QStringLiteral("system"), QStringLiteral("org.raye.Paint"), "host;xdg-download;");
+        installApp(QStringLiteral("system"), QStringLiteral("org.slate.Paint"), "host;xdg-download;");
         installApp(QStringLiteral("system"), QStringLiteral("org.game.Small"), "xdg-download;");
         installApp(QStringLiteral("system"), QStringLiteral("org.empty.App"), QByteArray());
         installApp(QStringLiteral("user"), QStringLiteral("com.example.Chat"), "home:ro;");
@@ -441,21 +441,21 @@ private Q_SLOTS:
         QVERIFY(load(model, QStringLiteral("files")));
         QVERIFY(model.available());
         QCOMPARE(ids(model), (QStringList{QStringLiteral("com.example.Chat"), QStringLiteral("org.locked.Down"),
-                                          QStringLiteral("org.raye.Paint")}));
-        QVERIFY(model.isAllowed(QStringLiteral("org.raye.Paint")));
+                                          QStringLiteral("org.slate.Paint")}));
+        QVERIFY(model.isAllowed(QStringLiteral("org.slate.Paint")));
         QVERIFY(model.isAllowed(QStringLiteral("com.example.Chat")));
         QVERIFY(!model.isAllowed(QStringLiteral("org.locked.Down")));
     }
 
     void filesWritesUserOverride()
     {
-        installApp(QStringLiteral("system"), QStringLiteral("org.raye.Paint"), "host;xdg-download;");
-        const QString override = m_dir.filePath(QStringLiteral("user/overrides/org.raye.Paint"));
+        installApp(QStringLiteral("system"), QStringLiteral("org.slate.Paint"), "host;xdg-download;");
+        const QString override = m_dir.filePath(QStringLiteral("user/overrides/org.slate.Paint"));
         // what the user set with flatpak override stays
         writeFile(override, "# set by hand\n[Context]\nfilesystems=xdg-music;\n\n[Environment]\nFOO=1\n");
         AppPermissions model;
         QVERIFY(load(model, QStringLiteral("files")));
-        QVERIFY(model.setAllowed(QStringLiteral("org.raye.Paint"), false));
+        QVERIFY(model.setAllowed(QStringLiteral("org.slate.Paint"), false));
         QByteArray text = readFile(override);
         QVERIFY2(text.contains("filesystems=xdg-music;!host;"), text.constData());
         QVERIFY(text.contains("FOO=1"));
@@ -464,13 +464,13 @@ private Q_SLOTS:
         // read back from the disk, it says the same
         AppPermissions again;
         QVERIFY(load(again, QStringLiteral("files")));
-        QVERIFY(!again.isAllowed(QStringLiteral("org.raye.Paint")));
+        QVERIFY(!again.isAllowed(QStringLiteral("org.slate.Paint")));
 
-        QVERIFY(again.setAllowed(QStringLiteral("org.raye.Paint"), true));
+        QVERIFY(again.setAllowed(QStringLiteral("org.slate.Paint"), true));
         text = readFile(override);
         QVERIFY2(text.contains("filesystems=xdg-music;"), text.constData());
         QVERIFY(!text.contains("!host"));
-        QVERIFY(again.isAllowed(QStringLiteral("org.raye.Paint")));
+        QVERIFY(again.isAllowed(QStringLiteral("org.slate.Paint")));
         QFile::remove(override);
     }
 
@@ -491,17 +491,17 @@ private Q_SLOTS:
 
     void filesMasterSwitch()
     {
-        installApp(QStringLiteral("system"), QStringLiteral("org.raye.Paint"), "host;");
+        installApp(QStringLiteral("system"), QStringLiteral("org.slate.Paint"), "host;");
         installApp(QStringLiteral("user"), QStringLiteral("com.example.Chat"), "home;");
-        QFile::remove(m_dir.filePath(QStringLiteral("user/overrides/org.raye.Paint")));
+        QFile::remove(m_dir.filePath(QStringLiteral("user/overrides/org.slate.Paint")));
         QFile::remove(m_dir.filePath(QStringLiteral("user/overrides/com.example.Chat")));
         AppPermissions model;
         QVERIFY(load(model, QStringLiteral("files")));
         model.setMasterEnabled(false);
-        QVERIFY(!model.isAllowed(QStringLiteral("org.raye.Paint")));
+        QVERIFY(!model.isAllowed(QStringLiteral("org.slate.Paint")));
         QVERIFY(!model.isAllowed(QStringLiteral("com.example.Chat")));
         model.setMasterEnabled(true);
-        QVERIFY(model.isAllowed(QStringLiteral("org.raye.Paint")));
+        QVERIFY(model.isAllowed(QStringLiteral("org.slate.Paint")));
         QVERIFY(model.isAllowed(QStringLiteral("com.example.Chat")));
     }
 

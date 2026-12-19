@@ -42,7 +42,7 @@ KPluginMetaData findQuick(const QString &kcm)
 
 KSharedConfig::Ptr frameConfig()
 {
-    return KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"));
+    return KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"));
 }
 } // namespace
 
@@ -114,7 +114,7 @@ bool ModuleHost::open(const QString &kcm)
         }
         // could not be embedded: still give the user the page, in its
         // own window, and keep the reason for the log
-        qWarning("raye-settings: %s: %s", qPrintable(kcm), qPrintable(result.errorString));
+        qWarning("slate-settings: %s: %s", qPrintable(kcm), qPrintable(result.errorString));
     } else if (!KPluginMetaData::findPluginById(widgetModules, kcm).isValid()) {
         setError(i18n("This part of Settings is not installed."));
         return false;
@@ -322,10 +322,10 @@ QVariantList FrameSettings::looks() const
 {
     const QString current = KSharedConfig::openConfig(QStringLiteral("kdeglobals"))
                                 ->group(QStringLiteral("KDE"))
-                                .readEntry(QStringLiteral("LookAndFeelPackage"), QStringLiteral("org.raye.night.desktop"));
+                                .readEntry(QStringLiteral("LookAndFeelPackage"), QStringLiteral("org.slate.night.desktop"));
     const QList<QPair<QString, QString>> known = {
-        {QStringLiteral("org.raye.night.desktop"), i18nc("@label name of a theme", "Raye Night")},
-        {QStringLiteral("org.raye.day.desktop"), i18nc("@label name of a theme", "Raye Day")},
+        {QStringLiteral("org.slate.night.desktop"), i18nc("@label name of a theme", "Slate Night")},
+        {QStringLiteral("org.slate.day.desktop"), i18nc("@label name of a theme", "Slate Day")},
     };
     QVariantList list;
     for (const auto &[id, name] : known) {
@@ -372,7 +372,7 @@ bool FrameSettings::hasComponent(const QString &component) const
 {
     if (component.isEmpty() || component.contains(QStringLiteral("..")))
         return false;
-    return QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/") + component);
+    return QFile::exists(QStringLiteral(":/qt/qml/org/slate/settings/") + component);
 }
 
 QSize FrameSettings::defaultWindowSize() const

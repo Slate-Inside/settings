@@ -68,7 +68,7 @@ QString wifiSummary(bool wifiEnabled, const QString &primaryType, const QString 
 // resetWarning, resetDone, airplaneOn, airplaneOff.
 QVariantMap wording(bool hasWifi, bool hasBluetooth);
 
-// "private" or "public", as raye-network-profile decides: the zone a
+// "private" or "public", as slate-network-profile decides: the zone a
 // person chose, otherwise open Wi-Fi and mobile data are public.
 // type is the connection's type ("802-11-wireless", "gsm"...), keyMgmt
 // the Wi-Fi security ("" for an open network, "owe", "wpa-psk"...).
@@ -235,7 +235,7 @@ public:
     // or back on.
     Q_INVOKABLE void setAdapterEnabled(const QString &uni, bool enabled);
 
-    // KDE's network connections window, for what Raye does not draw
+    // KDE's network connections window, for what Slate does not draw
     // (802.1X, bonds, VLANs, odd VPNs).
     Q_INVOKABLE void openMoreOptions(const QString &uuid = QString());
     Q_INVOKABLE void copyText(const QString &text);

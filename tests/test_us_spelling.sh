@@ -40,14 +40,14 @@ for path in sys.argv[1:]:
 EOF
 }
 say "shown text" "$(shown $(find src -name '*.qml' -o -name '*.js' -o -name '*.cpp') | filter)"
-say "French catalogue msgid" "$(grep -nE '^msgid' po/fr/raye-settings.po | filter)"
+say "French catalogue msgid" "$(grep -nE '^msgid' po/fr/slate-settings.po | filter)"
 say "search label" "$(grep -ohE '"label": *"[^"]*"' data/search/*.json | filter)"
 say "page name or summary" "$(grep -ohE '"(name|summary)": *"[^"]*"' data/layout.json | filter)"
 say "polkit message" "$(grep -hE '<(message|description)>' data/polkit/*.policy | filter)"
 # no space before the percent sign in English (French keeps it)
-say "percent with a space" "$(grep -nE '^msgid .*%[0-9] %([^0-9]|$)' po/fr/raye-settings.po)"
+say "percent with a space" "$(grep -nE '^msgid .*%[0-9] %([^0-9]|$)' po/fr/slate-settings.po)"
 say "percent with a space" "$(shown $(find src -name '*.qml' -o -name '*.js' -o -name '*.cpp') | grep -E '%[0-9] %([^0-9]|$)')"
 # the check reads what it should: one American string it must find
-grep -q 'msgid "Accent color"' po/fr/raye-settings.po || { echo "FAIL: the catalogue lost Accent color"; fail=1; }
+grep -q 'msgid "Accent color"' po/fr/slate-settings.po || { echo "FAIL: the catalogue lost Accent color"; fail=1; }
 [ $fail -eq 0 ] && echo "US spelling: ok"
 exit $fail

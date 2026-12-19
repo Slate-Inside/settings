@@ -7,7 +7,7 @@
 // app's own page in place: Apps > Installed apps > <app>.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: root
@@ -46,12 +46,12 @@ Item {
     }
     function sourceText(source) {
         if (source === "store")
-            return i18nc("@info where an app comes from", "Raye Store")
+            return i18nc("@info where an app comes from", "Slate Store")
         if (source === "windows")
             return i18nc("@info where an app comes from", "Windows program")
-        return i18nc("@info where an app comes from", "Part of Raye")
+        return i18nc("@info where an app comes from", "Part of Slate")
     }
-    // "Raye Store · 1.2.3 · 12/10/2026"
+    // "Slate Store · 1.2.3 · 12/10/2026"
     function detailLine(app) {
         const parts = [app.publisher !== "" ? app.publisher : sourceText(app.source)]
         if (app.version !== "")
@@ -84,7 +84,7 @@ Item {
             open: root.failedName !== ""
             severity: "error"
             title: i18nc("@info", "Couldn't uninstall %1", root.failedName)
-            message: i18nc("@info", "Try again in a moment, or remove it from Raye Store.")
+            message: i18nc("@info", "Try again in a moment, or remove it from Slate Store.")
             onClosed: root.failedName = ""
         }
 
@@ -172,7 +172,7 @@ Item {
             Layout.fillWidth: true
             Layout.topMargin: Theme.s7
             visible: !apps.loading && apps.count === 0
-            iconName: "org.raye.settings-installed-apps"
+            iconName: "org.slate.settings-installed-apps"
             title: apps.total === 0 ? i18nc("@info", "No apps found") : i18nc("@info", "No results. Try other words.")
             message: apps.total === 0 ? "" : i18nc("@info", "Check the spelling, or show all apps.")
         }
@@ -214,7 +214,7 @@ Item {
 
         NavCard {
             Layout.fillWidth: true
-            iconName: "org.raye.settings-startup"
+            iconName: "org.slate.settings-startup"
             iconFallback: "system-run"
             title: i18nc("@title settings page", "Startup")
             description: i18nc("@info", "Apps that start when you sign in")
@@ -222,7 +222,7 @@ Item {
         }
         NavCard {
             Layout.fillWidth: true
-            iconName: "org.raye.settings-windows-programs"
+            iconName: "org.slate.settings-windows-programs"
             iconFallback: "application-x-executable"
             title: i18nc("@title settings page", "Windows programs")
             description: i18nc("@info", "Where Windows programs live, and the space they take")

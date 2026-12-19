@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The firewall switch of Device security. Raye's firewall is ufw: on, it
+// The firewall switch of Device security. Slate's firewall is ufw: on, it
 // blocks the connections other computers start to this PC and lets every
 // one this PC starts go out. The state is read from ufw's own settings
 // file (readable by anyone); turning it on or off asks for an

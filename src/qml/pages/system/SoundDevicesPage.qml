@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // System › Sound › All sound devices: every output and input, the one
 // in use marked, and each sound card with its profile and a switch to
-// stop apps and Raye from using it.
+// stop apps and Slate from using it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -47,7 +47,7 @@ PageScaffold {
     Card {
         visible: outputs.count === 0
         title: i18n("No output devices found")
-        iconName: "org.raye.settings-status-info"
+        iconName: "org.slate.settings-status-info"
     }
 
     SectionHeader { text: i18n("Input devices") }
@@ -58,7 +58,7 @@ PageScaffold {
     Card {
         visible: inputs.count === 0
         title: i18n("No microphone found")
-        iconName: "org.raye.settings-status-info"
+        iconName: "org.slate.settings-status-info"
     }
 
     SectionHeader {
@@ -76,10 +76,10 @@ PageScaffold {
             description: model.allowed ? "" : i18nc("@info a sound card turned off", "Off: apps can't use it")
             iconName: model.iconName
             ExpanderRow {
-                title: i18n("Allow apps and Raye to use this device")
+                title: i18n("Allow apps and Slate to use this device")
                 ToggleSwitch {
                     checked: card.model.allowed
-                    text: i18n("Allow apps and Raye to use this device")
+                    text: i18n("Allow apps and Slate to use this device")
                     onToggled: cards.setAllowed(card.index, checked)
                 }
             }

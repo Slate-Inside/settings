@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Settings: one window for the whole system. It opens on a page
-// id ("system/display"), a module id that has a Raye page
+// Slate Settings: one window for the whole system. It opens on a page
+// id ("system/display"), a module id that has a Slate page
 // ("kcm_kscreen"), a settings: address, or --page <id> (the shell's way).
-// A second raye-settings hands its page to the window already open.
+// A second slate-settings hands its page to the window already open.
 
 #include "categorymodel.h"
 #include "modulehost.h"
@@ -44,14 +44,14 @@ namespace {
 
 // The layout the package installs. A copy left in a home folder must not
 // stand in for it (the relay reads it before every module); the tests
-// point at their own with RAYE_SETTINGS_LAYOUT.
+// point at their own with SLATE_SETTINGS_LAYOUT.
 QString layoutPath()
 {
-    const QString test = qEnvironmentVariable("RAYE_SETTINGS_LAYOUT");
-    return test.isEmpty() ? QStringLiteral(RAYE_SETTINGS_LAYOUT_FILE) : test;
+    const QString test = qEnvironmentVariable("SLATE_SETTINGS_LAYOUT");
+    return test.isEmpty() ? QStringLiteral(SLATE_SETTINGS_LAYOUT_FILE) : test;
 }
 
-// Does Raye Settings have a page for this id? The kcmshell6 relay asks
+// Does Slate Settings have a page for this id? The kcmshell6 relay asks
 // before every call, so the answer must come without a display and
 // without a window.
 bool knows(const QString &target)
@@ -78,7 +78,7 @@ QString layoutLanguage()
 bool optionalModuleMissing(const QList<QQmlError> &errors)
 {
     return std::all_of(errors.cbegin(), errors.cend(), [](const QQmlError &e) {
-        return e.description().contains(QLatin1String("module \"org.raye.account\" is not installed"));
+        return e.description().contains(QLatin1String("module \"org.slate.account\" is not installed"));
     });
 }
 
@@ -86,15 +86,15 @@ int checkQml()
 {
     QQmlEngine engine;
     int broken = 0;
-    QDirIterator it(QStringLiteral(":/qt/qml/org/raye/settings"), {QStringLiteral("*.qml")}, QDir::Files,
+    QDirIterator it(QStringLiteral(":/qt/qml/org/slate/settings"), {QStringLiteral("*.qml")}, QDir::Files,
                     QDirIterator::Subdirectories);
     while (it.hasNext()) {
         const QString path = it.next();
         QQmlComponent component(&engine, QUrl(QStringLiteral("qrc") + path));
-        // the Raye account pages need a module that ships on its own;
+        // the Slate account pages need a module that ships on its own;
         // without it they stay hidden, and are checked where it is
         if (component.isError() && optionalModuleMissing(component.errors())) {
-            qInfo("%s: org.raye.account is not installed, not checked", qPrintable(path));
+            qInfo("%s: org.slate.account is not installed, not checked", qPrintable(path));
             continue;
         }
         if (component.isError()) {
@@ -104,7 +104,7 @@ int checkQml()
         }
     }
     QQmlComponent main(&engine);
-    main.loadFromModule("org.raye.settings", "Main");
+    main.loadFromModule("org.slate.settings", "Main");
     for (const auto &error : main.errors())
         qCritical("%s", qPrintable(error.toString()));
     return broken == 0 && !main.isError() ? 0 : 1;
@@ -172,7 +172,7 @@ int showPreview(QQmlApplicationEngine &engine, Router &router, const QString &pa
     view->setColor(QGuiApplication::palette().color(QPalette::Window));
     view->setTitle(page ? page->name : pageId);
     view->setInitialProperties(properties);
-    view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + component));
+    view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + component));
     if (view->status() == QQuickView::Error) {
         for (const auto &error : view->errors())
             qCritical("%s", qPrintable(error.toString()));
@@ -218,7 +218,7 @@ int main(int argc, char *argv[])
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--offer-windows-import") == 0) {
             QCoreApplication offer(argc, argv);
-            KLocalizedString::setApplicationDomain("raye-settings");
+            KLocalizedString::setApplicationDomain("slate-settings");
             return WindowsImport::offerAtSignIn();
         }
     }
@@ -228,17 +228,17 @@ int main(int argc, char *argv[])
     // used by the build tests: load the interface, report, quit
     if (app.arguments().contains(QStringLiteral("--check-qml")))
         return checkQml();
-    KLocalizedString::setApplicationDomain("raye-settings");
+    KLocalizedString::setApplicationDomain("slate-settings");
     QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("preferences-system")));
 
     // /usr/bin/kcmshell6 is ours, and sends the module ids that have a
-    // Raye page back to this window. Anything we start ourselves must
+    // Slate page back to this window. Anything we start ourselves must
     // reach the real one instead, or it would come straight back.
-    qputenv("RAYE_SETTINGS_KCMSHELL", "pass-through");
+    qputenv("SLATE_SETTINGS_KCMSHELL", "pass-through");
 
-    KAboutData about(QStringLiteral("raye-settings"), i18n("Settings"), QStringLiteral(RAYE_SETTINGS_VERSION),
-                     i18n("Settings for Raye Linux"), KAboutLicense::GPL_V3);
-    about.setDesktopFileName(QStringLiteral("org.raye.settings"));
+    KAboutData about(QStringLiteral("slate-settings"), i18n("Settings"), QStringLiteral(SLATE_SETTINGS_VERSION),
+                     i18n("Settings for SlateOS"), KAboutLicense::GPL_V3);
+    about.setDesktopFileName(QStringLiteral("org.slate.settings"));
     KAboutData::setApplicationData(about);
 
     QCommandLineParser parser;
@@ -256,7 +256,7 @@ int main(int argc, char *argv[])
     parser.process(app);
     about.processCommandLine(&parser);
 
-    // One window: a second raye-settings hands its page to this one and
+    // One window: a second slate-settings hands its page to this one and
     // quits here. A preview is a window of its own.
     const QString preview = parser.value(previewOption);
     std::unique_ptr<KDBusService> service;
@@ -268,7 +268,7 @@ int main(int argc, char *argv[])
     CategoryModel categories;
     const QString lang = layoutLanguage();
     if (!file.open(QIODevice::ReadOnly) || !categories.load(file.readAll(), lang)) {
-        qCritical("raye-settings: cannot read the layout at %s: %s", qPrintable(path),
+        qCritical("slate-settings: cannot read the layout at %s: %s", qPrintable(path),
                   qPrintable(categories.lastError()));
         return 1;
     }
@@ -276,7 +276,7 @@ int main(int argc, char *argv[])
     Router router;
     router.setLayout(categories.layout());
     categories.follow(&router);
-    // QML reaches it as the Router singleton of org.raye.settings
+    // QML reaches it as the Router singleton of org.slate.settings
 
     WifiHardware wifi;
     if (wifi.known())
@@ -286,7 +286,7 @@ int main(int argc, char *argv[])
     });
 
     // built before the engine, so they outlive the bindings that read them
-    UpdateStatus updates(QStringLiteral("/var/lib/raye-update/state.json"));
+    UpdateStatus updates(QStringLiteral("/var/lib/slate-update/state.json"));
     SystemInfo system;
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
@@ -302,7 +302,7 @@ int main(int argc, char *argv[])
 
     const QString start = wantedPage(parser);
     engine.rootContext()->setContextProperty(QStringLiteral("startModule"), router.handOff(start));
-    engine.loadFromModule("org.raye.settings", "Main");
+    engine.loadFromModule("org.slate.settings", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
 

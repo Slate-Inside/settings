@@ -5,7 +5,7 @@
 // a card is a button, and its own `action` is taken.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: row

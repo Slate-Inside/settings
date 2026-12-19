@@ -19,7 +19,7 @@ QString titleOf(const QString &id)
     if (id == QLatin1String("windows"))
         return i18nc("@title optional feature", "Windows programs");
     if (id == QLatin1String("kernel"))
-        return i18nc("@title optional feature", "Raye kernel");
+        return i18nc("@title optional feature", "Slate kernel");
     if (id == QLatin1String("lang-fr"))
         return i18nc("@title optional feature", "French language");
     if (id == QLatin1String("lang-es"))
@@ -36,7 +36,7 @@ QString descriptionOf(const QString &id)
     if (id == QLatin1String("windows"))
         return i18n("Run programs made for Windows");
     if (id == QLatin1String("kernel"))
-        return i18n("A kernel tuned for games and a quick desktop. Turn it on in Raye Update.");
+        return i18n("A kernel tuned for games and a quick desktop. Turn it on in Slate Update.");
     if (id.startsWith(QLatin1String("lang-")))
         return i18n("Menus, spelling and the dictionary in this language");
     return {};
@@ -54,21 +54,21 @@ OptionalFeatures::OptionalFeatures(QObject *parent)
 QList<FeaturePack> OptionalFeatures::packs()
 {
     return {
-        {QStringLiteral("gaming"), {QStringLiteral("raye-gaming")}, {}, QStringLiteral("org.raye.settings-gaming")},
-        {QStringLiteral("windows"), {QStringLiteral("raye-windows-apps")}, {}, QStringLiteral("org.raye.settings-windows-programs")},
-        {QStringLiteral("kernel"), {}, QStringLiteral("update/advanced"), QStringLiteral("org.raye.settings-update-advanced")},
+        {QStringLiteral("gaming"), {QStringLiteral("slate-gaming")}, {}, QStringLiteral("org.slate.settings-gaming")},
+        {QStringLiteral("windows"), {QStringLiteral("slate-windows-apps")}, {}, QStringLiteral("org.slate.settings-windows-programs")},
+        {QStringLiteral("kernel"), {}, QStringLiteral("update/advanced"), QStringLiteral("org.slate.settings-update-advanced")},
         {QStringLiteral("lang-fr"),
          {QStringLiteral("language-pack-fr"), QStringLiteral("language-pack-kde-fr"), QStringLiteral("hunspell-fr")},
          {},
-         QStringLiteral("org.raye.settings-language")},
+         QStringLiteral("org.slate.settings-language")},
         {QStringLiteral("lang-es"),
          {QStringLiteral("language-pack-es"), QStringLiteral("language-pack-kde-es"), QStringLiteral("hunspell-es")},
          {},
-         QStringLiteral("org.raye.settings-language")},
+         QStringLiteral("org.slate.settings-language")},
         {QStringLiteral("lang-de"),
          {QStringLiteral("language-pack-de"), QStringLiteral("language-pack-kde-de"), QStringLiteral("hunspell-de-de")},
          {},
-         QStringLiteral("org.raye.settings-language")},
+         QStringLiteral("org.slate.settings-language")},
     };
 }
 

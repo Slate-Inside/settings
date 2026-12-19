@@ -37,8 +37,8 @@ const QByteArray mokList =
     "[key 2]\n"
     "SHA1 Fingerprint: 11:22\n"
     "Certificate:\n"
-    "        Issuer: O=Raye Linux, CN=Raye Linux Secure Boot Signing 2026, emailAddress=contact@rayelinux.com\n"
-    "        Subject: O=Raye Linux, CN=Raye Linux Secure Boot Signing 2026, emailAddress=contact@rayelinux.com\n";
+    "        Issuer: O=SlateOS, CN=SlateOS Secure Boot Signing 2026, emailAddress=contact@slateos.invalid\n"
+    "        Subject: O=SlateOS, CN=SlateOS Secure Boot Signing 2026, emailAddress=contact@slateos.invalid\n";
 
 QVariantMap tool(const DevTools &tools, const QString &id)
 {
@@ -63,9 +63,9 @@ private Q_SLOTS:
     {
         const QStringList keys = DevTools::parseMokSubjects(QString::fromUtf8(mokList));
         QCOMPARE(keys, (QStringList{QStringLiteral("Canonical Ltd. Master Certificate Authority"),
-                                    QStringLiteral("Raye Linux Secure Boot Signing 2026")}));
-        QVERIFY(DevTools::isRayeKey(keys.at(1)));
-        QVERIFY(!DevTools::isRayeKey(keys.at(0)));
+                                    QStringLiteral("SlateOS Secure Boot Signing 2026")}));
+        QVERIFY(DevTools::isSlateKey(keys.at(1)));
+        QVERIFY(!DevTools::isSlateKey(keys.at(0)));
         QVERIFY(DevTools::parseMokSubjects(QStringLiteral("MokListRT is empty\n")).isEmpty());
     }
 
@@ -109,7 +109,7 @@ private Q_SLOTS:
         tools.setLaunchCommand({m_tmp.path() + QStringLiteral("/launch")});
         tools.refresh();
         tools.install(QStringLiteral("vscode"));
-        QTRY_COMPARE(read(log), QStringLiteral("raye-store --open com.visualstudio.code\n"));
+        QTRY_COMPARE(read(log), QStringLiteral("slate-store --open com.visualstudio.code\n"));
         QVERIFY(tools.busyId().isEmpty());
         tools.install(QStringLiteral("not-a-tool"));
         QVERIFY(tools.busyId().isEmpty());
@@ -142,7 +142,7 @@ private Q_SLOTS:
         QCOMPARE(tools.secureBoot(), 1);
         QVERIFY(!tools.unsignedModules());
         QTRY_COMPARE(tools.mokKeys().size(), 2);
-        QVERIFY(tools.rayeKeyEnrolled());
+        QVERIFY(tools.slateKeyEnrolled());
         QVERIFY(tools.mokRead());
 
         write(dir + QStringLiteral("/SecureBoot"), QByteArray("\x06\x00\x00\x00\x00", 5));
@@ -152,7 +152,7 @@ private Q_SLOTS:
         QCOMPARE(tools.secureBoot(), 0);
         QVERIFY(tools.unsignedModules());
         QTRY_VERIFY(tools.mokKeys().isEmpty());
-        QVERIFY(!tools.rayeKeyEnrolled());
+        QVERIFY(!tools.slateKeyEnrolled());
     }
 
     void notUefi()

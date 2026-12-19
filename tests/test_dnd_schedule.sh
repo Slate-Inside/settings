@@ -29,7 +29,7 @@ sed -n 's/^Until=//p' "$HOME/.config/plasmanotifyrc" 2>/dev/null
 EOF
 chmod +x "$tmp/bin/kwriteconfig6" "$tmp/bin/kreadconfig6"
 
-conf() { printf '[DoNotDisturbSchedule]\n%s\n' "$1" > "$H/.config/raye-settingsrc"; }
+conf() { printf '[DoNotDisturbSchedule]\n%s\n' "$1" > "$H/.config/slate-settingsrc"; }
 fresh() { rm -f "$H/.config/plasmanotifyrc" "$H/kwrite.log"; }
 run() { env -u XDG_CONFIG_HOME HOME="$H" PATH="$tmp/bin:$PATH" sh "$helper" --now "$1"; }
 until_is() { [ "$(sed -n 's/^Until=//p' "$H/.config/plasmanotifyrc" 2>/dev/null)" = "$1" ]; }

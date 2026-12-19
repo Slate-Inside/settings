@@ -4,7 +4,7 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -85,7 +85,7 @@ PageScaffold {
         delegate: Card {
             required property var modelData
             Layout.fillWidth: true
-            iconName: "org.raye.settings-phone"
+            iconName: "org.slate.settings-phone"
             iconFallback: "smartphone"
             title: modelData.name
             description: page.stateText(modelData)

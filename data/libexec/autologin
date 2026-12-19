@@ -1,7 +1,7 @@
 #!/bin/sh
 # Accounts > Sign-in options > Sign in automatically. Writes which account
 # the sign-in screen opens by itself, or takes that back. Run through
-# pkexec (org.raye.settings.autologin), and only ever for the person who
+# pkexec (org.slate.settings.autologin), and only ever for the person who
 # asked: the account comes from PKEXEC_UID, never from the command line.
 #
 #   autologin on        sign in as me without asking
@@ -16,14 +16,14 @@ sessions=/usr/share/wayland-sessions
 sddm_home=$(getent passwd sddm | cut -d: -f6)
 # the tests point them at folders of their own; never under pkexec
 if [ -z "${PKEXEC_UID:-}" ]; then
-    dir=${RAYE_SDDM_CONF_DIR:-$dir}
-    system=${RAYE_SDDM_SYSTEM_DIR:-$system}
-    main=${RAYE_SDDM_MAIN:-$main}
-    sessions=${RAYE_SESSION_DIR:-$sessions}
-    sddm_home=${RAYE_SDDM_HOME:-$sddm_home}
+    dir=${SLATE_SDDM_CONF_DIR:-$dir}
+    system=${SLATE_SDDM_SYSTEM_DIR:-$system}
+    main=${SLATE_SDDM_MAIN:-$main}
+    sessions=${SLATE_SESSION_DIR:-$sessions}
+    sddm_home=${SLATE_SDDM_HOME:-$sddm_home}
 fi
 # read after every file the packages install in that folder
-file=$dir/zz-raye-autologin.conf
+file=$dir/zz-slate-autologin.conf
 
 # Who SDDM signs in: the system folder, then /etc/sddm.conf.d, then
 # /etc/sddm.conf, each folder in name order; the last User= wins.
@@ -49,16 +49,16 @@ effective() {
 
 # the desktop this account signs in to: what Personalization > Desktop
 # environment or the sign-in screen last chose for it
-# (~sddm/.config/raye-signin.conf), Plasma when nothing was chosen
+# (~sddm/.config/slate-signin.conf), Plasma when nothing was chosen
 session_of() {
     chosen=$(awk -v k="$1" '
         { sub(/\r$/, ""); line = $0; gsub(/^[ \t]+|[ \t]+$/, "", line) }
         line ~ /^\[/ { inside = (line == "[sessions]"); next }
         inside && index(line, k "=") == 1 { v = substr(line, length(k) + 2) }
         END { print v }
-    ' "$sddm_home/.config/raye-signin.conf" 2>/dev/null)
+    ' "$sddm_home/.config/slate-signin.conf" 2>/dev/null)
     case $chosen in
-    raye-hyprland.desktop|raye-plasma-standard.desktop)
+    slate-hyprland.desktop|slate-plasma-standard.desktop)
         if [ -f "$sessions/$chosen" ]; then echo "$chosen"; return; fi ;;
     esac
     echo plasma
@@ -89,7 +89,7 @@ verify() {
 
 case ${1:-} in
 on)
-    uid=${PKEXEC_UID:-${RAYE_TEST_UID:-}}
+    uid=${PKEXEC_UID:-${SLATE_TEST_UID:-}}
     case $uid in
     ''|*[!0-9]*) echo "autologin: run me through pkexec" >&2; exit 2 ;;
     0) echo "autologin: not for the root account" >&2; exit 2 ;;

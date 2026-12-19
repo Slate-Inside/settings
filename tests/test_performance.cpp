@@ -52,12 +52,12 @@ QString entry(const QString &path, const QString &group, const QString &key)
     return config.group(group).readEntry(key, QStringLiteral("<unset>"));
 }
 
-// what Raye ships in /etc/xdg/kwinrc, the part that matters here: its own
+// what Slate ships in /etc/xdg/kwinrc, the part that matters here: its own
 // window effect replaces the stock scale one, which is shipped off
-const QByteArray rayeKwin =
+const QByteArray slateKwin =
     "[Plugins]\n"
-    "scaleEnabled=false\nraye_windowsEnabled=true\nsquashEnabled=true\nslideEnabled=true\nslidingpopupsEnabled=true\n"
-    "blurEnabled=true\ncontrastEnabled=true\nraye_popupsEnabled=true\nraye_maximizeEnabled=true\n";
+    "scaleEnabled=false\nslate_windowsEnabled=true\nsquashEnabled=true\nslideEnabled=true\nslidingpopupsEnabled=true\n"
+    "blurEnabled=true\ncontrastEnabled=true\nslate_popupsEnabled=true\nslate_maximizeEnabled=true\n";
 
 struct FakeBlur : WindowEffects::Backend {
     bool lastEnable = false;
@@ -80,7 +80,7 @@ class TestPerformance : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         m_home = m_dir.filePath(QStringLiteral("config"));
         m_system = m_dir.filePath(QStringLiteral("xdg"));
@@ -97,8 +97,8 @@ private Q_SLOTS:
             QDir(dir).removeRecursively();
             QDir().mkpath(dir);
         }
-        writeFile(m_system + QStringLiteral("/kwinrc"), rayeKwin);
-        for (const char *name : {"kdeglobals", "kwinrc", "rayerc"})
+        writeFile(m_system + QStringLiteral("/kwinrc"), slateKwin);
+        for (const char *name : {"kdeglobals", "kwinrc", "slaterc"})
             KSharedConfig::openConfig(QString::fromLatin1(name))->reparseConfiguration();
     }
 
@@ -153,42 +153,42 @@ private Q_SLOTS:
         QSignalSpy changed(&p, &PerformanceSettings::changed);
         const QString kwin = user(QStringLiteral("kwinrc"));
         const QString globals = user(QStringLiteral("kdeglobals"));
-        const QString rayerc = user(QStringLiteral("rayerc"));
+        const QString slaterc = user(QStringLiteral("slaterc"));
         const QString plugins = QStringLiteral("Plugins");
 
         p.setEffect(QStringLiteral("window-open"), false);
-        QCOMPARE(entry(kwin, plugins, QStringLiteral("raye_windowsEnabled")), QStringLiteral("false"));
+        QCOMPARE(entry(kwin, plugins, QStringLiteral("slate_windowsEnabled")), QStringLiteral("false"));
         QCOMPARE(entry(kwin, plugins, QStringLiteral("scaleEnabled")), QStringLiteral("<unset>"));
         QVERIFY(!p.windowOpen());
         QCOMPARE(p.mode(), QStringLiteral("custom"));
-        QCOMPARE(entry(globals, QStringLiteral("Raye"), QStringLiteral("VisualEffectsMode")), QStringLiteral("custom"));
+        QCOMPARE(entry(globals, QStringLiteral("Slate"), QStringLiteral("VisualEffectsMode")), QStringLiteral("custom"));
 
         p.setEffect(QStringLiteral("minimize"), false);
         QCOMPARE(entry(kwin, plugins, QStringLiteral("squashEnabled")), QStringLiteral("false"));
-        QCOMPARE(entry(kwin, plugins, QStringLiteral("raye_maximizeEnabled")), QStringLiteral("false"));
+        QCOMPARE(entry(kwin, plugins, QStringLiteral("slate_maximizeEnabled")), QStringLiteral("false"));
         p.setEffect(QStringLiteral("menus"), false);
-        QCOMPARE(entry(kwin, plugins, QStringLiteral("raye_popupsEnabled")), QStringLiteral("false"));
+        QCOMPARE(entry(kwin, plugins, QStringLiteral("slate_popupsEnabled")), QStringLiteral("false"));
         QCOMPARE(entry(kwin, plugins, QStringLiteral("slidingpopupsEnabled")), QStringLiteral("false"));
         p.setEffect(QStringLiteral("desktops"), false);
         QCOMPARE(entry(kwin, plugins, QStringLiteral("slideEnabled")), QStringLiteral("false"));
         p.setEffect(QStringLiteral("shadows"), false);
-        QCOMPARE(entry(rayerc, QStringLiteral("Common"), QStringLiteral("ShadowSize")), QStringLiteral("ShadowNone"));
+        QCOMPARE(entry(slaterc, QStringLiteral("Common"), QStringLiteral("ShadowSize")), QStringLiteral("ShadowNone"));
         QVERIFY(!p.shadows());
         p.setEffect(QStringLiteral("animations"), false);
         QCOMPARE(entry(globals, QStringLiteral("KDE"), QStringLiteral("AnimationDurationFactor")), QStringLiteral("0"));
         p.setEffect(QStringLiteral("transparency"), false);
-        QCOMPARE(entry(globals, QStringLiteral("Raye"), QStringLiteral("TransparencyEffects")), QStringLiteral("false"));
+        QCOMPARE(entry(globals, QStringLiteral("Slate"), QStringLiteral("TransparencyEffects")), QStringLiteral("false"));
         QCOMPARE(entry(kwin, plugins, QStringLiteral("blurEnabled")), QStringLiteral("false"));
         QCOMPARE(entry(kwin, plugins, QStringLiteral("contrastEnabled")), QStringLiteral("false"));
         QCOMPARE(changed.count(), 7);
 
         // on: back to the system's own value
         p.setEffect(QStringLiteral("shadows"), true);
-        QCOMPARE(entry(rayerc, QStringLiteral("Common"), QStringLiteral("ShadowSize")), QStringLiteral("<unset>"));
+        QCOMPARE(entry(slaterc, QStringLiteral("Common"), QStringLiteral("ShadowSize")), QStringLiteral("<unset>"));
         QVERIFY(p.shadows());
         p.setEffect(QStringLiteral("minimize"), true);
         QCOMPARE(entry(kwin, plugins, QStringLiteral("squashEnabled")), QStringLiteral("<unset>"));
-        QCOMPARE(entry(kwin, plugins, QStringLiteral("raye_maximizeEnabled")), QStringLiteral("<unset>"));
+        QCOMPARE(entry(kwin, plugins, QStringLiteral("slate_maximizeEnabled")), QStringLiteral("<unset>"));
         p.setEffect(QStringLiteral("animations"), true);
         QCOMPARE(entry(globals, QStringLiteral("KDE"), QStringLiteral("AnimationDurationFactor")), QStringLiteral("1"));
         QVERIFY(p.animations());
@@ -266,15 +266,15 @@ private Q_SLOTS:
         QVERIFY(PerformanceSettings::isPlasmaSession(QStringLiteral("KDE")));
         QVERIFY(PerformanceSettings::isPlasmaSession(QString()));
         QVERIFY(!PerformanceSettings::isPlasmaSession(QStringLiteral("Hyprland")));
-        QVERIFY(!PerformanceSettings::isPlasmaSession(QStringLiteral("Raye:Hyprland")));
+        QVERIFY(!PerformanceSettings::isPlasmaSession(QStringLiteral("Slate:Hyprland")));
     }
 
     void shadowsFromBorderSettings()
     {
-        writeFile(user(QStringLiteral("rayerc")), "[Common]\nShadowSize=0\n");
+        writeFile(user(QStringLiteral("slaterc")), "[Common]\nShadowSize=0\n");
         PerformanceSettings p;
         QVERIFY(!p.shadows());
-        writeFile(user(QStringLiteral("rayerc")), "[Common]\nShadowSize=ShadowSmall\n");
+        writeFile(user(QStringLiteral("slaterc")), "[Common]\nShadowSize=ShadowSmall\n");
         p.reload();
         QVERIFY(p.shadows());
     }
@@ -286,7 +286,7 @@ private Q_SLOTS:
         for (const QString &id : PerformanceSettings::effectIds)
             QVERIFY2(!p.effect(id), qPrintable(id));
         QCOMPARE(p.mode(), QStringLiteral("performance"));
-        QCOMPARE(entry(user(QStringLiteral("kdeglobals")), QStringLiteral("Raye"), QStringLiteral("VisualEffectsMode")),
+        QCOMPARE(entry(user(QStringLiteral("kdeglobals")), QStringLiteral("Slate"), QStringLiteral("VisualEffectsMode")),
                  QStringLiteral("performance"));
 
         p.setMode(QStringLiteral("appearance"));
@@ -301,7 +301,7 @@ private Q_SLOTS:
         QCOMPARE(p.mode(), QStringLiteral("custom"));
         QVERIFY(p.transparency());
 
-        // a PC that is slow at drawing: Raye's choice is speed
+        // a PC that is slow at drawing: Slate's choice is speed
         p.setLowEnd(true);
         p.setMode(QStringLiteral("auto"));
         QVERIFY(!p.transparency());
@@ -365,7 +365,7 @@ private Q_SLOTS:
         QQmlEngine engine;
         engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
         QQmlComponent component(&engine);
-        component.setData("import QtQuick\nimport org.raye.settings\n"
+        component.setData("import QtQuick\nimport org.slate.settings\n"
                           "ComboCard { property string mode: \"light\"\n"
                           "  currentIndex: Math.max(0, indexOfValue(mode))\n"
                           "  textRole: \"text\"; valueRole: \"value\"\n"
@@ -404,7 +404,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/system/PerformancePage.qml")));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/system/PerformancePage.qml")));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));

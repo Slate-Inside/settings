@@ -29,7 +29,7 @@
 namespace {
 
 const QString kwinWindows = QStringLiteral("Windows");
-const QString kwinSnap = QStringLiteral("Script-org.raye.snap");
+const QString kwinSnap = QStringLiteral("Script-org.slate.snap");
 const QString kwinTabBox = QStringLiteral("TabBox");
 const QString shellTaskbar = QStringLiteral("Taskbar");
 
@@ -55,7 +55,7 @@ void writeNotify(const KSharedConfigPtr &config, const QString &group, const QSt
 MultitaskingSettings::MultitaskingSettings(QObject *parent)
     : QObject(parent)
     , m_kwin(KSharedConfig::openConfig(QStringLiteral("kwinrc")))
-    , m_shell(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
+    , m_shell(KSharedConfig::openConfig(QStringLiteral("slateshellrc")))
 {
     reload();
 }
@@ -154,7 +154,7 @@ void MultitaskingSettings::setTaskbarAllDesktops(bool on)
 
 bool MultitaskingSettings::taskbarAllDesktopsAvailable() const
 {
-    return systemDefines(QStringLiteral("rayeshellrc"), shellTaskbar, QStringLiteral("AllDesktops"));
+    return systemDefines(QStringLiteral("slateshellrc"), shellTaskbar, QStringLiteral("AllDesktops"));
 }
 
 bool MultitaskingSettings::systemDefines(const QString &file, const QString &group, const QString &key)
@@ -186,7 +186,7 @@ void MultitaskingSettings::writeKwin(const QString &group, const QString &key, c
 void MultitaskingSettings::openDesktops()
 {
     // Settings' relay hands module ids it has a page for back to the
-    // window; RAYE_SETTINGS_KCMSHELL (set by main) lets this one through
+    // window; SLATE_SETTINGS_KCMSHELL (set by main) lets this one through
     QProcess::startDetached(QStringLiteral("kcmshell6"), {QStringLiteral("kcm_kwin_virtualdesktops")});
 }
 
@@ -195,7 +195,7 @@ void MultitaskingSettings::openDesktops()
 AdvancedSettings::AdvancedSettings(QObject *parent)
     : QObject(parent)
     , m_files(KSharedConfig::openConfig(QStringLiteral("dolphinrc")))
-    , m_shell(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
+    , m_shell(KSharedConfig::openConfig(QStringLiteral("slateshellrc")))
     , m_globals(KSharedConfig::openConfig(QStringLiteral("kdeglobals")))
 {
     reload();
@@ -212,7 +212,7 @@ void AdvancedSettings::reload()
 
 bool AdvancedSettings::showExtensions() const
 {
-    return m_files->group(QStringLiteral("Raye")).readEntry("ShowExtensions", false);
+    return m_files->group(QStringLiteral("Slate")).readEntry("ShowExtensions", false);
 }
 
 void AdvancedSettings::setShowExtensions(bool on)
@@ -220,20 +220,20 @@ void AdvancedSettings::setShowExtensions(bool on)
     if (on == showExtensions())
         return;
     // Files watches its file: open windows follow at once
-    writeNotify(m_files, QStringLiteral("Raye"), QStringLiteral("ShowExtensions"), on);
+    writeNotify(m_files, QStringLiteral("Slate"), QStringLiteral("ShowExtensions"), on);
     Q_EMIT changed();
 }
 
 bool AdvancedSettings::showHidden() const
 {
-    return m_files->group(QStringLiteral("Raye")).readEntry("ShowHidden", false);
+    return m_files->group(QStringLiteral("Slate")).readEntry("ShowHidden", false);
 }
 
 void AdvancedSettings::setShowHidden(bool on)
 {
     if (on == showHidden())
         return;
-    writeNotify(m_files, QStringLiteral("Raye"), QStringLiteral("ShowHidden"), on);
+    writeNotify(m_files, QStringLiteral("Slate"), QStringLiteral("ShowHidden"), on);
     Q_EMIT changed();
 }
 

@@ -1,12 +1,12 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-portal=/usr/libexec/raye-settings/device-portal
+portal=/usr/libexec/slate-settings/device-portal
 
 finish() {
     status=$?
     trap - EXIT
     if [ "$status" -ne 0 ]; then
-        journalctl --user -u raye-device-portal.socket -u raye-device-portal.service -n 30 --no-pager >&2
+        journalctl --user -u slate-device-portal.socket -u slate-device-portal.service -n 30 --no-pager >&2
     fi
     "$portal" disable || status=1
     exit "$status"

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Turning disk encryption on or off from Device security: the password
-// goes to raye-encryption on its standard input only, the recovery key
+// goes to slate-encryption on its standard input only, the recovery key
 // comes back once and can be saved off this disk, and the page reads
 // the helper's state. A fake helper writes down what it was given.
 #include "diskencryption.h"
@@ -28,7 +28,7 @@ class TestDiskEncryption : public QObject
 
     QString fakeHelper(int code)
     {
-        const QString script = path(QStringLiteral("raye-encryption"));
+        const QString script = path(QStringLiteral("slate-encryption"));
         QFile f(script);
         if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate))
             return {};

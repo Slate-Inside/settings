@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// One of the two cards at the top right of the launch screen (Raye
-// account, Raye Update): 300 × 96, radius 8, a 32 px picture on the
+// One of the two cards at the top right of the launch screen (Slate
+// account, Slate Update): 300 × 96, radius 8, a 32 px picture on the
 // left, a title and a line under it. Anything put inside sits under
 // the text (a link, a button).
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: card

@@ -23,7 +23,7 @@ constexpr int keySize = 56;
 constexpr int saltSize = 56;
 constexpr int rounds = 50000;
 const QString walletName = QStringLiteral("kdewallet");
-const QString keeperUnit = QStringLiteral("raye-wallet-handoff");
+const QString keeperUnit = QStringLiteral("slate-wallet-handoff");
 
 void wipe(QByteArray &b)
 {
@@ -85,7 +85,7 @@ QByteArray WalletHandoff::deriveKey(const QByteArray &password, const QByteArray
 
 QString WalletHandoff::socketPath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/raye-wallet-handoff");
+    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/slate-wallet-handoff");
 }
 
 void WalletHandoff::checkPassword(const QString &login, const QString &password, std::function<void(bool)> done,
@@ -241,6 +241,6 @@ int WalletHandoff::open()
         }
     }
     wipe(key);
-    qWarning("raye-settings: the saved passwords did not open");
+    qWarning("slate-settings: the saved passwords did not open");
     return 1;
 }

@@ -6,7 +6,7 @@
 // through each component's previewState.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Rectangle {
     id: gallery
@@ -94,7 +94,7 @@ Rectangle {
                         iconName: "preferences-desktop-theme"
                         title: "Combo card"
                         description: "Pick one"
-                        model: ["Raye Night", "Raye Day", "Automatic"]
+                        model: ["Slate Night", "Slate Day", "Automatic"]
                     }
                 }
 
@@ -108,7 +108,7 @@ Rectangle {
                     ButtonCard { iconName: "edit-rename"; title: "Button card"; buttonText: "Rename" }
                     SliderCard { objectName: "sliderCard"; iconName: "brightness-high"; title: "Slider card"; from: 0; to: 100; value: 70
                                  textFromValue: (v) => Math.round(v) + " %" }
-                    InfoCard { objectName: "infoCard"; iconName: "computer"; title: "Device name"; value: "raye-laptop" }
+                    InfoCard { objectName: "infoCard"; iconName: "computer"; title: "Device name"; value: "slate-laptop" }
                     Card {
                         objectName: "cardWrapped"
                         Layout.fillWidth: false
@@ -269,14 +269,14 @@ Rectangle {
                         spacing: 8
                         RadioCard {
                             Layout.fillWidth: true
-                            title: "Raye Night"
+                            title: "Slate Night"
                             checked: true
-                            Rectangle { width: parent.width; height: 72; radius: 4; color: "#130e1f"; border.color: "#7b3cff" }
+                            Rectangle { width: parent.width; height: 72; radius: 4; color: "#101112"; border.color: "#666b77" }
                         }
                         RadioCard {
                             Layout.fillWidth: true
-                            title: "Raye Day"
-                            Rectangle { width: parent.width; height: 72; radius: 4; color: "#f6f3fb" }
+                            title: "Slate Day"
+                            Rectangle { width: parent.width; height: 72; radius: 4; color: "#f4f4f4" }
                         }
                         RadioCard { Layout.fillWidth: true; Layout.fillHeight: true; title: "Keyboard focus"; previewState: "focus" }
                         RadioCard { Layout.fillWidth: true; Layout.fillHeight: true; title: "Disabled"; enabled: false }
@@ -373,7 +373,7 @@ Rectangle {
                     Row {
                         spacing: 16
                         PersonPicture { name: "Alex Martin"; size: 72 }
-                        PersonPicture { name: "Raye"; size: 56 }
+                        PersonPicture { name: "Slate"; size: 56 }
                         Column {
                             spacing: 8
                             anchors.verticalCenter: parent.verticalCenter

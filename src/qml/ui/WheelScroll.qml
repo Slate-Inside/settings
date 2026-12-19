@@ -3,7 +3,7 @@
 // "lines per notch" setting (3 by default), about 100 px, in a short
 // smooth step. Qt Quick's own Flickable turns a notch into a flick
 // velocity instead, which moves a short and uneven distance: that is
-// what made Raye's pages feel slow to scroll.
+// what made Slate's pages feel slow to scroll.
 //
 //   Flickable { id: flick; WheelScroll { target: flick } }
 import QtQuick

@@ -4,7 +4,7 @@
 // or set hours). The strength shows on screen while the slider moves.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -36,7 +36,7 @@ PageScaffold {
                      ? (night.schedule === "times" ? i18n("It comes on from %1 to %2.", page.timeText(night.turnOn), page.timeText(night.turnOff))
                                                     : i18n("It comes on at sunset and goes off at sunrise."))
                      : ""
-        iconName: "org.raye.settings-night-light"
+        iconName: "org.slate.settings-night-light"
         iconFallback: "redshift-status-on"
         buttonText: night.enabled ? i18nc("@action:button", "Turn off now") : i18nc("@action:button", "Turn on now")
         accent: !night.enabled
@@ -111,7 +111,7 @@ PageScaffold {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s3
         visible: night.scheduled
-        text: i18n("Raye uses the same evening and morning times for the light and dark theme.")
+        text: i18n("Slate uses the same evening and morning times for the light and dark theme.")
         font: Theme.caption
         color: Theme.textSecondary
         wrapMode: Text.Wrap

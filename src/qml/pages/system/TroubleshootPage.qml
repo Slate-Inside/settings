@@ -4,7 +4,7 @@
 // asks before fixing anything, and ends with what was fixed.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -24,7 +24,7 @@ PageScaffold {
     }
 
     ButtonCard {
-        iconName: "org.raye.settings-sound"
+        iconName: "org.slate.settings-sound"
         iconFallback: "audio-volume-high"
         title: i18nc("@title troubleshooter", "Audio")
         description: i18n("Find and fix problems with playing sound")
@@ -33,7 +33,7 @@ PageScaffold {
         onButtonClicked: page.run("audio")
     }
     ButtonCard {
-        iconName: "org.raye.settings-network"
+        iconName: "org.slate.settings-network"
         iconFallback: "network-wired"
         title: i18nc("@title troubleshooter", "Internet connections")
         description: i18n("Find and fix problems with connecting to the internet")
@@ -42,7 +42,7 @@ PageScaffold {
         onButtonClicked: page.run("network")
     }
     ButtonCard {
-        iconName: "org.raye.settings-printers"
+        iconName: "org.slate.settings-printers"
         iconFallback: "printer"
         title: i18nc("@title troubleshooter", "Printer")
         description: i18n("Find and fix problems with printing")
@@ -51,9 +51,9 @@ PageScaffold {
         onButtonClicked: page.run("printer")
     }
     ButtonCard {
-        iconName: "org.raye.settings-raye-update"
+        iconName: "org.slate.settings-slate-update"
         iconFallback: "system-software-update"
-        title: i18nc("@title troubleshooter", "Raye Update")
+        title: i18nc("@title troubleshooter", "Slate Update")
         description: i18n("Find and fix problems that keep updates from installing")
         searchId: "update"
         buttonText: i18nc("@action:button run a troubleshooter", "Run")
@@ -63,7 +63,7 @@ PageScaffold {
     SectionHeader { text: i18n("Other") }
 
     ButtonCard {
-        iconName: "org.raye.settings-bluetooth"
+        iconName: "org.slate.settings-bluetooth"
         iconFallback: "preferences-system-bluetooth"
         title: i18nc("@title troubleshooter", "Bluetooth")
         description: i18n("Find and fix problems with Bluetooth devices")
@@ -72,7 +72,7 @@ PageScaffold {
         onButtonClicked: page.run("bluetooth")
     }
     ButtonCard {
-        iconName: "org.raye.settings-display"
+        iconName: "org.slate.settings-display"
         iconFallback: "preferences-desktop-display"
         title: i18nc("@title troubleshooter", "Display")
         description: i18n("Find and fix problems with a screen that stays dark")
@@ -84,10 +84,10 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-recovery"
+        iconName: "org.slate.settings-recovery"
         iconFallback: "system-reboot"
         title: i18n("Recovery")
-        description: i18n("If these did not help, repair Raye or go back to an earlier point")
+        description: i18n("If these did not help, repair Slate or go back to an earlier point")
         target: "system/recovery"
     }
 }

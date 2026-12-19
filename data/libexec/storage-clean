@@ -17,7 +17,7 @@
 #   storage-clean --apply [--root DIR] [--older-than DAYS] ITEM...
 #       deletes, and says what was freed
 #   storage-clean [--apply] --sense
-#       Storage Sense: what the user chose in raye-settingsrc
+#       Storage Sense: what the user chose in slate-settingsrc
 #       ([StorageSense] TrashDays=, Thumbnails=, DownloadsDays=). With
 #       Frequency=lowspace and started by the timer (TRIGGER_UNIT is
 #       set), it does nothing while the home has 10 % or more free.
@@ -30,7 +30,7 @@
 #
 # trash and thumbnails belong to the user and are cleaned as the user.
 # apt, logs and snapshots are deleted as root only, through pkexec and
-# the org.raye.settings.storage action; anyone may ask their size.
+# the org.slate.settings.storage action; anyone may ask their size.
 # --root DIR does it all under DIR instead of /; it is for the tests
 # and pkexec refuses it. --older-than keeps trash and thumbnails that
 # are younger than DAYS days.
@@ -368,7 +368,7 @@ sense() {
     thumbnails=true
     downloads_days=0
     frequency=week
-    conf=$config_home/raye-settingsrc
+    conf=$config_home/slate-settingsrc
     if [ -f "$conf" ]; then
         section=
         while IFS= read -r line || [ -n "$line" ]; do

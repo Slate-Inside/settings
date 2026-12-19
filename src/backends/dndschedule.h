@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // System > Notifications > Turn on do not disturb automatically >
-// During these times. The hours are kept in raye-settingsrc
+// During these times. The hours are kept in slate-settingsrc
 // [DoNotDisturbSchedule] (Enabled, Start, End, Days); the user timer
-// raye-dnd-schedule.timer starts data/libexec/dnd-schedule at the start
+// slate-dnd-schedule.timer starts data/libexec/dnd-schedule at the start
 // time, which writes the end into plasmanotifyrc [DoNotDisturb] Until.
 // The start time reaches the timer through a drop-in in
-// ~/.config/systemd/user/raye-dnd-schedule.timer.d.
+// ~/.config/systemd/user/slate-dnd-schedule.timer.d.
 #pragma once
 
 #include <QObject>

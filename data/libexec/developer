@@ -1,6 +1,6 @@
 #!/bin/sh
 # System > Advanced > For developers: the parts that need root. Run
-# through pkexec (org.raye.settings.developer).
+# through pkexec (org.slate.settings.developer).
 #
 #   developer ssh on [keys|passwords]   start the OpenSSH server now and at
 #                                       every start; keys only unless told
@@ -13,12 +13,12 @@ set -u
 
 root=
 # the tests point it at a folder of their own; never under pkexec
-if [ -z "${PKEXEC_UID:-}" ] && [ -n "${RAYE_ROOT:-}" ]; then
-    root=$RAYE_ROOT
+if [ -z "${PKEXEC_UID:-}" ] && [ -n "${SLATE_ROOT:-}" ]; then
+    root=$SLATE_ROOT
 fi
 # sshd keeps the first value it reads, and the drop-ins are read in
 # name order: 01 comes before anything a package or cloud-init drops
-keys=$root/etc/ssh/sshd_config.d/01-raye-keys-only.conf
+keys=$root/etc/ssh/sshd_config.d/01-slate-keys-only.conf
 
 usage() {
     echo "usage: developer ssh on [keys|passwords] | ssh off | ssh keys-only on|off | portal-firewall allow|deny" >&2
@@ -80,12 +80,12 @@ portal-firewall:allow|portal-firewall:deny)
     [ $# -eq 2 ] || usage
     firewall_on || exit 0
     # 0.3 opened the port to Anywhere: that rule goes either way
-    ufw delete allow raye-device-portal >/dev/null 2>&1
+    ufw delete allow slate-device-portal >/dev/null 2>&1
     for net in $portal_networks; do
         if [ "$2" = allow ]; then
-            ufw allow from "$net" to any app raye-device-portal >/dev/null || exit 1
+            ufw allow from "$net" to any app slate-device-portal >/dev/null || exit 1
         else
-            ufw delete allow from "$net" to any app raye-device-portal >/dev/null 2>&1
+            ufw delete allow from "$net" to any app slate-device-portal >/dev/null 2>&1
         fi
     done
     ;;

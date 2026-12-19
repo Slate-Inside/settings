@@ -91,7 +91,7 @@ private Q_SLOTS:
         const QList<Page> &pages = layout.categories.first().pages;
         QCOMPARE(pages.at(0).target(), QStringLiteral("kcm_a"));
         QCOMPARE(pages.at(1).target(), QStringLiteral("kcm_b"));
-        QCOMPARE(pages.at(2).target(), QStringLiteral("raye:s/c"));
+        QCOMPARE(pages.at(2).target(), QStringLiteral("slate:s/c"));
     }
 
     // a phone module is a link target only: the page never shows it
@@ -100,10 +100,10 @@ private Q_SLOTS:
         const Layout layout = parseLayout(R"({"categories":[{"id":"n","name":"N","pages":[
             {"id":"n/wifi","name":"Wi-Fi","component":"x.qml","aliases":["kcm_mobile_wifi"]},
             {"id":"n/power","name":"Power","component":"x.qml","aliases":["kcm_mobile_power","kcm_power"]},
-            {"id":"n/gaming","name":"Gaming","component":"x.qml","kcm":"raye:gaming"}]}]})",
+            {"id":"n/gaming","name":"Gaming","component":"x.qml","kcm":"slate:gaming"}]}]})",
                                           QStringLiteral("en"));
         const QList<Page> &pages = layout.categories.first().pages;
-        QCOMPARE(pages.at(0).target(), QStringLiteral("raye:n/wifi"));
+        QCOMPARE(pages.at(0).target(), QStringLiteral("slate:n/wifi"));
         QVERIFY(!pages.at(0).opensInWindow());
         QCOMPARE(pages.at(1).target(), QStringLiteral("kcm_power"));
         QVERIFY(pages.at(1).opensInWindow());
@@ -135,16 +135,16 @@ private Q_SLOTS:
         const Layout layout = parseLayout(R"({"categories":[
             {"id":"system","name":"System","pages":[{"id":"system/display","name":"Display",
              "component":"x.qml","aliases":["kcm_kscreen"]}]},
-            {"id":"update","name":"Update","pages":[{"id":"update/raye-update","name":"Update",
-             "kcm":"raye:update","component":"x.qml"}]}]})",
+            {"id":"update","name":"Update","pages":[{"id":"update/slate-update","name":"Update",
+             "kcm":"slate:update","component":"x.qml"}]}]})",
                                           QStringLiteral("en"));
         QVERIFY(layout.category(QStringLiteral("system")) != nullptr);
         QVERIFY(layout.page(QStringLiteral("system/display")) != nullptr);
         QVERIFY(layout.page(QStringLiteral("system")) == nullptr);
         QCOMPARE(layout.pageForModule(QStringLiteral("kcm_kscreen"))->id, QStringLiteral("system/display"));
-        QCOMPARE(layout.pageForModule(QStringLiteral("raye:update"))->id, QStringLiteral("update/raye-update"));
+        QCOMPARE(layout.pageForModule(QStringLiteral("slate:update"))->id, QStringLiteral("update/slate-update"));
         QVERIFY(layout.pageForModule(QStringLiteral("kcm_nothing")) == nullptr);
-        QCOMPARE(layout.categoryIndexOf(QStringLiteral("raye:update")), 1);
+        QCOMPARE(layout.categoryIndexOf(QStringLiteral("slate:update")), 1);
         QCOMPARE(layout.categoryIndexOf(QStringLiteral("kcm_kscreen")), 0);
         QCOMPARE(layout.categoryIndexOf(QStringLiteral("update")), 1);
         QCOMPARE(layout.categoryIndexOf(QStringLiteral("kcm_nothing")), -1);
@@ -237,7 +237,7 @@ private Q_SLOTS:
                                           QStringLiteral("touchpad"),   QStringLiteral("tablet"),
                                           QStringLiteral("two-gpus"),   QStringLiteral("windows"),
                                           QStringLiteral("btrfs"),      QStringLiteral("fingerprint"),
-                                          QStringLiteral("raye-account"), QStringLiteral("wifi"),
+                                          QStringLiteral("slate-account"), QStringLiteral("wifi"),
                                           QStringLiteral("online-accounts")};
         for (const Category &c : shipped(QStringLiteral("en")).categories) {
             for (const Page &p : c.pages) {
@@ -270,9 +270,9 @@ private Q_SLOTS:
         }
     }
 
-    // every page is drawn by Raye: no desktop module hosted in the frame,
-    // no page that is only a placeholder, no row saying "not on Raye"
-    void everyPageIsARayePage()
+    // every page is drawn by Slate: no desktop module hosted in the frame,
+    // no page that is only a placeholder, no row saying "not on Slate"
+    void everyPageIsASlatePage()
     {
         const Layout layout = shipped(QStringLiteral("en"));
         QStringList wrong;
@@ -293,7 +293,7 @@ private Q_SLOTS:
         }
         QDirIterator files(QStringLiteral(SOURCE_DIR "/src/qml/pages"), {QStringLiteral("*.qml")}, QDir::Files,
                            QDirIterator::Subdirectories);
-        static const QRegularExpression notHere(QStringLiteral("Not available on Raye|on its way"),
+        static const QRegularExpression notHere(QStringLiteral("Not available on Slate|on its way"),
                                                 QRegularExpression::CaseInsensitiveOption);
         while (files.hasNext()) {
             QFile f(files.next());
@@ -372,7 +372,7 @@ private Q_SLOTS:
         QVERIFY(layout.pageForModule(QStringLiteral("kcm_screenlocker")) == nullptr);
         for (const Category &c : layout.categories) {
             for (const Page &p : c.pages)
-                QVERIFY2(p.target() != QStringLiteral("raye:advanced"), qPrintable(p.id));
+                QVERIFY2(p.target() != QStringLiteral("slate:advanced"), qPrintable(p.id));
         }
     }
 
@@ -395,13 +395,13 @@ private Q_SLOTS:
                                   QStringLiteral("network/wifi"), QStringLiteral("accounts/sign-in"),
                                   QStringLiteral("personalization/taskbar"),
                                   QStringLiteral("gaming/windows-programs"),
-                                  QStringLiteral("update/raye-update"), QStringLiteral("system/sound-devices"),
+                                  QStringLiteral("update/slate-update"), QStringLiteral("system/sound-devices"),
                                   QStringLiteral("network/known-networks"),
                                   QStringLiteral("personalization/start-folders")})
             QVERIFY2(layout.page(id) != nullptr, qPrintable(id));
     }
 
-    // Plasma's own links name these modules; each lands on its Raye page
+    // Plasma's own links name these modules; each lands on its Slate page
     void shippedLayoutAnswersPlasmaLinks()
     {
         const Layout layout = shipped(QStringLiteral("en"));
@@ -420,7 +420,7 @@ private Q_SLOTS:
             QVERIFY2(found, qPrintable(module));
             QCOMPARE(found->id, page);
         }
-        // window rules and the like have no Raye page: KDE's command shows them
+        // window rules and the like have no Slate page: KDE's command shows them
         QVERIFY(layout.pageForModule(QStringLiteral("kcm_kwinrules")) == nullptr);
         QVERIFY(layout.pageForModule(QStringLiteral("kcm_keys")) == nullptr);
     }

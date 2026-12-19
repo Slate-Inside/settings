@@ -279,7 +279,7 @@ bool AppPermissions::masterEnabled() const
 {
     if (m_kind.isEmpty())
         return true;
-    const KConfigGroup group(KSharedConfig::openConfig(QStringLiteral("raye-settingsrc")), QStringLiteral("Privacy"));
+    const KConfigGroup group(KSharedConfig::openConfig(QStringLiteral("slate-settingsrc")), QStringLiteral("Privacy"));
     return group.readEntry(configKey(QStringLiteral("Access")), true);
 }
 
@@ -287,7 +287,7 @@ void AppPermissions::setMasterEnabled(bool on)
 {
     if (m_kind.isEmpty() || on == masterEnabled())
         return;
-    auto config = KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"));
+    auto config = KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"));
     KConfigGroup group(config, QStringLiteral("Privacy"));
     const QString restoreKey = configKey(QStringLiteral("Restore"));
     if (!on) {
@@ -551,7 +551,7 @@ bool AppPermissions::canOpenAppSettings() const
 
 void AppPermissions::openAppSettings() const
 {
-    // in a window of its own; Raye Settings tells the kcmshell6 relay to
+    // in a window of its own; Slate Settings tells the kcmshell6 relay to
     // pass it through to the real one
     QProcess::startDetached(QStringLiteral("kcmshell6"), {flatpakModule});
 }

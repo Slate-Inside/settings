@@ -60,19 +60,19 @@ QString dayAndMonth(const QDate &date, const QDate &today, const QLocale &locale
 
 Recovery::Recovery(QObject *parent)
     : QObject(parent)
-    , m_helperDir(QStringLiteral(RAYE_LIBEXECDIR))
-    , m_bootWindows(QStringLiteral("/usr/libexec/raye-boot-windows"))
+    , m_helperDir(QStringLiteral(SLATE_LIBEXECDIR))
+    , m_bootWindows(QStringLiteral("/usr/libexec/slate-boot-windows"))
     , m_logout(plasmaLogout)
 {
     // to try the page against fake helpers and a fake computer (the
     // renders of the page are made this way); nothing here gains rights
-    const QString helpers = qEnvironmentVariable("RAYE_RECOVERY_HELPERS");
+    const QString helpers = qEnvironmentVariable("SLATE_RECOVERY_HELPERS");
     if (!helpers.isEmpty())
         m_helperDir = helpers;
-    const QString bootWindows = qEnvironmentVariable("RAYE_RECOVERY_BOOT_WINDOWS");
+    const QString bootWindows = qEnvironmentVariable("SLATE_RECOVERY_BOOT_WINDOWS");
     if (!bootWindows.isEmpty())
         m_bootWindows = bootWindows;
-    const QString root = qEnvironmentVariable("RAYE_RECOVERY_ROOT");
+    const QString root = qEnvironmentVariable("SLATE_RECOVERY_ROOT");
     if (!root.isEmpty()) {
         m_root = root;
         m_askLogind = false;
@@ -142,10 +142,10 @@ void Recovery::refresh()
         Q_EMIT availabilityChanged();
     }
 
-    // Restart to Windows: the button runs raye-restart-to-windows, which
-    // asks raye-boot-windows for the entry
+    // Restart to Windows: the button runs slate-restart-to-windows, which
+    // asks slate-boot-windows for the entry
     if (QFileInfo(m_bootWindows).isExecutable()
-        && !QStandardPaths::findExecutable(QStringLiteral("raye-restart-to-windows")).isEmpty()) {
+        && !QStandardPaths::findExecutable(QStringLiteral("slate-restart-to-windows")).isEmpty()) {
         run(m_bootWindows, {QStringLiteral("--check")}, [this](int code, const QByteArray &) {
             if (m_windows != (code == 0)) {
                 m_windows = code == 0;
@@ -236,7 +236,7 @@ void Recovery::restartToWindows()
     if (m_busy || !m_windows || m_repairProcess)
         return;
     setBusy(true);
-    run(QStringLiteral("raye-restart-to-windows"), {}, [this](int code, const QByteArray &) {
+    run(QStringLiteral("slate-restart-to-windows"), {}, [this](int code, const QByteArray &) {
         if (code == 0) {
             Q_EMIT leaving();
             return;
@@ -440,8 +440,8 @@ QVariantList Recovery::parseSnapshots(const QByteArray &json, const QDateTime &n
         if (!when.isValid())
             continue;
         const QString description = o.value(QStringLiteral("description")).toString().trimmed();
-        // what made it: "update" (Raye Update), "daily", "manual"
-        const QString maker = o.value(QStringLiteral("userdata")).toObject().value(QStringLiteral("raye")).toString();
+        // what made it: "update" (Slate Update), "daily", "manual"
+        const QString maker = o.value(QStringLiteral("userdata")).toObject().value(QStringLiteral("slate")).toString();
         QString title;
         if (maker == QLatin1String("update"))
             title = i18nc("@info restore point", "Before installing updates");

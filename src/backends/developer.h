@@ -2,8 +2,8 @@
 // System > Advanced > For developers: Developer Mode, Device Portal,
 // device discovery and the OpenSSH server.
 //
-// Developer Mode is the user's own (raye-developerrc, and a session
-// environment file that turns on Raye apps' debug logs). Device Portal
+// Developer Mode is the user's own (slate-developerrc, and a session
+// environment file that turns on Slate apps' debug logs). Device Portal
 // is a user service run by the device-portal program, which this class
 // only asks (status, enable, set-login...). The SSH server and the
 // firewall need root: the developer helper, through pkexec.

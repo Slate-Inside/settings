@@ -39,10 +39,10 @@ private Q_SLOTS:
                               QStringLiteral("NVIDIA Corporation GA107M [GeForce RTX 3050 Mobile]")}));
     }
 
-    // what the Raye kernel card says, from uname -r and the helper
+    // what the Slate kernel card says, from uname -r and the helper
     void kernelState()
     {
-        QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-raye"), QStringLiteral("enrolled\n")), QStringLiteral("running"));
+        QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-slate"), QStringLiteral("enrolled\n")), QStringLiteral("running"));
         QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-42-generic"), QStringLiteral("enrolled\n")), QStringLiteral("enrolled"));
         QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-42-generic"), QStringLiteral("pending")), QStringLiteral("pending"));
         QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-42-generic"), QStringLiteral("not-enrolled")), QStringLiteral("off"));
@@ -53,7 +53,7 @@ private Q_SLOTS:
         // NVIDIA's prebuilt modules only load on the standard kernel: the
         // switch is refused, and the page says why instead of a button
         QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-42-generic"), QStringLiteral("nvidia\n")), QStringLiteral("nvidia"));
-        QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-raye"), QStringLiteral("trial")), QStringLiteral("running"));
+        QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-slate"), QStringLiteral("trial")), QStringLiteral("running"));
         // the helper is not installed, or says something unexpected
         QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-42-generic"), QString()), QStringLiteral("unavailable"));
         QCOMPARE(SystemInfo::kernelState(QStringLiteral("7.0.0-42-generic"), QStringLiteral("garbage")), QStringLiteral("unavailable"));
@@ -98,7 +98,7 @@ private Q_SLOTS:
         QCOMPARE(SystemInfo::actionsNeeded(1, QStringLiteral("unknown"), false, 1), QStringList());
         QCOMPARE(SystemInfo::actionsNeeded(1, QStringLiteral("ok"), true, 1), QStringList{QStringLiteral("recovery-key")});
         QCOMPARE(SystemInfo::actionsNeeded(1, QStringLiteral("ok"), false, 0), QStringList{QStringLiteral("firewall")});
-        // Raye installs the firewall: missing, it is something to fix
+        // Slate installs the firewall: missing, it is something to fix
         QCOMPARE(SystemInfo::actionsNeeded(1, QStringLiteral("ok"), false, -1), QStringList{QStringLiteral("firewall")});
         QCOMPARE(SystemInfo::actionsNeeded(0, QStringLiteral("stale"), true, 0),
                  (QStringList{QStringLiteral("secure-boot"), QStringLiteral("tpm"), QStringLiteral("recovery-key"),

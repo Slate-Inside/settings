@@ -3,7 +3,7 @@
 // timedated (org.freedesktop.timedate1 on the system bus): set the time
 // automatically (NTP), the time zone and the time itself; polkit asks for
 // the administrator password when it has to. How the taskbar clock looks
-// is the shell's (rayeshellrc [Clock], shell.md 3.21):
+// is the shell's (slateshellrc [Clock], shell.md 3.21):
 //   ShowSeconds, ShowDate (true/false), Use24h (auto, true, false)
 // A clock row shows only once the shell ships its key in its defaults.
 #pragma once

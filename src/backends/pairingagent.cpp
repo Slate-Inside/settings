@@ -11,7 +11,7 @@ PairingAgent::PairingAgent(QObject *parent)
 
 QDBusObjectPath PairingAgent::objectPath() const
 {
-    return QDBusObjectPath(QStringLiteral("/org/raye/settings/BluetoothAgent"));
+    return QDBusObjectPath(QStringLiteral("/org/slate/settings/BluetoothAgent"));
 }
 
 BluezQt::Agent::Capability PairingAgent::capability() const

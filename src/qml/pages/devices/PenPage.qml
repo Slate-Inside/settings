@@ -4,7 +4,7 @@
 // a window of their own.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -39,7 +39,7 @@ PageScaffold {
         delegate: Card {
             required property string modelData
             Layout.fillWidth: true
-            iconName: "org.raye.settings-pen"
+            iconName: "org.slate.settings-pen"
             iconFallback: "input-tablet"
             title: modelData
         }
@@ -47,7 +47,7 @@ PageScaffold {
 
     ButtonCard {
         searchId: "tablet-settings"
-        iconName: "org.raye.settings-pen"
+        iconName: "org.slate.settings-pen"
         iconFallback: "input-tablet"
         title: i18nc("@title", "Tablet settings")
         description: i18nc("@info", "Which screen the tablet draws on, pen pressure, buttons")

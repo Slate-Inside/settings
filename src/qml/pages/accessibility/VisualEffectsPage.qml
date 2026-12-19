@@ -3,7 +3,7 @@
 // how long notifications stay on screen.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -14,7 +14,7 @@ PageScaffold {
     VisualEffectsSettings { id: effects }
 
     ToggleCard {
-        iconName: "org.raye.settings-visual-effects"
+        iconName: "org.slate.settings-visual-effects"
         iconFallback: "preferences-desktop-effects"
         title: i18n("Transparency effects")
         description: i18n("Make some windows and surfaces slightly see-through")
@@ -24,7 +24,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-visual-effects"
+        iconName: "org.slate.settings-visual-effects"
         iconFallback: "preferences-desktop-effects"
         title: i18n("Animation effects")
         description: i18n("Windows, menus and controls move smoothly when they open and close")
@@ -34,7 +34,7 @@ PageScaffold {
     }
 
     ComboCard {
-        iconName: "org.raye.settings-notifications"
+        iconName: "org.slate.settings-notifications"
         iconFallback: "preferences-desktop-notification"
         title: i18n("Dismiss notifications after this amount of time")
         searchId: "dismiss-notifications"
@@ -51,7 +51,7 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-colors"
+        iconName: "org.slate.settings-colors"
         iconFallback: "preferences-desktop-color"
         title: i18n("Colors")
         description: i18n("Light or dark mode, accent color")
@@ -59,7 +59,7 @@ PageScaffold {
     }
 
     NavCard {
-        iconName: "org.raye.settings-performance"
+        iconName: "org.slate.settings-performance"
         iconFallback: "speedometer"
         title: i18n("Performance options")
         description: i18n("Turn every effect off at once on a slow PC")

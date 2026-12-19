@@ -7,7 +7,7 @@
 // StartSettings.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -82,7 +82,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "start-recommended"
-        iconName: "org.raye.settings-start"
+        iconName: "org.slate.settings-start"
         iconFallback: "start-here"
         title: i18nc("@title", "Show new apps and recent files in Start")
         description: i18nc("@info", "The Recommended part of the menu")
@@ -92,7 +92,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         visible: start.recentAppsFollowed
-        iconName: "org.raye.settings-start"
+        iconName: "org.slate.settings-start"
         iconFallback: "start-here"
         title: i18nc("@title", "Show recently added apps")
         checked: start.recentApps
@@ -101,7 +101,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         visible: start.mostUsedFollowed
-        iconName: "org.raye.settings-start"
+        iconName: "org.slate.settings-start"
         iconFallback: "start-here"
         title: i18nc("@title", "Show most used apps")
         checked: start.mostUsed
@@ -110,7 +110,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         searchId: "start-folders"
-        iconName: "org.raye.settings-start-folders"
+        iconName: "org.slate.settings-start-folders"
         iconFallback: "folder"
         title: i18nc("@title settings page", "Folders")
         description: i18nc("@info", "Choose which folders appear next to the power button")

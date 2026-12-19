@@ -134,7 +134,7 @@ QString DriverUpdates::stateOf(const DriverEntry &entry)
         return QStringLiteral("legacy");
     if (entry.builtin)
         return QStringLiteral("builtin");
-    if (entry.rayeKernel)
+    if (entry.slateKernel)
         return QStringLiteral("kernel");
     if (entry.otherInstalled)
         return QStringLiteral("other");
@@ -148,7 +148,7 @@ QStringList DriverUpdates::packagesOf(const DriverEntry &entry)
     QStringList packages{entry.package};
     if (!entry.modules.isEmpty())
         packages << entry.modules;
-    // Recommends of the driver, which raye-drivers gets through apt: the
+    // Recommends of the driver, which slate-drivers gets through apt: the
     // NVIDIA Control Panel in Start, and graphics switching (PRIME) on a
     // laptop with two graphics chips
     if (isNvidia(entry.package))
@@ -183,7 +183,7 @@ QStringList DriverUpdates::parseNvidiaLspci(const QString &output)
 QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const QStringList &installed, const QString &kernel,
                                           const QStringList &available, const QStringList &nvidiaGpus)
 {
-    const bool rayeKernel = kernel.endsWith(QLatin1String("-raye"));
+    const bool slateKernel = kernel.endsWith(QLatin1String("-slate"));
     // the NVIDIA branch to show for each device: the recommended one, or
     // the newest when ubuntu-drivers recommends none
     QHash<QString, QString> recommended;
@@ -212,14 +212,14 @@ QList<DriverEntry> DriverUpdates::offered(const QList<DriverEntry> &all, const Q
             if (branch.isEmpty() || branch != wanted)
                 continue;
             e.otherInstalled = nvidiaIn;
-            // on the Raye kernel the driver comes with the modules Raye signed
-            // for it, as raye-drivers installs it, when the repository has them
-            const QString raye = QStringLiteral("linux-modules-nvidia-%1%2-raye")
+            // on the Slate kernel the driver comes with the modules Slate signed
+            // for it, as slate-drivers installs it, when the repository has them
+            const QString slate = QStringLiteral("linux-modules-nvidia-%1%2-slate")
                                      .arg(branch, e.package.endsWith(QLatin1String("-open")) ? QStringLiteral("-open") : QString());
-            if (rayeKernel && available.contains(raye))
-                e.modules = raye;
+            if (slateKernel && available.contains(slate))
+                e.modules = slate;
             else
-                e.rayeKernel = rayeKernel;
+                e.slateKernel = slateKernel;
         }
         out << e;
     }

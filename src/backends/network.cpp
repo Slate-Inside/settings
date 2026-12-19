@@ -37,10 +37,10 @@
 
 namespace {
 
-// where Raye keeps what it must remember between two runs
-KConfigGroup rayeGroup()
+// where Slate keeps what it must remember between two runs
+KConfigGroup slateGroup()
 {
-    return KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"))->group(QStringLiteral("Network"));
+    return KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"))->group(QStringLiteral("Network"));
 }
 
 QStringList strings(const QVariant &value)
@@ -375,7 +375,7 @@ QVariantMap wording(bool hasWifi, bool hasBluetooth)
         w.insert(QStringLiteral("proxy"), i18nc("@info", "Proxy server for Wi-Fi and Ethernet connections"));
         w.insert(QStringLiteral("proxyIntro"), i18nc("@info", "Use a proxy server for Ethernet or Wi-Fi connections. These settings don't apply to VPN connections."));
         w.insert(QStringLiteral("resetSummary"), i18nc("@info", "Forget all Wi-Fi networks and VPNs, and restart networking"));
-        w.insert(QStringLiteral("resetWarning"), i18nc("@info", "Raye will forget every Wi-Fi network and VPN saved on this PC, then restart networking. You'll need your Wi-Fi passwords to connect again."));
+        w.insert(QStringLiteral("resetWarning"), i18nc("@info", "Slate will forget every Wi-Fi network and VPN saved on this PC, then restart networking. You'll need your Wi-Fi passwords to connect again."));
         w.insert(QStringLiteral("resetDone"), i18nc("@info", "Connect to your Wi-Fi network again from the Wi-Fi page."));
     } else {
         w.insert(QStringLiteral("offline"), i18nc("@info on a PC without Wi-Fi", "Plug in a network cable to get online"));
@@ -383,7 +383,7 @@ QVariantMap wording(bool hasWifi, bool hasBluetooth)
         w.insert(QStringLiteral("proxy"), i18nc("@info on a PC without Wi-Fi", "Proxy server for Ethernet connections"));
         w.insert(QStringLiteral("proxyIntro"), i18nc("@info on a PC without Wi-Fi", "Use a proxy server for Ethernet connections. These settings don't apply to VPN connections."));
         w.insert(QStringLiteral("resetSummary"), i18nc("@info on a PC without Wi-Fi", "Forget all VPNs, and restart networking"));
-        w.insert(QStringLiteral("resetWarning"), i18nc("@info on a PC without Wi-Fi", "Raye will forget every VPN saved on this PC, then restart networking. Your cable connection comes back by itself."));
+        w.insert(QStringLiteral("resetWarning"), i18nc("@info on a PC without Wi-Fi", "Slate will forget every VPN saved on this PC, then restart networking. Your cable connection comes back by itself."));
         w.insert(QStringLiteral("resetDone"), i18nc("@info on a PC without Wi-Fi", "Networking has restarted. Your cable connection is back."));
     }
     if (hasWifi && hasBluetooth) {
@@ -609,9 +609,9 @@ void NetworkStatus::watchDevices()
     const auto devices = NetworkManager::networkInterfaces();
     for (const auto &device : devices) {
         // a Qt::UniqueConnection cannot take a lambda: connect once
-        if (device->property("rayeWatched").toBool())
+        if (device->property("slateWatched").toBool())
             continue;
-        device->setProperty("rayeWatched", true);
+        device->setProperty("slateWatched", true);
         const auto refresh = [] {
             // every NetworkStatus listens to the notifier below
             Q_EMIT NetworkManager::notifier()->activeConnectionsChanged();
@@ -944,13 +944,13 @@ void NetworkStatus::setAirplaneMode(bool on)
 {
     if (on == airplaneMode())
         return;
-    KConfigGroup raye = rayeGroup();
+    KConfigGroup slate = slateGroup();
     KConfigGroup flag = airplaneGroup();
     if (on) {
         // remember the radios, to give them back as they were
-        raye.writeEntry("WifiBeforeAirplane", wifiEnabled());
-        raye.writeEntry("BluetoothBeforeAirplane", bluetoothEnabled());
-        raye.sync();
+        slate.writeEntry("WifiBeforeAirplane", wifiEnabled());
+        slate.writeEntry("BluetoothBeforeAirplane", bluetoothEnabled());
+        slate.sync();
         flag.writeEntry("AirplaneModeEnabled", true);
         flag.sync();
         setWifiEnabled(false);
@@ -959,9 +959,9 @@ void NetworkStatus::setAirplaneMode(bool on)
     } else {
         flag.writeEntry("AirplaneModeEnabled", false);
         flag.sync();
-        setWifiEnabled(raye.readEntry("WifiBeforeAirplane", true));
+        setWifiEnabled(slate.readEntry("WifiBeforeAirplane", true));
         NetworkManager::setWwanEnabled(true);
-        if (raye.readEntry("BluetoothBeforeAirplane", true))
+        if (slate.readEntry("BluetoothBeforeAirplane", true))
             setBluetoothEnabled(true);
     }
     Q_EMIT changed();
@@ -1128,7 +1128,7 @@ QString NetworkStatus::update(const QString &uuid, const QVariantMap &config, bo
     auto reply = connection->update(map);
     reply.waitForFinished();
     if (reply.isError())
-        return i18nc("@info", "Raye couldn't save these settings. %1", reply.error().message());
+        return i18nc("@info", "Slate couldn't save these settings. %1", reply.error().message());
 
     // apply now, as Windows does, by bringing the connection up again
     const auto actives = NetworkManager::activeConnections();
@@ -1159,7 +1159,7 @@ QString NetworkStatus::setMetered(const QString &uuid, bool metered)
     auto reply = connection->update(withSecrets(connection, settings));
     reply.waitForFinished();
     if (reply.isError())
-        return i18nc("@info", "Raye couldn't save this setting. %1", reply.error().message());
+        return i18nc("@info", "Slate couldn't save this setting. %1", reply.error().message());
     scheduleRefresh();
     return {};
 }
@@ -1174,7 +1174,7 @@ QString NetworkStatus::save(const QString &uuid, const std::function<void(Networ
     auto reply = connection->update(withSecrets(connection, settings));
     reply.waitForFinished();
     if (reply.isError())
-        return i18nc("@info", "Raye couldn't save this setting. %1", reply.error().message());
+        return i18nc("@info", "Slate couldn't save this setting. %1", reply.error().message());
     scheduleRefresh();
     return {};
 }
@@ -1230,7 +1230,7 @@ bool NetworkStatus::randomAddress(const QString &uuid) const
     if (!wifi)
         return false;
     const QString mac = wifi->assignedMacAddress();
-    // unset follows Raye's default: a stable private address
+    // unset follows Slate's default: a stable private address
     return mac.isEmpty() || mac == QLatin1String("stable") || mac == QLatin1String("random");
 }
 
@@ -1255,10 +1255,10 @@ void NetworkStatus::setAdapterEnabled(const QString &uni, bool enabled)
 
 void NetworkStatus::openMoreOptions(const QString &uuid)
 {
-    // our kcmshell6 would send this module back to Raye Settings
+    // our kcmshell6 would send this module back to Slate Settings
     QProcess process;
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-    env.insert(QStringLiteral("RAYE_SETTINGS_KCMSHELL"), QStringLiteral("pass-through"));
+    env.insert(QStringLiteral("SLATE_SETTINGS_KCMSHELL"), QStringLiteral("pass-through"));
     process.setProcessEnvironment(env);
     process.setProgram(QStringLiteral("kcmshell6"));
     QStringList arguments{QStringLiteral("kcm_networkmanagement")};
@@ -1296,6 +1296,6 @@ void NetworkStatus::resetNetwork()
         Q_EMIT resettingChanged();
         Q_EMIT resetFinished(false);
     });
-    m_reset->start(QStringLiteral("pkexec"), {QStringLiteral(RAYE_LIBEXECDIR "/network-reset")});
+    m_reset->start(QStringLiteral("pkexec"), {QStringLiteral(SLATE_LIBEXECDIR "/network-reset")});
     Q_EMIT resettingChanged();
 }

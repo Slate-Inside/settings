@@ -1,7 +1,7 @@
 {"panels": [
  {"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "widgets": [
   {"id": 4, "plugin": "org.kde.plasma.panelspacer", "general": {}, "root": {}},
-  {"id": 5, "plugin": "org.kde.plasma.kickoff", "general": {"icon": "raye-eye"}, "root": {}},
+  {"id": 5, "plugin": "org.kde.plasma.kickoff", "general": {"icon": "slate-eye"}, "root": {}},
   {"id": 6, "plugin": "org.kde.plasma.icontasks", "general": {"launchers": "applications:org.kde.dolphin.desktop,preferred://browser", "iconSpacing": "1", "maxStripes": "1"}, "root": {}},
   {"id": 7, "plugin": "org.kde.plasma.panelspacer", "general": {}, "root": {}},
   {"id": 8, "plugin": "org.kde.plasma.systemtray", "general": {

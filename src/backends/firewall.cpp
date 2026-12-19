@@ -15,7 +15,7 @@ const QString rulesModule = QStringLiteral("kcm_firewall");
 Firewall::Firewall(QObject *parent)
     : QObject(parent)
     , m_confPath(QStringLiteral("/etc/ufw/ufw.conf"))
-    , m_helper{QStringLiteral("pkexec"), QStringLiteral(RAYE_LIBEXECDIR "/firewall")}
+    , m_helper{QStringLiteral("pkexec"), QStringLiteral(SLATE_LIBEXECDIR "/firewall")}
 {
     refresh();
 }
@@ -85,7 +85,7 @@ bool Firewall::canOpenRules() const
 
 void Firewall::openRules() const
 {
-    // Raye Settings sends this one past the kcmshell6 relay, which would
+    // Slate Settings sends this one past the kcmshell6 relay, which would
     // otherwise open Device security again
     QProcess::startDetached(QStringLiteral("kcmshell6"), {rulesModule});
 }

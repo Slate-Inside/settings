@@ -5,7 +5,7 @@
 // and the power button do. Everything applies at once.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -26,7 +26,7 @@ PageScaffold {
         PowerBatteryBanner { power: powerSettings }
     }
 
-    // --- Sleep turned off by Raye on this PC -------------------------------
+    // --- Sleep turned off by Slate on this PC -------------------------------
     InfoBar {
         Layout.fillWidth: true
         Layout.bottomMargin: Theme.s3
@@ -35,8 +35,8 @@ PageScaffold {
         severity: "warning"
         title: i18nc("@info", "Sleep is turned off on this PC")
         message: (powerSettings.sleepOffReason === "model"
-                  ? i18nc("@info", "This PC model doesn't wake up from sleep, so Raye turned sleep off.")
-                  : i18nc("@info", "This PC didn't wake up from sleep twice in a row, so Raye turned sleep off."))
+                  ? i18nc("@info", "This PC model doesn't wake up from sleep, so Slate turned sleep off.")
+                  : i18nc("@info", "This PC didn't wake up from sleep twice in a row, so Slate turned sleep off."))
                  + (powerSettings.lidPresent
                     ? " " + i18nc("@info", "Closing the lid locks the PC and turns off the screen.") : "")
         Button {
@@ -60,14 +60,14 @@ PageScaffold {
         open: powerSettings.sleepTurnedOn && !powerSettings.sleepOff
         severity: "success"
         title: i18nc("@info", "Sleep is back on")
-        message: i18nc("@info", "Sleep shows in the power menu after you sign out and back in. If the PC doesn't wake up twice in a row, Raye turns sleep off again.")
+        message: i18nc("@info", "Sleep shows in the power menu after you sign out and back in. If the PC doesn't wake up twice in a row, Slate turns sleep off again.")
     }
 
     // --- Energy saver -----------------------------------------------------
     Expander {
         searchId: "energy-saver"
         visible: powerSettings.profilesAvailable && powerSettings.profiles.indexOf("power-saver") >= 0
-        iconName: "org.raye.settings-power"
+        iconName: "org.slate.settings-power"
         iconFallback: "battery-profile-powersave"
         title: i18nc("@title", "Energy saver")
         description: page.laptop ? i18nc("@info", "Make the battery last longer by limiting some background activity")
@@ -135,7 +135,7 @@ PageScaffold {
     Expander {
         searchId: "battery-usage"
         visible: powerSettings.hasBattery
-        iconName: "org.raye.settings-power"
+        iconName: "org.slate.settings-power"
         iconFallback: "battery"
         title: i18nc("@title", "Battery usage")
         description: i18nc("@info", "Battery level in the last 24 hours")
@@ -153,7 +153,7 @@ PageScaffold {
     // --- Screen and sleep --------------------------------------------------
     Expander {
         searchId: "screen-and-sleep"
-        iconName: "org.raye.settings-display"
+        iconName: "org.slate.settings-display"
         iconFallback: "preferences-desktop-display"
         title: i18nc("@title", "Screen and sleep")
         description: i18nc("@info", "The screen locks when it turns off")
@@ -253,7 +253,7 @@ PageScaffold {
     Expander {
         searchId: "lid-and-power-button"
         Layout.topMargin: powerSettings.profilesAvailable ? Theme.s7 - Theme.cardSpacing : 0
-        iconName: "org.raye.settings-power"
+        iconName: "org.slate.settings-power"
         iconFallback: "system-shutdown"
         title: powerSettings.lidPresent ? i18nc("@title", "Lid and power button controls")
                                 : i18nc("@title", "Power button controls")
@@ -310,7 +310,7 @@ PageScaffold {
 
     LinkCard {
         searchId: "more-power-options"
-        iconName: "org.raye.settings-power"
+        iconName: "org.slate.settings-power"
         iconFallback: "preferences-system-power-management"
         title: i18nc("@title", "More power options")
         description: i18nc("@info", "Dimming, brightness for each power source, running a program when idle")

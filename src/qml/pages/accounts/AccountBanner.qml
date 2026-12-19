@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The big picture at the top of the account pages: you, and what kind of
-// account you have. Signed in to a Raye account, it is that account: its
+// account you have. Signed in to a Slate account, it is that account: its
 // picture, its name, its email and a link to manage it online.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 RowLayout {
     spacing: Theme.s6
@@ -31,7 +31,7 @@ RowLayout {
         }
         Text {
             text: AccountIdentity.signedIn
-                ? i18nc("@label %1 is Sudo user or Standard user", "Raye account · %1", CurrentUser.accountLabel)
+                ? i18nc("@label %1 is Sudo user or Standard user", "Slate account · %1", CurrentUser.accountLabel)
                 : i18nc("@label %1 is Sudo user or Standard user", "Local account · %1", CurrentUser.accountLabel)
             font: Theme.caption
             color: Theme.textSecondary
@@ -39,7 +39,7 @@ RowLayout {
         HyperlinkButton {
             visible: AccountIdentity.signedIn
             font: Theme.captionStrong
-            text: i18nc("@action:button opens account.rayelinux.com", "Manage your account")
+            text: i18nc("@action:button opens account.slateos.invalid", "Manage your account")
             onClicked: Qt.openUrlExternally(AccountIdentity.manageUrl)
         }
     }

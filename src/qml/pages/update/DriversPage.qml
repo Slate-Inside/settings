@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update › Optional updates, as in Windows: drivers for the
-// devices of this PC that Raye doesn't install on its own, with the one
+// Slate Update › Optional updates, as in Windows: drivers for the
+// devices of this PC that Slate doesn't install on its own, with the one
 // it recommends and the one in use, and under "Other updates" the
-// Raye kernel. The administrator password is asked by the system when
+// Slate kernel. The administrator password is asked by the system when
 // a driver is installed or removed.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
 
-    crumbs: [{ text: i18nc("@title settings page", "Raye Update"), target: "update" },
+    crumbs: [{ text: i18nc("@title settings page", "Slate Update"), target: "update" },
              { text: i18nc("@title settings page", "Optional updates") }]
 
     readonly property var system_: typeof system !== "undefined" ? system : null
@@ -29,7 +29,7 @@ PageScaffold {
     Text {
         Layout.fillWidth: true
         Layout.bottomMargin: Theme.s4
-        text: i18nc("@info", "The drivers Raye installs keep your PC working. If a device has a specific problem, one of these may help.")
+        text: i18nc("@info", "The drivers Slate installs keep your PC working. If a device has a specific problem, one of these may help.")
         font: Theme.body
         color: Theme.textSecondary
         wrapMode: Text.Wrap
@@ -51,10 +51,10 @@ PageScaffold {
     Expander {
         searchId: "driver-updates"
         expanded: true
-        iconName: "org.raye.settings-drivers"
+        iconName: "org.slate.settings-drivers"
         iconFallback: "preferences-system-hardware"
         title: i18nc("@title", "Driver updates")
-        description: !drivers.supported ? i18nc("@info", "Raye can't look for drivers on this PC")
+        description: !drivers.supported ? i18nc("@info", "Slate can't look for drivers on this PC")
                    : drivers.checking && drivers.count === 0 ? i18nc("@info", "Looking for drivers…")
                    : drivers.count === 0 ? i18nc("@info", "No extra drivers for your devices")
                    : i18ncp("@info", "%1 driver for your devices", "%1 drivers for your devices", drivers.count)
@@ -82,13 +82,13 @@ PageScaffold {
                     else if (model.state === "installed")
                         parts.push(i18nc("@info driver", "Installed"))
                     else if (model.state === "legacy")
-                        parts.push(i18nc("@info driver", "Built into Raye · Older NVIDIA cards stay on the open-source driver (do not run NVIDIA's .run installer)"))
+                        parts.push(i18nc("@info driver", "Built into Slate · Older NVIDIA cards stay on the open-source driver (do not run NVIDIA's .run installer)"))
                     else if (model.state === "builtin")
-                        parts.push(i18nc("@info driver", "Built into Raye"))
+                        parts.push(i18nc("@info driver", "Built into Slate"))
                     else if (model.state === "unsigned")
                         parts.push(i18nc("@info driver", "Not available with Secure Boot yet"))
                     else if (model.state === "kernel")
-                        parts.push(i18nc("@info driver", "Not available with the Raye kernel yet"))
+                        parts.push(i18nc("@info driver", "Not available with the Slate kernel yet"))
                     else if (model.state === "other")
                         parts.push(i18nc("@info driver", "Remove the NVIDIA driver in use to choose this one"))
                     return parts.join(" · ")
@@ -128,42 +128,42 @@ PageScaffold {
 
     Expander {
         searchId: "other-updates"
-        visible: page.system_ !== null && page.system_.rayeKernel !== "unavailable"
-        iconName: "org.raye.settings-update-advanced"
+        visible: page.system_ !== null && page.system_.slateKernel !== "unavailable"
+        iconName: "org.slate.settings-update-advanced"
         iconFallback: "preferences-system"
         title: i18nc("@title", "Other updates")
-        description: i18nc("@info", "The Raye kernel")
+        description: i18nc("@info", "The Slate kernel")
 
         ExpanderRow {
-            readonly property string kernel: page.system_ ? page.system_.rayeKernel : ""
+            readonly property string kernel: page.system_ ? page.system_.slateKernel : ""
             readonly property bool encrypted: page.system_ ? page.system_.encrypted : false
-            title: i18n("Raye kernel")
+            title: i18n("Slate kernel")
             description: page.system_ && page.system_.kernelBusy ? i18n("Working…")
-                       : kernel === "running" ? i18n("In use. Raye uses its own kernel, signed for Secure Boot.")
+                       : kernel === "running" ? i18n("In use. Slate uses its own kernel, signed for Secure Boot.")
                        : kernel === "enrolled" ? i18n("Ready. Restart to start using it.")
-                       : kernel === "pending" ? i18n("Restart to finish. A blue screen asks to enroll the Raye key: press a key, choose Enroll MOK, Continue, Yes, then type the code below.")
+                       : kernel === "pending" ? i18n("Restart to finish. A blue screen asks to enroll the Slate key: press a key, choose Enroll MOK, Continue, Yes, then type the code below.")
                        : kernel === "trial" ? (encrypted
                              ? i18n("Installed. Restart to try it: this one time the disk asks for its password, then it opens by itself again.")
                              : i18n("Installed. Restart to try it. If it does not start, the standard kernel comes back by itself."))
-                       : kernel === "failed" ? i18n("The Raye kernel did not start on this computer, so the standard kernel stayed in use. Nothing was lost.")
+                       : kernel === "failed" ? i18n("The Slate kernel did not start on this computer, so the standard kernel stayed in use. Nothing was lost.")
                        : kernel === "nvidia" ? i18n("Not available yet with NVIDIA graphics: the NVIDIA driver only works with the standard kernel for now.")
-                       : i18n("Optional. The same kernel with the Raye crash screen. Using it with Secure Boot takes one restart to enroll the Raye key.")
+                       : i18n("Optional. The same kernel with the Slate crash screen. Using it with Secure Boot takes one restart to enroll the Slate key.")
             Button {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-                readonly property string kernel: page.system_ ? page.system_.rayeKernel : ""
+                readonly property string kernel: page.system_ ? page.system_.slateKernel : ""
                 visible: page.system_ !== null && !page.system_.kernelBusy && kernel !== "pending" && kernel !== "nvidia"
-                text: kernel === "off" ? i18n("Use the Raye kernel")
+                text: kernel === "off" ? i18n("Use the Slate kernel")
                     : kernel === "failed" ? i18n("Try again")
                     : i18n("Go back to the standard kernel")
-                onClicked: kernel === "off" || kernel === "failed" ? page.system_.enableRayeKernel()
-                                                                    : page.system_.disableRayeKernel()
+                onClicked: kernel === "off" || kernel === "failed" ? page.system_.enableSlateKernel()
+                                                                    : page.system_.disableSlateKernel()
             }
         }
 
         // the one-time code MokManager asks for, big enough to read from
         // across the room
         Text {
-            visible: page.system_ !== null && page.system_.enrollCode.length > 0 && page.system_.rayeKernel === "pending"
+            visible: page.system_ !== null && page.system_.enrollCode.length > 0 && page.system_.slateKernel === "pending"
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: Theme.s4
             Layout.bottomMargin: Theme.s4
@@ -178,7 +178,7 @@ PageScaffold {
         id: removeDialog
         property string packageName
         title: i18nc("@title:window %1 is a driver", "Remove %1?", packageName)
-        text: i18nc("@info", "Your device goes back to the driver built into Raye after a restart. You can install this one again from here.")
+        text: i18nc("@info", "Your device goes back to the driver built into Slate after a restart. You can install this one again from here.")
         primaryText: i18nc("@action:button", "Remove")
         onAccepted: drivers.remove(packageName)
     }

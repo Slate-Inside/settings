@@ -34,9 +34,9 @@ constexpr int NotAuthorized = 127;
 LockScreenSettings::LockScreenSettings(QObject *parent)
     : QObject(parent)
     , m_config(KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc")))
-    , m_settings(KSharedConfig::openConfig(QStringLiteral("raye-settingsrc")))
-    , m_command({QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-settings/signin-background")})
-    , m_themeConfig(QStringLiteral("/usr/share/sddm/themes/raye/theme.conf.user"))
+    , m_settings(KSharedConfig::openConfig(QStringLiteral("slate-settingsrc")))
+    , m_command({QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/slate-settings/signin-background")})
+    , m_themeConfig(QStringLiteral("/usr/share/sddm/themes/slate/theme.conf.user"))
 {
 }
 
@@ -138,7 +138,7 @@ void LockScreenSettings::setPicture(const QUrl &image)
         runHelper({QStringLiteral("--set")}, image.toLocalFile());
 }
 
-void LockScreenSettings::useRayePicture()
+void LockScreenSettings::useSlatePicture()
 {
     KConfigGroup group = pictureGroup(m_config);
     group.deleteEntry("Image", KConfig::Notify);
@@ -157,7 +157,7 @@ void LockScreenSettings::setOnSignIn(bool on)
         return;
     }
     const QUrl picture = image();
-    // the Raye picture is on the sign-in screen already
+    // the Slate picture is on the sign-in screen already
     if (picture.isLocalFile())
         runHelper({QStringLiteral("--set")}, picture.toLocalFile());
 }

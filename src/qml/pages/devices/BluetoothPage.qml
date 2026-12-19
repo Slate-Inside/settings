@@ -5,7 +5,7 @@
 // and a "..." menu to connect, disconnect or remove it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -34,7 +34,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: !bt.available
-        iconName: "org.raye.settings-bluetooth"
+        iconName: "org.slate.settings-bluetooth"
         title: i18nc("@info", "Bluetooth isn't available on this PC")
         message: i18nc("@info", "If your PC has Bluetooth, make sure it is not turned off in the firmware settings.")
     }
@@ -42,7 +42,7 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         visible: bt.available
-        iconName: "org.raye.settings-bluetooth"
+        iconName: "org.slate.settings-bluetooth"
         iconFallback: "preferences-system-bluetooth"
         title: i18nc("@title settings page", "Bluetooth")
         description: bt.powered && bt.adapterName !== ""
@@ -67,7 +67,7 @@ PageScaffold {
 
     ButtonCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-devices"
+        iconName: "org.slate.settings-devices"
         iconFallback: "list-add"
         title: i18nc("@label", "Devices")
         description: i18nc("@info", "Mouse, keyboard, pen, audio, displays and docks, other devices")
@@ -122,7 +122,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-phone"
+        iconName: "org.slate.settings-phone"
         iconFallback: "smartphone"
         title: i18nc("@title settings page", "Phone")
         description: i18nc("@info", "Link your phone, send files")
@@ -130,7 +130,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-sound"
+        iconName: "org.slate.settings-sound"
         iconFallback: "audio-speakers"
         title: i18nc("@title settings page", "Sound")
         description: i18nc("@info", "Choose where sound plays")

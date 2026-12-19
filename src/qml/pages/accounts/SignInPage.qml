@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Accounts > Sign-in options: your password, your fingerprint, signing in
-// without either, and when Raye asks again.
+// without either, and when Slate asks again.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -50,7 +50,7 @@ PageScaffold {
 
     ButtonCard {
         searchId: "password"
-        iconName: "org.raye.settings-sign-in"
+        iconName: "org.slate.settings-sign-in"
         iconFallback: "preferences-desktop-user-password"
         title: i18nc("@title", "Password")
         description: i18nc("@info", "Change the password you sign in with")
@@ -97,7 +97,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "automatic-sign-in"
-        iconName: "org.raye.settings-sign-in"
+        iconName: "org.slate.settings-sign-in"
         iconFallback: "preferences-desktop-user-password"
         title: i18nc("@title", "Sign in automatically")
         description: signIn.autoLoginUser !== "" && !signIn.autoLogin
@@ -113,7 +113,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "restart-apps"
-        iconName: "org.raye.settings-sign-in"
+        iconName: "org.slate.settings-sign-in"
         iconFallback: "system-reboot"
         title: i18nc("@title", "Automatically save my restartable apps and restart them when I sign back in")
         checked: signIn.restartApps
@@ -124,7 +124,7 @@ PageScaffold {
         searchId: "when-away"
         iconName: "system-lock-screen"
         iconFallback: "system-lock-screen"
-        title: i18nc("@title", "If you've been away, when should Raye ask you to sign in again?")
+        title: i18nc("@title", "If you've been away, when should Slate ask you to sign in again?")
         model: [i18nc("@item:inlistbox", "When the screen turns off"), i18nc("@item:inlistbox", "Never")]
         currentIndex: signIn.lockWhenAway ? 0 : 1
         onActivated: (index) => signIn.lockWhenAway = index === 0

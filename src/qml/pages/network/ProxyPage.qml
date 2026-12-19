@@ -3,7 +3,7 @@
 // server. One of the three applies at a time.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -27,7 +27,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "proxy-detect"
-        iconName: "org.raye.settings-proxy"
+        iconName: "org.slate.settings-proxy"
         iconFallback: "view-refresh"
         title: i18nc("@label", "Automatically detect settings")
         checked: proxySettings.autoDetect
@@ -40,7 +40,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         searchId: "proxy-script"
-        iconName: "org.raye.settings-proxy"
+        iconName: "org.slate.settings-proxy"
         iconFallback: "text-x-script"
         title: i18nc("@label", "Use setup script")
         description: proxySettings.useScript ? i18nc("@info", "On") : i18nc("@info", "Off")
@@ -53,7 +53,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         searchId: "proxy-manual"
-        iconName: "org.raye.settings-proxy"
+        iconName: "org.slate.settings-proxy"
         iconFallback: "network-server"
         title: i18nc("@label", "Use a proxy server")
         description: proxySettings.useManual ? i18nc("@info, %1 is a server and %2 its port", "On · %1:%2", proxySettings.host, proxySettings.port)

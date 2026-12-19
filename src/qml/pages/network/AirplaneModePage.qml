@@ -3,7 +3,7 @@
 // Wi-Fi and Bluetooth on their own under it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -51,7 +51,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "airplane-mode"
-        iconName: "org.raye.settings-airplane-mode"
+        iconName: "org.slate.settings-airplane-mode"
         iconFallback: "airplane-mode"
         title: i18nc("@title settings page", "Airplane mode")
         description: i18nc("@info", "Stop all wireless communication")
@@ -71,7 +71,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: netStatus.hasWifi
         searchId: "airplane-wifi"
-        iconName: "org.raye.settings-wifi"
+        iconName: "org.slate.settings-wifi"
         iconFallback: "network-wireless"
         title: i18nc("@title settings page", "Wi-Fi")
         checked: netStatus.wifiEnabled
@@ -86,7 +86,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: netStatus.hasBluetooth
         searchId: "airplane-bluetooth"
-        iconName: "org.raye.settings-bluetooth"
+        iconName: "org.slate.settings-bluetooth"
         iconFallback: "preferences-system-bluetooth"
         title: i18nc("@title", "Bluetooth")
         checked: netStatus.bluetoothEnabled

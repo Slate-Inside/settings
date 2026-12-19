@@ -2,7 +2,7 @@
 // Accounts: who you are on this PC, then one card for each page.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -16,7 +16,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-your-info"
+        iconName: "org.slate.settings-your-info"
         iconFallback: "user-identity"
         title: i18nc("@title settings page", "Your info")
         description: i18nc("@info", "Your picture and your name")
@@ -24,16 +24,16 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        visible: Router.isAvailable("accounts/raye-account")
-        iconName: "org.raye.settings-your-info"
+        visible: Router.isAvailable("accounts/slate-account")
+        iconName: "org.slate.settings-your-info"
         iconFallback: "user-identity"
-        title: i18nc("@title settings page", "Raye account")
+        title: i18nc("@title settings page", "Slate account")
         description: i18nc("@info", "Sign in, sync your settings across your PCs")
-        target: "accounts/raye-account"
+        target: "accounts/slate-account"
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-backup"
+        iconName: "org.slate.settings-backup"
         iconFallback: "folder-download"
         title: i18nc("@title settings page", "Files from Windows")
         description: i18nc("@info", "Copy your documents, pictures and more from Windows")
@@ -41,7 +41,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-sign-in"
+        iconName: "org.slate.settings-sign-in"
         iconFallback: "preferences-desktop-user-password"
         title: i18nc("@title settings page", "Sign-in options")
         description: i18nc("@info", "Password, fingerprint, automatic sign-in")
@@ -49,7 +49,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-email"
+        iconName: "org.slate.settings-email"
         iconFallback: "preferences-system-users"
         visible: Router.has("online-accounts")
         title: i18nc("@title settings page", "Email & accounts")
@@ -58,7 +58,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-other-users"
+        iconName: "org.slate.settings-other-users"
         iconFallback: "system-users"
         title: i18nc("@title settings page", "Other users")
         description: i18nc("@info", "Add and remove people on this PC")

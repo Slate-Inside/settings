@@ -4,7 +4,7 @@
 // chevron), the way Windows lists the pages of System.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -35,7 +35,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: page.pages.length === 0
-        iconName: "org.raye.settings-status-info"
+        iconName: "org.slate.settings-status-info"
         title: i18n("Nothing to set here on this PC")
         message: i18n("This computer has no device for the pages of this category.")
     }

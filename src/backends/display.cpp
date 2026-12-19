@@ -229,7 +229,7 @@ bool applyThroughKScreen(const ConfigPtr &config)
     auto *operation = new KScreen::SetConfigOperation(config);
     QObject::connect(operation, &KScreen::ConfigOperation::finished, operation, [](KScreen::ConfigOperation *op) {
         if (op->hasError())
-            qWarning("raye-settings: display: %s", qPrintable(op->errorString()));
+            qWarning("slate-settings: display: %s", qPrintable(op->errorString()));
     });
     // a configuration operation starts by itself and deletes itself after
     return true;
@@ -298,7 +298,7 @@ void DisplayConfig::load()
     auto *operation = new KScreen::GetConfigOperation();
     connect(operation, &KScreen::ConfigOperation::finished, this, [this](KScreen::ConfigOperation *op) {
         if (op->hasError()) {
-            setError(i18n("Raye can't read your display settings right now."));
+            setError(i18n("Slate can't read your display settings right now."));
             return;
         }
         m_config = qobject_cast<KScreen::GetConfigOperation *>(op)->config();

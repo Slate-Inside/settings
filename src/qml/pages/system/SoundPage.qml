@@ -4,7 +4,7 @@
 // apply at once, as in Windows.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -34,7 +34,7 @@ PageScaffold {
         severity: "warning"
         closable: false
         title: i18n("Sound isn't available right now")
-        message: i18n("Raye can't reach the sound service. Try restarting your PC.")
+        message: i18n("Slate can't reach the sound service. Try restarting your PC.")
     }
 
     // --- Output -----------------------------------------------------------
@@ -172,7 +172,7 @@ PageScaffold {
     Card {
         searchId: "test-microphone"
         title: i18n("Test your microphone")
-        description: meter.active ? i18n("Speak: the bar moves when Raye hears you.")
+        description: meter.active ? i18n("Speak: the bar moves when Slate hears you.")
                                   : i18n("Start a test to see if your microphone picks up your voice.")
         iconName: "audio-input-microphone"
         enabled: microphone.row >= 0
@@ -199,7 +199,7 @@ PageScaffold {
         searchId: "all-sound-devices"
         title: i18n("All sound devices")
         description: i18n("Turn devices on or off, and choose their profile")
-        iconName: "org.raye.settings-sound-devices"
+        iconName: "org.slate.settings-sound-devices"
         iconFallback: "audio-card"
         target: "system/sound-devices"
     }
@@ -207,14 +207,14 @@ PageScaffold {
         searchId: "volume-mixer"
         title: i18n("Volume mixer")
         description: i18n("Set the volume and the output of each app")
-        iconName: "org.raye.settings-volume-mixer"
+        iconName: "org.slate.settings-volume-mixer"
         iconFallback: "audio-volume-medium"
         target: "system/volume-mixer"
     }
     NavCard {
         searchId: "troubleshoot-sound"
         title: i18n("Troubleshoot common sound problems")
-        iconName: "org.raye.settings-troubleshoot"
+        iconName: "org.slate.settings-troubleshoot"
         iconFallback: "tools-report-bug"
         target: "system/troubleshoot"
     }

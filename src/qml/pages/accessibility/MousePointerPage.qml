@@ -3,7 +3,7 @@
 // and shaking the mouse to make the pointer big for a moment.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -23,7 +23,7 @@ PageScaffold {
     }
 
     Card {
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "cursor-arrow"
         title: i18n("Mouse pointer style")
         description: pointer.themes.length > 4 ? i18n("More styles are in the list") : ""
@@ -60,7 +60,7 @@ PageScaffold {
 
     SliderCard {
         id: sizeCard
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "zoom-in"
         title: i18n("Size")
         searchId: "pointer-size"
@@ -73,7 +73,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "cursor-arrow"
         title: i18n("Shake the mouse pointer to find it")
         description: i18n("The pointer grows for a moment when you move the mouse quickly back and forth")
@@ -83,7 +83,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "cursor-arrow"
         title: i18n("Show the location of the pointer when I press the Ctrl key")
         description: i18n("Rings circle the pointer while you hold Ctrl")
@@ -93,7 +93,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "input-touchscreen"
         title: i18n("Touch indicator")
         description: i18n("Show a circle on the screen where I touch it")
@@ -106,14 +106,14 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-mouse"
+        iconName: "org.slate.settings-mouse"
         iconFallback: "input-mouse"
         title: i18n("Mouse")
         description: i18n("Buttons, pointer speed, scrolling")
         target: "devices/mouse"
     }
     NavCard {
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18n("Touchpad")
         description: i18n("Taps, gestures, scrolling")

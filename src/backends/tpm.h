@@ -3,9 +3,9 @@
 // itself, and "Use the security chip again" when it does not (after a
 // firmware or kernel change the disk asks for its password at start-up).
 //
-// The state comes from `raye-kernel-setup tpm-status`, run without a
+// The state comes from `slate-kernel-setup tpm-status`, run without a
 // password (ok, stale, none). The rebind runs
-// `pkexec raye-kernel-setup rebind` and hands it the disk password on
+// `pkexec slate-kernel-setup rebind` and hands it the disk password on
 // its standard input, through a pipe of our own: never in its arguments
 // or its environment, never in a buffer we do not wipe.
 #pragma once

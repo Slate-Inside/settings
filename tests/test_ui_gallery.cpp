@@ -2,10 +2,10 @@
 // The Settings components, measured where they are drawn: tests/ui/
 // Gallery.qml is loaded in a window and every check reads the items as
 // they sit on screen (a card is 68 px high, its text starts at 58 px,
-// a switch is 40 x 20), in Raye Night and Raye Day.
+// a switch is 40 x 20), in Slate Night and Slate Day.
 //
-// RAYE_GALLERY=night,0 (mode, page, then "dialog" and/or "rtl") shows
-// the gallery instead of testing, at RAYE_GALLERY_SIZE (1280x800): the
+// SLATE_GALLERY=night,0 (mode, page, then "dialog" and/or "rtl") shows
+// the gallery instead of testing, at SLATE_GALLERY_SIZE (1280x800): the
 // way to look at it under Xvfb.
 #include "windoweffects.h"
 
@@ -45,7 +45,7 @@ QUrl galleryUrl()
     return QUrl::fromLocalFile(QStringLiteral(SOURCE_DIR "/tests/ui/Gallery.qml"));
 }
 
-// A view on the gallery, with i18n() and the Raye module, the way the
+// A view on the gallery, with i18n() and the Slate module, the way the
 // application window has them.
 QQuickView *makeView(QQmlEngine *engine, const QSize &size)
 {
@@ -58,7 +58,7 @@ QQuickView *makeView(QQmlEngine *engine, const QSize &size)
 
 QObject *theme(QQmlEngine *engine)
 {
-    return engine->singletonInstance<QObject *>("org.raye.settings", "Theme");
+    return engine->singletonInstance<QObject *>("org.slate.settings", "Theme");
 }
 
 QColor color(QObject *object, const char *name)
@@ -173,7 +173,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         qInstallMessageHandler(collect);
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         // as with a screen reader on from the start
         QAccessible::setActive(true);
         m_engine = new QQmlEngine(this);
@@ -216,21 +216,21 @@ private Q_SLOTS:
         QVERIFY2(qmlWarnings.isEmpty(), qPrintable(qmlWarnings.join(QLatin1Char('\n'))));
     }
 
-    // The Raye tokens, Night and Day (theming.md, raye-tokens.json).
+    // The Slate tokens, Night and Day (theming.md, slate-tokens.json).
     void tokens()
     {
         showPage(0, "night");
-        QCOMPARE(color(m_theme, "text"), QColor(QStringLiteral("#f1f0f4")));
-        QCOMPARE(color(m_theme, "textSecondary"), QColor(QStringLiteral("#b5b3bc")));
-        QCOMPARE(color(m_theme, "accent"), QColor(QStringLiteral("#7b3cff")));
-        QCOMPARE(color(m_theme, "accentText"), QColor(QStringLiteral("#b48cff")));
-        QCOMPARE(color(m_theme, "backdropSolid"), QColor(QStringLiteral("#141318")));
+        QCOMPARE(color(m_theme, "text"), QColor(QStringLiteral("#f0f1f1")));
+        QCOMPARE(color(m_theme, "textSecondary"), QColor(QStringLiteral("#b4b4b5")));
+        QCOMPARE(color(m_theme, "accent"), QColor(QStringLiteral("#666b77")));
+        QCOMPARE(color(m_theme, "accentText"), QColor(QStringLiteral("#9da1ab")));
+        QCOMPARE(color(m_theme, "backdropSolid"), QColor(QStringLiteral("#131414")));
         QCOMPARE(color(m_theme, "critical"), QColor(QStringLiteral("#ff6b85")));
         showPage(0, "day");
-        QCOMPARE(color(m_theme, "text"), QColor(QStringLiteral("#17151c")));
-        QCOMPARE(color(m_theme, "textSecondary"), QColor(QStringLiteral("#54525b")));
-        QCOMPARE(color(m_theme, "accentText"), QColor(QStringLiteral("#6a2fe6")));
-        QCOMPARE(color(m_theme, "backdropSolid"), QColor(QStringLiteral("#f5f4f7")));
+        QCOMPARE(color(m_theme, "text"), QColor(QStringLiteral("#161617")));
+        QCOMPARE(color(m_theme, "textSecondary"), QColor(QStringLiteral("#535354")));
+        QCOMPARE(color(m_theme, "accentText"), QColor(QStringLiteral("#585d67")));
+        QCOMPARE(color(m_theme, "backdropSolid"), QColor(QStringLiteral("#f4f4f4")));
         QCOMPARE(color(m_theme, "cardSolid"), QColor(QStringLiteral("#ffffff")));
         // text reads on its layer in both modes
         for (const char *mode : {"night", "day"}) {
@@ -341,7 +341,7 @@ private Q_SLOTS:
     {
         QQmlComponent component(m_engine);
         component.setData(R"(import QtQuick
-import org.raye.settings
+import org.slate.settings
 NavCard {
     LayoutMirroring.enabled: true
     LayoutMirroring.childrenInherit: true
@@ -368,7 +368,7 @@ NavCard {
     {
         QQmlComponent component(m_engine);
         component.setData(R"(import QtQuick
-import org.raye.settings
+import org.slate.settings
 Slider { LayoutMirroring.enabled: true; width: 240; from: 0; to: 100; value: 70 })",
                           QUrl(QStringLiteral("file:///slider.qml")));
         std::unique_ptr<QObject> object(component.create());
@@ -481,7 +481,7 @@ Slider { LayoutMirroring.enabled: true; width: 240; from: 0; to: 100; value: 70 
     void accentShades_data()
     {
         QTest::addColumn<QString>("accent");
-        for (const char *c : {"#3daee9", "#e93d58", "#ffd700", "#1d99f3", "#2e7d32", "#000080", "#ff8c00"})
+        for (const char *c : {"#3daee9", "#e93d58", "#ffd700", "#1d99f3", "#2e7d32", "#202225", "#ff8c00"})
             QTest::newRow(c) << QString::fromLatin1(c);
     }
     void accentShades()
@@ -492,7 +492,7 @@ Slider { LayoutMirroring.enabled: true; width: 240; from: 0; to: 100; value: 70 
             QVERIFY(QMetaObject::invokeMethod(m_theme, "deriveAccent", Q_RETURN_ARG(QVariant, shades),
                                               Q_ARG(QVariant, QColor(accent)), Q_ARG(QVariant, night)));
             const QVariantMap map = shades.toMap();
-            const QColor base(night ? QStringLiteral("#130e1f") : QStringLiteral("#f6f3fb"));
+            const QColor base(night ? QStringLiteral("#101112") : QStringLiteral("#f4f4f4"));
             const QColor text = map.value(QStringLiteral("text")).value<QColor>();
             const QColor onAccent = map.value(QStringLiteral("onAccent")).value<QColor>();
             QVERIFY2(contrast(text, base) >= 4.5, qPrintable(accent + QLatin1String(night ? " night" : " day")));
@@ -501,7 +501,7 @@ Slider { LayoutMirroring.enabled: true; width: 240; from: 0; to: 100; value: 70 
     }
 
     // The accent follows the colour scheme; a missing or stock scheme
-    // paints Raye Night with the Raye violet.
+    // paints Slate Night with the Slate grey.
     void scheme()
     {
         auto read = [this](const char *bg, const char *text, const char *highlight) {
@@ -512,14 +512,14 @@ Slider { LayoutMirroring.enabled: true; width: 240; from: 0; to: 100; value: 70 
         };
         QVariantMap s = read("#000000", "#000000", "#000000");
         QVERIFY(s.value(QStringLiteral("night")).toBool());
-        QCOMPARE(s.value(QStringLiteral("accent")).value<QColor>(), QColor(QStringLiteral("#7b3cff")));
+        QCOMPARE(s.value(QStringLiteral("accent")).value<QColor>(), QColor(QStringLiteral("#666b77")));
         s = read("#eff0f1", "#232627", "#3daee9");
         QVERIFY(s.value(QStringLiteral("night")).toBool());
-        QCOMPARE(s.value(QStringLiteral("accent")).value<QColor>(), QColor(QStringLiteral("#7b3cff")));
-        s = read("#f6f3fb", "#1a1028", "#e93d58");
+        QCOMPARE(s.value(QStringLiteral("accent")).value<QColor>(), QColor(QStringLiteral("#666b77")));
+        s = read("#f4f4f4", "#141516", "#e93d58");
         QVERIFY(!s.value(QStringLiteral("night")).toBool());
         QCOMPARE(s.value(QStringLiteral("accent")).value<QColor>(), QColor(QStringLiteral("#e93d58")));
-        s = read("#130e1f", "#f3eaff", "#7b3cff");
+        s = read("#101112", "#edeeef", "#666b77");
         QVERIFY(s.value(QStringLiteral("night")).toBool());
     }
 
@@ -670,7 +670,7 @@ Slider { LayoutMirroring.enabled: true; width: 240; from: 0; to: 100; value: 70 
         QVERIFY(button);
         QTest::mouseClick(m_view, Qt::LeftButton, {}, sceneCenter(button));
         QTRY_COMPARE(copied.count(), 1);
-        QCOMPARE(QGuiApplication::clipboard()->text(), QStringLiteral("raye-laptop"));
+        QCOMPARE(QGuiApplication::clipboard()->text(), QStringLiteral("slate-laptop"));
         QCOMPARE(button->property("text").toString(), QStringLiteral("Copied"));
     }
 
@@ -724,12 +724,12 @@ Slider { LayoutMirroring.enabled: true; width: 240; from: 0; to: 100; value: 70 
     }
 };
 
-// RAYE_GALLERY=night,1[,dialog][,rtl]: show the gallery until closed.
+// SLATE_GALLERY=night,1[,dialog][,rtl]: show the gallery until closed.
 static int showGallery(const QString &spec)
 {
     const QStringList parts = spec.split(QLatin1Char(','));
-    const QStringList size = qEnvironmentVariable("RAYE_GALLERY_SIZE", QStringLiteral("1280x800")).split(QLatin1Char('x'));
-    KLocalizedString::setApplicationDomain("raye-settings");
+    const QStringList size = qEnvironmentVariable("SLATE_GALLERY_SIZE", QStringLiteral("1280x800")).split(QLatin1Char('x'));
+    KLocalizedString::setApplicationDomain("slate-settings");
     QQmlEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
     std::unique_ptr<QQuickView> view(makeView(&engine, QSize(size.value(0).toInt(), size.value(1).toInt())));
@@ -746,7 +746,7 @@ static int showGallery(const QString &spec)
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
-    const QString spec = qEnvironmentVariable("RAYE_GALLERY");
+    const QString spec = qEnvironmentVariable("SLATE_GALLERY");
     if (!spec.isEmpty())
         return showGallery(spec);
     TestUiGallery test;

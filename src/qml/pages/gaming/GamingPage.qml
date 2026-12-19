@@ -4,7 +4,7 @@
 // the frame rate overlay, and the other pages of the category.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -23,7 +23,7 @@ PageScaffold {
         id: modeExpander
         Layout.fillWidth: true
         searchId: "game-mode"
-        iconName: "org.raye.settings-game-mode"
+        iconName: "org.slate.settings-game-mode"
         iconFallback: "applications-games"
         title: i18nc("@title", "Game Mode")
         description: !gameMode.installed
@@ -97,7 +97,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "frame-rate-overlay"
-        iconName: "org.raye.settings-game-mode"
+        iconName: "org.slate.settings-game-mode"
         iconFallback: "speedometer"
         title: i18nc("@title", "Frame rate overlay")
         description: i18nc("@info", "Shows frames per second and temperatures in every game. Applies the next time you sign in.")
@@ -127,11 +127,11 @@ PageScaffold {
             required property var modelData
             Layout.fillWidth: true
             enabled: page.ready
-            iconName: modelData.source === "windows" ? "org.raye.settings-windows-programs" : "org.raye.settings-game-mode"
+            iconName: modelData.source === "windows" ? "org.slate.settings-windows-programs" : "org.slate.settings-game-mode"
             iconFallback: modelData.source === "windows" ? "application-x-ms-dos-executable" : "applications-games"
             title: modelData.name
             description: modelData.source === "steam" ? i18nc("@info where a game comes from", "Steam")
-                         : modelData.source === "store" ? i18nc("@info where a game comes from", "Raye Store")
+                         : modelData.source === "store" ? i18nc("@info where a game comes from", "Slate Store")
                          : i18nc("@info where a game comes from", "Windows program")
             checked: modelData.on
             onToggled: gameMode.setGameOn(modelData.key, checked)
@@ -141,7 +141,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-controllers"
+        iconName: "org.slate.settings-controllers"
         iconFallback: "input-gamepad"
         title: i18nc("@title settings page", "Controllers")
         description: i18nc("@info", "Game controllers connected to this PC")
@@ -149,7 +149,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-captures"
+        iconName: "org.slate.settings-captures"
         iconFallback: "folder-videos"
         title: i18nc("@title settings page", "Captures")
         description: i18nc("@info", "Where recordings and screenshots go")
@@ -157,7 +157,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-windows-programs"
+        iconName: "org.slate.settings-windows-programs"
         iconFallback: "application-x-ms-dos-executable"
         title: i18nc("@title settings page", "Windows programs")
         description: i18nc("@info", "Windows programs you have run")
@@ -165,7 +165,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-display"
+        iconName: "org.slate.settings-display"
         iconFallback: "video-display"
         title: i18nc("@title settings page", "Display")
         description: i18nc("@info", "Refresh rate and adaptive sync, for smoother games")

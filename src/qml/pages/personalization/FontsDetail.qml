@@ -4,7 +4,7 @@
 // installed it (a font of the system stays).
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -102,7 +102,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         title: page.info.userFont ? i18nc("@label", "Remove this font from your PC")
-                                  : i18nc("@info", "This font is part of Raye and can't be uninstalled")
+                                  : i18nc("@info", "This font is part of Slate and can't be uninstalled")
         buttonText: i18nc("@action:button", "Uninstall")
         enabled: page.info.userFont === true
         onButtonClicked: confirm.open()

@@ -4,7 +4,7 @@
 // sudo prompt never opens over it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog
@@ -19,8 +19,8 @@ ContentDialog {
 
     title: turningOn ? i18nc("@title:window", "Turn on device encryption")
                      : i18nc("@title:window", "Turn off device encryption")
-    text: turningOn ? i18nc("@info", "Raye encrypts the disk in the background while you use your PC. It starts after one restart and can take an hour or more. The security chip then unlocks the disk at start-up, so you don't have to type anything.")
-                    : i18nc("@info", "Raye decrypts the disk in the background while you use your PC. Once it's done, anyone who takes the disk out of this PC can read your files.")
+    text: turningOn ? i18nc("@info", "Slate encrypts the disk in the background while you use your PC. It starts after one restart and can take an hour or more. The security chip then unlocks the disk at start-up, so you don't have to type anything.")
+                    : i18nc("@info", "Slate decrypts the disk in the background while you use your PC. Once it's done, anyone who takes the disk out of this PC can read your files.")
     primaryText: turningOn ? i18nc("@action:button", "Next") : i18nc("@action:button", "Turn off")
     primaryEnabled: field.text.length > 0 && dialog.matches
 

@@ -13,23 +13,23 @@ check() {
     if "$@"; then echo "ok $what"; else echo "FAILED $what"; failed=1; fi
 }
 export HOME=$dir/home XDG_STATE_HOME=$dir/state XDG_DATA_HOME=$dir/data XDG_DATA_DIRS=$dir/sys
-mkdir -p "$dir/state/raye" "$dir/data/applications" "$dir/sys/applications"
-for id in org.kde.kate org.kde.dolphin org.raye.settings; do touch "$dir/sys/applications/$id.desktop"; done
+mkdir -p "$dir/state/slate" "$dir/data/applications" "$dir/sys/applications"
+for id in org.kde.kate org.kde.dolphin org.slate.settings; do touch "$dir/sys/applications/$id.desktop"; done
 printf '#!/bin/sh\necho "$1 $2" >> %s/started\n' "$dir" > "$dir/launch"; chmod +x "$dir/launch"
-export RAYE_LAUNCHER=$dir/launch
-# the wallet step (raye-settings --wallet-open): written down in the same log
+export SLATE_LAUNCHER=$dir/launch
+# the wallet step (slate-settings --wallet-open): written down in the same log
 printf '#!/bin/sh\necho "wallet $1" >> %s/started\n' "$dir" > "$dir/wallet"; chmod +x "$dir/wallet"
-export RAYE_WALLET_OPEN=$dir/wallet
-list=$dir/state/raye/desktop-switch
+export SLATE_WALLET_OPEN=$dir/wallet
+list=$dir/state/slate/desktop-switch
 write() { # to, seconds ago
-    printf '# Written by Settings\nto=%s\nat=%s\napp=org.kde.kate\napp=org.kde.dolphin\napp=../../bin/sh\napp=not.installed\napp=org.raye.settings\n' \
+    printf '# Written by Settings\nto=%s\nat=%s\napp=org.kde.kate\napp=org.kde.dolphin\napp=../../bin/sh\napp=not.installed\napp=org.slate.settings\n' \
         "$1" "$(( $(date +%s) - $2 ))" > "$list"
 }
 started() { cat "$dir/started" 2>/dev/null; }
 
 write hyprland 5
 XDG_CURRENT_DESKTOP=Hyprland sh "$helper"
-check "the saved passwords open first, then the apps" sh -c "[ \"\$(cut -d' ' -f1 '$dir/started' | tr '\n' ' ')\" = 'wallet org.kde.kate org.kde.dolphin org.raye.settings ' ]"
+check "the saved passwords open first, then the apps" sh -c "[ \"\$(cut -d' ' -f1 '$dir/started' | tr '\n' ' ')\" = 'wallet org.kde.kate org.kde.dolphin org.slate.settings ' ]"
 check "through the wallet step of Settings" grep -qx "wallet --wallet-open" "$dir/started"
 check "from their own .desktop files" grep -qx "org.kde.kate $dir/sys/applications/org.kde.kate.desktop" "$dir/started"
 check "the list is read once" test ! -e "$list"
@@ -54,6 +54,6 @@ check "not through a link" test ! -e "$dir/started"
 rm -f "$list"
 XDG_CURRENT_DESKTOP=Hyprland sh "$helper"
 check "no list: nothing, quietly" test $? -eq 0
-check "it starts with both desktops" grep -qx 'OnlyShowIn=KDE;Hyprland;' "$SOURCE_DIR/data/autostart/org.raye.settings.desktop-restore.desktop"
-check "the autostart runs the helper" grep -qx 'Exec=/usr/libexec/raye-settings/desktop-restore' "$SOURCE_DIR/data/autostart/org.raye.settings.desktop-restore.desktop"
+check "it starts with both desktops" grep -qx 'OnlyShowIn=KDE;Hyprland;' "$SOURCE_DIR/data/autostart/org.slate.settings.desktop-restore.desktop"
+check "the autostart runs the helper" grep -qx 'Exec=/usr/libexec/slate-settings/desktop-restore' "$SOURCE_DIR/data/autostart/org.slate.settings.desktop-restore.desktop"
 exit $failed

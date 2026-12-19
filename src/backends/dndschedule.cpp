@@ -15,15 +15,15 @@
 namespace
 {
 const QString group = QStringLiteral("DoNotDisturbSchedule");
-const QString timer = QStringLiteral("raye-dnd-schedule.timer");
-const QString service = QStringLiteral("raye-dnd-schedule.service");
+const QString timer = QStringLiteral("slate-dnd-schedule.timer");
+const QString service = QStringLiteral("slate-dnd-schedule.service");
 }
 
 DndSchedule::DndSchedule(QObject *parent)
     : QObject(parent)
 {
     const QString config = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
-    m_configFile = config + QStringLiteral("/raye-settingsrc");
+    m_configFile = config + QStringLiteral("/slate-settingsrc");
     m_unitDir = config + QStringLiteral("/systemd/user");
     read();
 }

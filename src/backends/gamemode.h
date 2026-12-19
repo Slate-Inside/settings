@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Gaming > Game Mode: the choices raye-game-watch and raye-game-start read
-// (~/.config/raye/game-mode.conf), the games the watcher has seen
-// (~/.local/state/raye/game-mode/games) that are still installed, and the
-// Windows programs installed in a space (raye-windows list), each of which
+// Gaming > Game Mode: the choices slate-game-watch and slate-game-start read
+// (~/.config/slate/game-mode.conf), the games the watcher has seen
+// (~/.local/state/slate/game-mode/games) that are still installed, and the
+// Windows programs installed in a space (slate-windows list), each of which
 // can be turned on or off. A space with no program in it, the "default"
 // space, a Steam game whose files are gone and a Store app no longer
 // installed are not listed. Changes count at once, a running game
@@ -49,9 +49,9 @@ public:
 
     Q_INVOKABLE void setGameOn(const QString &key, bool on);
     Q_INVOKABLE void refresh();
-    // what raye-windows-profile says of each space (its "game" key)
+    // what slate-windows-profile says of each space (its "game" key)
     void setWindowsKinds(const QByteArray &json);
-    // what raye-windows list --json says is installed, space by space
+    // what slate-windows list --json says is installed, space by space
     void setWindowsPrograms(const QByteArray &json);
     // Steam has the game's files (appmanifest_<id>.acf in a library)
     static bool steamGameInstalled(const QString &id);

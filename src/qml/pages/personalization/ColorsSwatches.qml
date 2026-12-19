@@ -4,7 +4,7 @@
 // keys move between them, Space or Enter picks.
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 Grid {
     id: grid
@@ -64,7 +64,7 @@ Grid {
                     name: "check"
                     size: 14
                     weight: 2
-                    color: swatch.swatchColor.hslLightness > 0.6 ? "#17151c" : "#ffffff"
+                    color: swatch.swatchColor.hslLightness > 0.6 ? "#161617" : "#ffffff"
                 }
                 FocusRing { shown: swatch.visualFocus }
             }

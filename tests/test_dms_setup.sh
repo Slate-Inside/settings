@@ -12,7 +12,7 @@ check() { if eval "$1"; then :; else failures=$((failures + 1)); echo "FAIL: $2"
 R=$tmp/r
 log=$tmp/log
 mkdir -p "$tmp/bin" "$R/etc"
-printf 'VERSION_CODENAME=raye\nUBUNTU_CODENAME=resolute\n' > "$R/etc/os-release"
+printf 'VERSION_CODENAME=slate\nUBUNTU_CODENAME=resolute\n' > "$R/etc/os-release"
 cat > "$tmp/bin/apt-get" <<FAKE
 #!/bin/sh
 echo "apt-get \$*" >> "$log"
@@ -21,9 +21,9 @@ exit 0
 FAKE
 printf '#!/bin/sh\necho "systemctl $*" >> "%s"\n' "$log" > "$tmp/bin/systemctl"
 chmod +x "$tmp/bin/apt-get" "$tmp/bin/systemctl"
-run() { env -u PKEXEC_UID RAYE_ROOT="$R" RAYE_DMS_KEY="$key" PATH="$tmp/bin:$PATH" sh "$helper" "$@" 2>/dev/null; }
-sources=$R/etc/apt/sources.list.d/raye-dms.sources
-pins=$R/etc/apt/preferences.d/raye-dms
+run() { env -u PKEXEC_UID SLATE_ROOT="$R" SLATE_DMS_KEY="$key" PATH="$tmp/bin:$PATH" sh "$helper" "$@" 2>/dev/null; }
+sources=$R/etc/apt/sources.list.d/slate-dms.sources
+pins=$R/etc/apt/preferences.d/slate-dms
 
 run install; check '[ $? -eq 0 ]' "install failed"
 check '[ "$(grep -c "^URIs: https://ppa.launchpadcontent.net/duxlabs/" "$sources")" -eq 2 ]' "not the two Dux Labs PPAs"
@@ -52,14 +52,14 @@ check '! grep -q "^systemctl" "$log"' "went on after a failed install"
 rm -f "$tmp/fail"
 
 rm -rf "$R/etc/apt"; : > "$log"
-env -u PKEXEC_UID RAYE_ROOT="$R" RAYE_DMS_KEY="$tmp/none" PATH="$tmp/bin:$PATH" sh "$helper" install 2>/dev/null
+env -u PKEXEC_UID SLATE_ROOT="$R" SLATE_DMS_KEY="$tmp/none" PATH="$tmp/bin:$PATH" sh "$helper" install 2>/dev/null
 check '[ $? -eq 1 ] && [ ! -e "$sources" ] && [ ! -s "$log" ]' "a source was added without its key"
 
 run 2>/dev/null; check '[ $? -eq 2 ]' "no word was accepted"
 run remove 2>/dev/null; check '[ $? -eq 2 ]' "a wrong word was accepted"
 run install now 2>/dev/null; check '[ $? -eq 2 ]' "an extra word was accepted"
-env PKEXEC_UID=1000 RAYE_ROOT="$R" PATH="$tmp/bin:$PATH" sh "$helper" maybe 2>/dev/null
-check '[ ! -e "$sources" ]' "pkexec run wrote into RAYE_ROOT"
+env PKEXEC_UID=1000 SLATE_ROOT="$R" PATH="$tmp/bin:$PATH" sh "$helper" maybe 2>/dev/null
+check '[ ! -e "$sources" ]' "pkexec run wrote into SLATE_ROOT"
 
 [ "$failures" -eq 0 ] && echo "dms-setup helper: ok"
 exit "$failures"

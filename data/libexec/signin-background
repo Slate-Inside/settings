@@ -2,10 +2,10 @@
 # Personalization > Lock screen: the picture on the sign-in screen. The
 # sign-in screen runs before anyone is signed in and cannot read a home
 # folder, so the picture is kept here and named in the theme's
-# theme.conf.user. Run through pkexec (org.raye.settings.signin).
+# theme.conf.user. Run through pkexec (org.slate.settings.signin).
 #
 #   signin-background --set     the picture comes on the standard input
-#   signin-background --clear   back to the Raye picture
+#   signin-background --clear   back to the Slate picture
 #
 # It reads the picture from its standard input and never opens a path it
 # is given: Settings opens the file as the user. Only PNG, JPEG and WebP are
@@ -15,11 +15,11 @@ umask 022
 
 root=
 # the tests point it at a folder of their own; never under pkexec
-if [ -z "${PKEXEC_UID:-}" ] && [ -n "${RAYE_ROOT:-}" ]; then
-    root=$RAYE_ROOT
+if [ -z "${PKEXEC_UID:-}" ] && [ -n "${SLATE_ROOT:-}" ]; then
+    root=$SLATE_ROOT
 fi
-store=$root/var/lib/raye-settings/signin
-theme=$root/usr/share/sddm/themes/raye
+store=$root/var/lib/slate-settings/signin
+theme=$root/usr/share/sddm/themes/slate
 conf=$theme/theme.conf.user
 max=$((32 * 1024 * 1024))
 
@@ -50,7 +50,7 @@ case ${1:-} in
 esac
 
 mkdir -p "$store" || exit 1
-chmod 755 "$root/var/lib/raye-settings" "$store" || exit 1
+chmod 755 "$root/var/lib/slate-settings" "$store" || exit 1
 tmp=$(mktemp "$store/.new.XXXXXX") || exit 1
 trap 'rm -f "$tmp"' EXIT
 
@@ -79,4 +79,4 @@ for other in png jpg webp; do
     [ "$other" = "$kind" ] || rm -f "$store/picture.$other"
 done
 # the path the sign-in screen will read, without the test's folder
-write_conf "/var/lib/raye-settings/signin/picture.$kind"
+write_conf "/var/lib/slate-settings/signin/picture.$kind"

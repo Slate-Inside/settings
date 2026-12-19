@@ -70,7 +70,7 @@ class TestBluetooth : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         // no session: the pages must not reach a real desktop
         qputenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
         const QString daemon = QStandardPaths::findExecutable(QStringLiteral("dbus-daemon"));
@@ -157,13 +157,13 @@ private Q_SLOTS:
     {
         if (!m_ready)
             QSKIP("python3-dbusmock is not installed");
-        QDBusReply<QString> added = mock()->call(QStringLiteral("AddAdapter"), QStringLiteral("hci0"), QStringLiteral("Raye PC"));
+        QDBusReply<QString> added = mock()->call(QStringLiteral("AddAdapter"), QStringLiteral("hci0"), QStringLiteral("Slate PC"));
         QVERIFY2(added.isValid(), qPrintable(added.error().message()));
 
         BluetoothSettings bt;
         QTRY_VERIFY_WITH_TIMEOUT(bt.available(), 5000);
         QVERIFY(bt.powered());
-        QCOMPARE(bt.adapterName(), QStringLiteral("Raye PC"));
+        QCOMPARE(bt.adapterName(), QStringLiteral("Slate PC"));
 
         // a phone nearby, not paired
         QVERIFY(mock()->call(QStringLiteral("AddDevice"), QStringLiteral("hci0"), QStringLiteral("11:22:33:44:55:66"), QStringLiteral("Alex's phone"))
@@ -236,7 +236,7 @@ private Q_SLOTS:
     {
         if (!m_ready)
             QSKIP("python3-dbusmock is not installed");
-        QDBusReply<QString> added = mock()->call(QStringLiteral("AddAdapter"), QStringLiteral("hci1"), QStringLiteral("Raye PC 2"));
+        QDBusReply<QString> added = mock()->call(QStringLiteral("AddAdapter"), QStringLiteral("hci1"), QStringLiteral("Slate PC 2"));
         QVERIFY2(added.isValid(), qPrintable(added.error().message()));
         QVERIFY(mock()->call(QStringLiteral("AddDevice"), QStringLiteral("hci1"), QStringLiteral("AA:BB:CC:DD:EE:01"), QStringLiteral("Headphones"))
                     .type() != QDBusMessage::ErrorMessage);
@@ -250,7 +250,7 @@ private Q_SLOTS:
                                             QVariantMap{{QStringLiteral("Class"), QVariant::fromValue(deviceClass)}});
             QVERIFY2(r.type() != QDBusMessage::ErrorMessage, qPrintable(r.errorMessage()));
         };
-        setClass(headphones, 0x240418); // audio / headphones
+        setClass(headphones, 0x101010); // audio / headphones
         setClass(keyboard, 0x002540); // peripheral / keyboard
 
         BluetoothSettings bt;
@@ -262,7 +262,7 @@ private Q_SLOTS:
         QDBusConnection service = QDBusConnection::connectToBus(QString::fromLatin1(qgetenv("DBUS_SYSTEM_BUS_ADDRESS")), QStringLiteral("bluez-side"));
         QVERIFY(service.isConnected());
         const auto agentCall = [&](const QString &method, const QVariantList &args) {
-            QDBusMessage m = QDBusMessage::createMethodCall(self, QStringLiteral("/org/raye/settings/BluetoothAgent"), QStringLiteral("org.bluez.Agent1"), method);
+            QDBusMessage m = QDBusMessage::createMethodCall(self, QStringLiteral("/org/slate/settings/BluetoothAgent"), QStringLiteral("org.bluez.Agent1"), method);
             m.setArguments(args);
             return service.asyncCall(m, 5000);
         };
@@ -340,7 +340,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + file));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + file));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));

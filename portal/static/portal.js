@@ -174,8 +174,8 @@ pages.performance = async () => {
         const x = (i) => w - (data.length - 1 - i) * (w / (size - 1));
         const y = (v) => h - 2 - (h - 4) * Math.min(1, v / top);
         const gradient = ctx.createLinearGradient(0, 0, 0, h);
-        gradient.addColorStop(0, "#7b3cff66");
-        gradient.addColorStop(1, "#7b3cff05");
+        gradient.addColorStop(0, "#666b7766");
+        gradient.addColorStop(1, "#666b7705");
         ctx.beginPath();
         ctx.moveTo(x(0), h);
         data.forEach((v, i) => ctx.lineTo(x(i), y(v)));
@@ -184,7 +184,7 @@ pages.performance = async () => {
         ctx.fill();
         ctx.beginPath();
         data.forEach((v, i) => (i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v))));
-        ctx.strokeStyle = "#9b6bff";
+        ctx.strokeStyle = "#838894";
         ctx.lineWidth = 2;
         ctx.stroke();
     };

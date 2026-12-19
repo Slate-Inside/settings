@@ -1,7 +1,7 @@
 #!/bin/sh
 # Where Settings gets the release from.
 #
-# Settings never writes "0.5 Beta" down. About > Raye Linux specifications
+# Settings never writes "0.5 Beta" down. About > SlateOS specifications
 # reads os-release on the running machine, so the number is right on an
 # upgraded install without rebuilding anything. ./VERSION only records
 # which release this checkout is for; it mirrors iso/VERSION, where the
@@ -56,7 +56,7 @@ fi
 spelt=0
 for file in $(find "$src/src" "$src/data" -type f \
         \( -name '*.cpp' -o -name '*.h' -o -name '*.qml' -o -name '*.js' -o -name '*.json' \) | sort); do
-    if strip_comments "$file" | grep -qiE "(Raye( Linux)?[ _-]+)?${number}[ _-]+Beta"; then
+    if strip_comments "$file" | grep -qiE "(Slate( Linux)?[ _-]+)?${number}[ _-]+Beta"; then
         fail "${file#"$src/"} spells the release out; read os-release instead"
         spelt=1
     fi
@@ -103,11 +103,11 @@ for bind in info.edition info.version; do
     fi
 done
 
-# The fixture that stands for a real Raye machine must be the real thing,
+# The fixture that stands for a real Slate machine must be the real thing,
 # or the parser is proven against a release that was never shipped.
 fixture=$src/tests/test_deviceinfo.cpp
 # the release name, when there is one, follows the version: "0.5 Beta Alpenglow"
-for want in 'PRETTY_NAME=\"Raye Linux '"$version" 'VERSION=\"'"$version" 'VERSION_ID=\"'"$number"'\"'; do
+for want in 'PRETTY_NAME=\"SlateOS '"$version" 'VERSION=\"'"$version" 'VERSION_ID=\"'"$number"'\"'; do
     if grep -qF "$want" "$fixture"; then
         ok "the os-release fixture carries $want"
     else
@@ -117,10 +117,10 @@ done
 
 # --- Settings' own version is the package's, never a literal ------------
 
-if grep -q 'QStringLiteral(RAYE_SETTINGS_VERSION)' "$src/src/main.cpp"; then
+if grep -q 'QStringLiteral(SLATE_SETTINGS_VERSION)' "$src/src/main.cpp"; then
     ok "About takes Settings' own version from the package"
 else
-    fail "main.cpp no longer builds KAboutData from RAYE_SETTINGS_VERSION"
+    fail "main.cpp no longer builds KAboutData from SLATE_SETTINGS_VERSION"
 fi
 if grep -q 'debian/changelog' "$src/CMakeLists.txt"; then
     ok "CMakeLists.txt reads the package version from debian/changelog"

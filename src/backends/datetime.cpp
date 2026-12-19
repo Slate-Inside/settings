@@ -67,7 +67,7 @@ DateTimeSettings::DateTimeSettings(QObject *parent)
 DateTimeSettings::DateTimeSettings(const QDBusConnection &bus, QObject *parent)
     : QObject(parent)
     , m_bus(bus)
-    , m_shell(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
+    , m_shell(KSharedConfig::openConfig(QStringLiteral("slateshellrc")))
 {
     m_timeZone = QString::fromUtf8(QTimeZone::systemTimeZoneId());
     m_bus.connect(service, path, properties, QStringLiteral("PropertiesChanged"), this,
@@ -288,17 +288,17 @@ void DateTimeSettings::setClockFormat(int format)
 
 bool DateTimeSettings::showSecondsAvailable() const
 {
-    return MultitaskingSettings::systemDefines(QStringLiteral("rayeshellrc"), clockGroup, QStringLiteral("ShowSeconds"));
+    return MultitaskingSettings::systemDefines(QStringLiteral("slateshellrc"), clockGroup, QStringLiteral("ShowSeconds"));
 }
 
 bool DateTimeSettings::showDateAvailable() const
 {
-    return MultitaskingSettings::systemDefines(QStringLiteral("rayeshellrc"), clockGroup, QStringLiteral("ShowDate"));
+    return MultitaskingSettings::systemDefines(QStringLiteral("slateshellrc"), clockGroup, QStringLiteral("ShowDate"));
 }
 
 bool DateTimeSettings::clockFormatAvailable() const
 {
-    return MultitaskingSettings::systemDefines(QStringLiteral("rayeshellrc"), clockGroup, QStringLiteral("Use24h"));
+    return MultitaskingSettings::systemDefines(QStringLiteral("slateshellrc"), clockGroup, QStringLiteral("Use24h"));
 }
 
 void DateTimeSettings::writeClock(const QString &key, const QString &value)

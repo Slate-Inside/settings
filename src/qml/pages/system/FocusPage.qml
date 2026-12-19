@@ -7,7 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -202,7 +202,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "focus-do-not-disturb"
-        iconName: "org.raye.settings-notifications"
+        iconName: "org.slate.settings-notifications"
         iconFallback: "notifications-disabled"
         title: i18nc("@title", "Turn on do not disturb")
         description: i18nc("@info", "Notifications go straight to the notification center until the session ends")
@@ -214,7 +214,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title", "Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-notifications"
+        iconName: "org.slate.settings-notifications"
         iconFallback: "preferences-desktop-notification-bell"
         title: i18nc("@title settings page", "Notifications")
         description: i18nc("@info", "Do not disturb, and notifications from each app")

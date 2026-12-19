@@ -1,6 +1,6 @@
 #!/bin/sh
 # Recovery › Reset your settings. Puts the desktop, the taskbar and the
-# settings of Raye's own apps back as they were after installing, and
+# settings of Slate's own apps back as they were after installing, and
 # keeps what was there for 30 days so it can be put back.
 #
 # Plasma writes its settings again when it quits, so nothing can be
@@ -16,33 +16,33 @@
 #   reset-settings apply-pending           run by the sign-in script
 #   reset-settings restore-wallpaper       run once after the reset
 #
-# Runs as the user, never as root. RAYE_RESET_NOW (YYYYmmddHHMMSS) and
+# Runs as the user, never as root. SLATE_RESET_NOW (YYYYmmddHHMMSS) and
 # the XDG folders let tests/test_reset_settings.sh try it in a temp home.
 set -u
 
 # a root shell has no desktop of its own to reset (the tests run as root
 # in the build, and say so)
-if [ "$(id -u)" -eq 0 ] && [ "${RAYE_RESET_AS_ROOT:-}" != yes ]; then
+if [ "$(id -u)" -eq 0 ] && [ "${SLATE_RESET_AS_ROOT:-}" != yes ]; then
     echo "reset-settings: not as root" >&2
     exit 2
 fi
 : "${HOME:?}"
 config=${XDG_CONFIG_HOME:-$HOME/.config}
 data=${XDG_DATA_HOME:-$HOME/.local/share}
-state=$data/raye-settings
+state=$data/slate-settings
 pending=$state/reset-pending
-hook=$config/plasma-workspace/env/raye-reset-settings.sh
-autostart=$config/autostart/raye-keep-wallpaper.desktop
+hook=$config/plasma-workspace/env/slate-reset-settings.sh
+autostart=$config/autostart/slate-keep-wallpaper.desktop
 keep_days=30
 
 self=$(readlink -f "$0")
-now=${RAYE_RESET_NOW:-$(date +%Y%m%d%H%M%S)}
+now=${SLATE_RESET_NOW:-$(date +%Y%m%d%H%M%S)}
 case $now in
-*[!0-9]*|'') echo "reset-settings: bad RAYE_RESET_NOW" >&2; exit 2 ;;
+*[!0-9]*|'') echo "reset-settings: bad SLATE_RESET_NOW" >&2; exit 2 ;;
 esac
 
 # What "your settings" are: the desktop, the taskbar, the window manager,
-# shortcuts, input, the look, and Raye's own apps. Not the settings of
+# shortcuts, input, the look, and Slate's own apps. Not the settings of
 # other apps (a browser keeps its passwords and bookmarks), not the
 # programs set to start at sign-in, nor these scripts themselves. The
 # language, region formats, keyboard layouts and time zone stay too:
@@ -55,9 +55,9 @@ settings_list() {
             kscreenlockerrc ksmserverrc ksplashrc kded5rc kded6rc krunnerrc klipperrc \
             kiorc kservicemenurc kcmfonts kactivitymanagerdrc \
             kactivitymanagerd-pluginsrc systemsettingsrc powerdevilrc \
-            powermanagementprofilesrc baloofilerc trashrc breezerc rayerc gtkrc gtkrc-2.0 \
+            powermanagementprofilesrc baloofilerc trashrc breezerc slaterc gtkrc gtkrc-2.0 \
             gtk-3.0/settings.ini gtk-4.0/settings.ini xsettingsd menus \
-            dolphinrc konsolerc spectaclerc rayeshellrc; do
+            dolphinrc konsolerc spectaclerc slateshellrc; do
             case $name in plasma-localerc) continue ;; esac
             # a pattern that matched nothing stays as it is
             [ -e "$name" ] || [ -L "$name" ] || continue
@@ -137,7 +137,7 @@ lockscreen_picture() { # kscreenlockerrc: only what draws the picture
 write_hook() {
     mkdir -p -- "$(dirname -- "$hook")" || return 1
     {
-        echo "# Written by Raye Settings: runs once, at the next sign-in."
+        echo "# Written by Slate Settings: runs once, at the next sign-in."
         printf "'%s' apply-pending\n" "$(printf '%s' "$self" | sed "s/'/'\\\\''/g")"
     } > "$hook.new" && mv -- "$hook.new" "$hook"
 }
@@ -162,7 +162,7 @@ do_reset() { # [keep-wallpaper]
         cat > "$autostart" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Raye Settings
+Name=Slate Settings
 Exec="$self" restore-wallpaper
 NoDisplay=true
 OnlyShowIn=KDE;

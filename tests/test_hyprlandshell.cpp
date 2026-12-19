@@ -53,9 +53,9 @@ class TestHyprlandShell : public QObject
             "echo \"tool $*\" >> calls\n"
             "[ \"$1\" = shell ] || exit 2\n"
             "case \"${2:-}\" in\n"
-            "\"\") if [ -e chosen ] && [ -x dms ]; then echo dms; else echo raye; fi ;;\n"
+            "\"\") if [ -e chosen ] && [ -x dms ]; then echo dms; else echo slate; fi ;;\n"
             "dms) [ -x dms ] || exit 1; : > chosen ;;\n"
-            "raye) rm -f chosen ;;\n"
+            "slate) rm -f chosen ;;\n"
             "esac\n") : QByteArray("echo usage >&2\nexit 2\n"));
     }
 
@@ -93,7 +93,7 @@ private Q_SLOTS:
         writeHelper(0);
     }
 
-    void rayesShellIsTheDefault()
+    void slatesShellIsTheDefault()
     {
         auto shell = make();
         QVERIFY(shell->supported());
@@ -127,7 +127,7 @@ private Q_SLOTS:
         QCOMPARE(shell->busy(), QString());
     }
 
-    void turningItOffGoesBackToRayesShellWithoutAPassword()
+    void turningItOffGoesBackToSlatesShellWithoutAPassword()
     {
         auto shell = make();
         QSignalSpy finished(shell.get(), &HyprlandShell::finished);
@@ -137,7 +137,7 @@ private Q_SLOTS:
         QVERIFY(shell->setDms(false));
         QCOMPARE(shell->busy(), QStringLiteral("switching"));
         QVERIFY(finished.wait(5000));
-        QCOMPARE(calls(), QStringList{QStringLiteral("tool shell raye")});
+        QCOMPARE(calls(), QStringList{QStringLiteral("tool shell slate")});
         QVERIFY(!shell->dms());
         QFile::remove(path(QStringLiteral("calls")));
         QVERIFY(shell->setDms(true));
@@ -184,7 +184,7 @@ private Q_SLOTS:
         view.resize(1120, 1400);
         view.setInitialProperties({{QStringLiteral("desktops"), QVariant::fromValue(&desktops)},
                                    {QStringLiteral("shell"), QVariant::fromValue(shell.get())}});
-        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/DesktopEnvironmentPage.qml")));
+        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/personalization/DesktopEnvironmentPage.qml")));
         QCOMPARE(view.status(), QQuickView::Ready);
         view.show();
         QVERIFY(QTest::qWaitForWindowExposed(&view));
@@ -192,7 +192,7 @@ private Q_SLOTS:
         QVERIFY(card);
         QVERIFY(!card->isVisible());
 
-        QVERIFY(QFile(sessions + QStringLiteral("/raye-hyprland.desktop")).open(QIODevice::WriteOnly));
+        QVERIFY(QFile(sessions + QStringLiteral("/slate-hyprland.desktop")).open(QIODevice::WriteOnly));
         desktops.refresh();
         QTRY_VERIFY(card->isVisible());
         QVERIFY(!card->property("checked").toBool());
@@ -209,7 +209,7 @@ private Q_SLOTS:
 
         QMetaObject::invokeMethod(card, "click");
         QVERIFY(finished.wait(5000));
-        QCOMPARE(calls().last(), QStringLiteral("tool shell raye"));
+        QCOMPARE(calls().last(), QStringLiteral("tool shell slate"));
         QTRY_VERIFY(!card->property("checked").toBool());
 
         QFile::remove(path(QStringLiteral("dms")));

@@ -7,7 +7,7 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: root
@@ -122,7 +122,7 @@ Item {
         EmptyState {
             Layout.fillWidth: true
             visible: !fonts.loading && fonts.count === 0
-            iconName: "org.raye.settings-fonts"
+            iconName: "org.slate.settings-fonts"
             title: i18nc("@info", "No results. Try other words.")
         }
 
@@ -147,7 +147,7 @@ Item {
         SectionHeader { text: i18nc("@title:group", "Related settings") }
         LinkCard {
             Layout.fillWidth: true
-            iconName: "org.raye.settings-fonts"
+            iconName: "org.slate.settings-fonts"
             iconFallback: "preferences-desktop-font"
             title: i18nc("@label", "More font settings")
             description: i18nc("@info", "The fonts of the desktop and apps, sizes and smoothing")

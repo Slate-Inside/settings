@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Background: the preview, then "Personalize your
 // background" (Picture, Solid colour, Slideshow, Animated) and what goes with each:
-// recent pictures and Raye's own with "Browse photos" and how the
+// recent pictures and Slate's own with "Browse photos" and how the
 // picture fills the screen; a grid of colours and "Custom colour"; a
-// folder, how often the picture changes, and shuffle; Raye's animations, a
+// folder, how often the picture changes, and shuffle; Slate's animations, a
 // GIF or video of your own, and when they rest. Every desktop changes at once.
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -21,15 +21,15 @@ PageScaffold {
 
     // what the combo shows until the shell confirms it
     property string mode: wallpaperSettings.mode
-    readonly property url rayeWallpaper: wallpaperSettings.wallpapers.length > 0 ? wallpaperSettings.wallpapers[0].preview : ""
+    readonly property url slateWallpaper: wallpaperSettings.wallpapers.length > 0 ? wallpaperSettings.wallpapers[0].preview : ""
 
-    // the colours of Windows' solid colour grid, drawn again for Raye: deep first
-    readonly property var solidColors: ["#0e0a17", "#1a1028", "#2a1052", "#3d1d78", "#4b2a8f", "#7b3cff",
-                                        "#5a1846", "#7a2a2a", "#8a4a12", "#6b5a12", "#1f4d2e", "#145a5a",
-                                        "#123d6b", "#1d2f7a", "#3a3a4a", "#5f6b7d", "#9a8f80", "#c9c2d6",
-                                        "#c040ff", "#d6336c", "#ff7a3d", "#3f8f3a", "#2672d9", "#000000"]
+    // the colours of Windows' solid colour grid, drawn again for Slate: deep first
+    readonly property var solidColors: ["#0c0c0c", "#141516", "#1f2024", "#303238", "#3d4046", "#666b77",
+                                        "#303338", "#7a2a2a", "#8a4a12", "#6b5a12", "#1f4d2e", "#145a5a",
+                                        "#123d6b", "#1d2f7a", "#3b3b3d", "#5f6b7d", "#9a8f80", "#c4c5c7",
+                                        "#7c828e", "#d6336c", "#ff7a3d", "#3f8f3a", "#2672d9", "#000000"]
 
-    // the still of the animation on the desktop, else the first of Raye's
+    // the still of the animation on the desktop, else the first of Slate's
     readonly property url animationPreview: {
         for (const a of wallpaperSettings.animations) {
             if (a.url === wallpaperSettings.animation.toString())
@@ -60,8 +60,8 @@ PageScaffold {
 
     PersonalizationPreview {
         Layout.bottomMargin: Theme.s7
-        image: page.mode === "picture" ? (wallpaperSettings.previewImage.toString() !== "" ? wallpaperSettings.previewImage : page.rayeWallpaper)
-             : page.mode === "slideshow" ? page.rayeWallpaper
+        image: page.mode === "picture" ? (wallpaperSettings.previewImage.toString() !== "" ? wallpaperSettings.previewImage : page.slateWallpaper)
+             : page.mode === "slideshow" ? page.slateWallpaper
              : page.mode === "animated" ? page.animationPreview : ""
         color: page.mode === "color" ? wallpaperSettings.color : Theme.backdropSolid
     }
@@ -78,7 +78,7 @@ PageScaffold {
 
     Expander {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-background"
+        iconName: "org.slate.settings-background"
         iconFallback: "preferences-desktop-wallpaper"
         title: i18nc("@label:listbox", "Personalize your background")
         description: page.mode === "slideshow" ? i18nc("@info", "Pictures change on their own, from a folder you choose")
@@ -301,7 +301,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-lock-screen"
+        iconName: "org.slate.settings-lock-screen"
         iconFallback: "system-lock-screen"
         title: i18nc("@title settings page", "Lock screen")
         description: i18nc("@info", "Lock and sign-in screen pictures")

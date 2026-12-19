@@ -3,7 +3,7 @@
 // the taskbar, the terminal app, and the settings for developers.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -19,7 +19,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-privacy-files"
+        iconName: "org.slate.settings-privacy-files"
         iconFallback: "folder"
         title: i18n("Show file extensions")
         description: i18n("Show the end of file names, like .pdf or .jpg, for every file")
@@ -29,7 +29,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-privacy-files"
+        iconName: "org.slate.settings-privacy-files"
         iconFallback: "view-hidden"
         title: i18n("Show hidden and system files")
         description: i18n("Show the files and folders that are hidden to keep them safe")
@@ -41,7 +41,7 @@ PageScaffold {
     SectionHeader { text: i18n("Taskbar") }
 
     ToggleCard {
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         iconFallback: "process-stop"
         title: i18n("End task")
         description: i18n("Add End task to the menu of a taskbar button, to close an app that stopped responding")
@@ -53,7 +53,7 @@ PageScaffold {
     SectionHeader { text: i18n("Terminal") }
 
     ComboCard {
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "utilities-terminal"
         title: i18n("Terminal")
         description: i18n("Choose the app that opens when another app needs a terminal")
@@ -74,7 +74,7 @@ PageScaffold {
     }
 
     InfoCard {
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "utilities-terminal"
         title: i18n("Terminal")
         description: i18n("Choose the app that opens when another app needs a terminal")

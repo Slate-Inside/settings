@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // System > Troubleshoot: one troubleshooter at a time (Audio, Internet
-// connections, Bluetooth, Printer, Display, Raye Update).
+// connections, Bluetooth, Printer, Display, Slate Update).
 //
-// The checks and the fixes live in /usr/libexec/raye-settings/troubleshoot.
+// The checks and the fixes live in /usr/libexec/slate-settings/troubleshoot.
 // This class runs it and turns what it prints into plain words:
 //
 //   1. "check <name>" as the user: one step per check, as it runs;

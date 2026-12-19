@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // "Select a theme to apply": one RadioCard per theme, each with a small
-// desktop drawn in that theme's colours over the Raye wallpaper (or the
-// theme's own preview picture when it is not one of Raye's). A click
+// desktop drawn in that theme's colours over the Slate wallpaper (or the
+// theme's own preview picture when it is not one of Slate's). A click
 // applies the theme; the taskbar and the desktop stay as they are.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Flow {
     id: choice
 
     property var appearance: null
-    // the picture the Raye themes are drawn over
+    // the picture the Slate themes are drawn over
     property url wallpaper
-    // which themes: Raye's own (true) or the others (false)
-    property bool raye: true
+    // which themes: Slate's own (true) or the others (false)
+    property bool slate: true
 
     readonly property var shown: {
         if (!appearance)
             return []
-        return appearance.themes.filter((t) => t.raye === choice.raye)
+        return appearance.themes.filter((t) => t.slate === choice.slate)
     }
 
     spacing: Theme.s4
@@ -45,14 +45,14 @@ Flow {
                 height: width * 0.62
                 PersonalizationPreview {
                     anchors.fill: parent
-                    visible: card.modelData.raye || card.modelData.preview.toString() === ""
+                    visible: card.modelData.slate || card.modelData.preview.toString() === ""
                     image: choice.wallpaper
-                    mode: card.modelData.id === "org.raye.day.desktop" ? "day" : "night"
+                    mode: card.modelData.id === "org.slate.day.desktop" ? "day" : "night"
                     accent: Theme.accent
                 }
                 Image {
                     anchors.fill: parent
-                    visible: !card.modelData.raye && card.modelData.preview.toString() !== ""
+                    visible: !card.modelData.slate && card.modelData.preview.toString() !== ""
                     source: card.modelData.preview
                     sourceSize.width: 400
                     fillMode: Image.PreserveAspectCrop

@@ -4,7 +4,7 @@
 // output it plays on.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -117,7 +117,7 @@ PageScaffold {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s7
         visible: streams.count === 0
-        iconName: "org.raye.settings-volume-mixer"
+        iconName: "org.slate.settings-volume-mixer"
         title: i18n("No apps are playing sound")
         message: i18n("Apps show up here while they play sound.")
     }

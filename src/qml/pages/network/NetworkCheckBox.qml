@@ -3,7 +3,7 @@
 // square, the accent with a check mark when ticked.
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 T.CheckBox {
     id: box

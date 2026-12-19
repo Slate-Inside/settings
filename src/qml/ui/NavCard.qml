@@ -2,7 +2,7 @@
 // A card that opens another page: the whole row is the button, a
 // chevron says so. With `target` set ("system/display") it goes there.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 Card {
     id: card

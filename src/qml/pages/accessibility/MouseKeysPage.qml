@@ -2,7 +2,7 @@
 // Accessibility > Mouse: move the pointer with the number pad.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -22,7 +22,7 @@ PageScaffold {
 
     Expander {
         id: keys
-        iconName: "org.raye.settings-accessibility-mouse"
+        iconName: "org.slate.settings-accessibility-mouse"
         iconFallback: "input-mouse"
         title: i18n("Mouse keys")
         description: i18n("Use the number pad to move the mouse pointer")
@@ -82,14 +82,14 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "cursor-arrow"
         title: i18n("Mouse pointer and touch")
         description: i18n("Pointer style and size")
         target: "accessibility/mouse-pointer"
     }
     NavCard {
-        iconName: "org.raye.settings-mouse"
+        iconName: "org.slate.settings-mouse"
         iconFallback: "input-mouse"
         title: i18n("Mouse")
         description: i18n("Buttons, pointer speed, scrolling")

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Privacy & security › Device security: what protects this PC (Windows
-// Security's page, in Raye's words). The banner says whether anything
+// Security's page, in Slate's words). The banner says whether anything
 // needs a look; then Secure Boot (and how to turn it on), disk encryption
 // (turned on or off with the PC on, "Use the security chip again"), the
 // security chip, the recovery key and the firewall.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -90,7 +90,7 @@ PageScaffold {
 
     ContentDialog {
         id: enrollRestartDialog
-        title: i18nc("@title:window", "Restart to add Raye's key?")
+        title: i18nc("@title:window", "Restart to add Slate's key?")
         text: i18nc("@info", "Save your work before you restart. Have your code ready for the blue screen.")
         primaryText: i18nc("@action:button", "Restart now")
         onAccepted: recovery.restartAfterRepair()
@@ -181,15 +181,15 @@ PageScaffold {
     Expander {
         Layout.fillWidth: true
         id: secureBootCard
-        readonly property bool keyEnrolled: system.rayeKeyStatus === "enrolled"
-        readonly property bool keyPending: system.rayeKeyStatus === "pending"
+        readonly property bool keyEnrolled: system.slateKeyStatus === "enrolled"
+        readonly property bool keyPending: system.slateKeyStatus === "pending"
         property bool enrollAttempted: false
 
         searchId: "secure-boot"
         iconName: "security-high"
         title: i18nc("@label", "Secure Boot")
         description: system.secureBoot === 1 ? i18nc("@info", "On. Only trusted software can start this PC.")
-                   : system.secureBoot === 0 ? i18nc("@info", "Off. Follow the steps below to stop harmful software from starting before Raye.")
+                   : system.secureBoot === 0 ? i18nc("@info", "Off. Follow the steps below to stop harmful software from starting before Slate.")
                    : i18nc("@info", "This PC starts in legacy mode, so Secure Boot isn't available.")
         expanded: system.secureBoot === 0
         headerContent: SecurityStatus {
@@ -202,25 +202,25 @@ PageScaffold {
         ExpanderRow {
             visible: system.secureBoot === 1
             title: i18nc("@label", "What it does")
-            description: i18nc("@info", "Your PC checks the signature of everything that starts before Raye: the boot menu and the system itself. Nothing else needs to be done.")
+            description: i18nc("@info", "Your PC checks the signature of everything that starts before Slate: the boot menu and the system itself. Nothing else needs to be done.")
         }
         ExpanderRow {
             visible: system.secureBoot === 0 && !secureBootCard.keyEnrolled
-            title: i18nc("@label", "Step 1: Add Raye's key")
+            title: i18nc("@label", "Step 1: Add Slate's key")
             description: secureBootCard.keyPending
                 ? (system.enrollCode !== ""
                    ? i18nc("@info", "Write down the code before you restart. On the blue screen, select Enroll MOK → Continue → Yes, type the code, then select Reboot.")
                    : i18nc("@info", "A key is waiting to be added. If you still have the code, select Enroll MOK → Continue → Yes on the blue screen, type the code, then select Reboot. If you lost it, select Continue boot and try again here."))
                 : secureBootCard.enrollAttempted && !system.kernelBusy
-                  ? i18nc("@info", "Raye's key couldn't be queued. Try again.")
-                  : i18nc("@info", "Add Raye's key so this PC can start Raye with Secure Boot on.")
+                  ? i18nc("@info", "Slate's key couldn't be queued. Try again.")
+                  : i18nc("@info", "Add Slate's key so this PC can start Slate with Secure Boot on.")
             Button {
                 visible: !secureBootCard.keyPending
                 enabled: !system.kernelBusy
-                text: i18nc("@action:button", "Add Raye's key")
+                text: i18nc("@action:button", "Add Slate's key")
                 onClicked: {
                     secureBootCard.enrollAttempted = true
-                    system.enrollRayeKey()
+                    system.enrollSlateKey()
                 }
             }
             ColumnLayout {
@@ -254,8 +254,8 @@ PageScaffold {
             visible: system.secureBoot === 0 && secureBootCard.keyEnrolled
             title: i18nc("@label", "Step 2: Turn on Secure Boot")
             description: encryption.setupMode
-                ? i18nc("@info", "1. Restart your PC into its firmware settings.\n2. Find Secure Boot, often under Boot or Security.\n3. Choose to restore the factory keys, then set Secure Boot to Enabled.\n4. Save your changes and exit. Raye starts as usual.")
-                : i18nc("@info", "1. Restart your PC into its firmware settings.\n2. Find Secure Boot, often under Boot or Security.\n3. Set it to Enabled and keep the standard keys.\n4. Save your changes and exit. Raye starts as usual.")
+                ? i18nc("@info", "1. Restart your PC into its firmware settings.\n2. Find Secure Boot, often under Boot or Security.\n3. Choose to restore the factory keys, then set Secure Boot to Enabled.\n4. Save your changes and exit. Slate starts as usual.")
+                : i18nc("@info", "1. Restart your PC into its firmware settings.\n2. Find Secure Boot, often under Boot or Security.\n3. Set it to Enabled and keep the standard keys.\n4. Save your changes and exit. Slate starts as usual.")
         }
         ExpanderRow {
             visible: system.secureBoot === 0 && secureBootCard.keyEnrolled
@@ -328,9 +328,9 @@ PageScaffold {
                        : encryption.blocked === "battery" ? i18nc("@info", "Plug in your PC first. Its battery is below 50 %.")
                        : encryption.blocked === "space" ? i18nc("@info", "Free up at least 2 GB on the system disk first.")
                        : encryption.blocked === "boot-space" ? i18nc("@info", "There isn't enough room left on the start-up partition.")
-                       : encryption.blocked === "no-tpm" ? i18nc("@info", "This PC has no security chip, so encryption can only be chosen when Raye is installed.")
-                       : encryption.blocked === "unsupported-disk" ? i18nc("@info", "This disk can't be encrypted while Raye runs. Encryption can be chosen when Raye is installed.")
-                       : i18nc("@info", "Raye can't read the state of the disk right now.")
+                       : encryption.blocked === "no-tpm" ? i18nc("@info", "This PC has no security chip, so encryption can only be chosen when Slate is installed.")
+                       : encryption.blocked === "unsupported-disk" ? i18nc("@info", "This disk can't be encrypted while Slate runs. Encryption can be chosen when Slate is installed.")
+                       : i18nc("@info", "Slate can't read the state of the disk right now.")
             Button {
                 text: i18nc("@action:button", "Turn on")
                 enabled: page.canTurnOn && !encryption.busy
@@ -377,7 +377,7 @@ PageScaffold {
             description: page.canTurnOff ? i18nc("@info", "Decrypts the disk while you keep using your PC. No restart needed.")
                        : encryption.blocked === "battery" ? i18nc("@info", "Plug in your PC first. Its battery is below 50 %.")
                        : encryption.blocked === "boot-space" ? i18nc("@info", "There isn't enough room left on the start-up partition.")
-                       : i18nc("@info", "This disk can't be decrypted while Raye runs.")
+                       : i18nc("@info", "This disk can't be decrypted while Slate runs.")
             Button {
                 text: i18nc("@action:button", "Turn off")
                 enabled: page.canTurnOff && !encryption.busy
@@ -433,7 +433,7 @@ PageScaffold {
         searchId: "recovery-key"
         iconName: "dialog-password"
         title: i18nc("@label", "Recovery key")
-        description: i18nc("@info", "Your recovery key is still saved on this PC, in \".local/share/raye/recovery-key\". Write it down or print it, keep it somewhere away from this PC, then delete the file.")
+        description: i18nc("@info", "Your recovery key is still saved on this PC, in \".local/share/slate/recovery-key\". Write it down or print it, keep it somewhere away from this PC, then delete the file.")
         SecurityStatus {
             state: "caution"
             text: i18nc("@label", "Action needed")
@@ -488,10 +488,10 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-virus"
+        iconName: "org.slate.settings-virus"
         iconFallback: "security-high"
         title: i18nc("@title settings page", "Virus & threat protection")
-        description: i18nc("@info", "How Raye keeps your PC safe")
+        description: i18nc("@info", "How Slate keeps your PC safe")
         target: "privacy/virus"
     }
 }

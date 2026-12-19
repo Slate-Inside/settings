@@ -3,7 +3,7 @@
 // hour and minute, each a drop-down list. "Change" sets the clock.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

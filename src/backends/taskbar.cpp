@@ -96,7 +96,7 @@ QVariantList toVariant(const QList<TrayItem> &items, const std::function<QPair<Q
 TaskbarSettings::TaskbarSettings(QObject *parent)
     : TaskbarSettings(runInShell, describeApplet, parent)
 {
-    m_syncProgram = QStringLiteral("/usr/libexec/raye-taskbar-sync");
+    m_syncProgram = QStringLiteral("/usr/libexec/slate-taskbar-sync");
     m_hyprland = qEnvironmentVariableIsSet("HYPRLAND_INSTANCE_SIGNATURE");
     countScreens();
     if (auto *app = qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
@@ -110,10 +110,10 @@ TaskbarSettings::TaskbarSettings(Shell shell, Describe describe, QObject *parent
     : QObject(parent)
     , m_shell(std::move(shell))
     , m_describe(std::move(describe))
-    , m_taskbarrc(KSharedConfig::openConfig(QStringLiteral("raye-taskbarrc")))
-    , m_shellrc(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
+    , m_taskbarrc(KSharedConfig::openConfig(QStringLiteral("slate-taskbarrc")))
+    , m_shellrc(KSharedConfig::openConfig(QStringLiteral("slateshellrc")))
 {
-    // the taskbar's own menus and other programs write rayeshellrc too
+    // the taskbar's own menus and other programs write slateshellrc too
     m_shellWatcher = KConfigWatcher::create(m_shellrc);
     connect(m_shellWatcher.data(), &KConfigWatcher::configChanged, this, [this] {
         Q_EMIT changed();
@@ -158,7 +158,7 @@ bool TaskbarSettings::shellBool(const char *key, bool fallback) const
     return m_shellrc->group(taskbarGroup).readEntry(key, fallback);
 }
 
-// rayeshellrc is followed live by the Raye applets (KConfig::Notify)
+// slateshellrc is followed live by the Slate applets (KConfig::Notify)
 void TaskbarSettings::writeShell(const char *key, const QVariant &value)
 {
     KConfigGroup g = m_shellrc->group(taskbarGroup);
@@ -169,7 +169,7 @@ void TaskbarSettings::writeShell(const char *key, const QVariant &value)
 
 QString TaskbarSettings::search() const
 {
-    if (rayeStart())
+    if (slateStart())
         return shellSearch(shellValue("Search", QStringLiteral("box")));
     const Panel *p = mainPanel(m_state);
     return p ? TaskbarLogic::search(*p) : QStringLiteral("hidden");
@@ -177,7 +177,7 @@ QString TaskbarSettings::search() const
 
 void TaskbarSettings::setSearch(const QString &mode)
 {
-    if (rayeStart()) {
+    if (slateStart()) {
         if (shellSearch(mode) == mode && mode != search())
             writeShell("Search", mode);
         return;
@@ -187,7 +187,7 @@ void TaskbarSettings::setSearch(const QString &mode)
 
 bool TaskbarSettings::taskView() const
 {
-    if (rayeStart())
+    if (slateStart())
         return shellBool("TaskView", true);
     const Panel *p = mainPanel(m_state);
     return p && TaskbarLogic::taskView(*p);
@@ -195,7 +195,7 @@ bool TaskbarSettings::taskView() const
 
 void TaskbarSettings::setTaskView(bool on)
 {
-    if (rayeStart()) {
+    if (slateStart()) {
         if (on != taskView())
             writeShell("TaskView", on);
         return;
@@ -207,8 +207,8 @@ void TaskbarSettings::setTaskView(bool on)
     queue([on, url](const State &s) { return taskViewOps(s, on, url); });
 }
 
-// Raye's own taskbar (on Plasma, or the Hyprland shell) is set through
-// rayeshellrc; a stock Plasma panel through the panel itself
+// Slate's own taskbar (on Plasma, or the Hyprland shell) is set through
+// slateshellrc; a stock Plasma panel through the panel itself
 bool TaskbarSettings::layoutAvailable() const
 {
     return m_hyprland || available();
@@ -216,7 +216,7 @@ bool TaskbarSettings::layoutAvailable() const
 
 QString TaskbarSettings::alignment() const
 {
-    if (rayeTasks() || m_hyprland) {
+    if (slateTasks() || m_hyprland) {
         const QString own = shellValue("AlignIcons", QStringLiteral("auto"));
         if (own == QLatin1String("center") || own == QLatin1String("left"))
             return own;
@@ -230,7 +230,7 @@ QString TaskbarSettings::alignment() const
 
 void TaskbarSettings::setAlignment(const QString &mode)
 {
-    if (rayeTasks() || m_hyprland) {
+    if (slateTasks() || m_hyprland) {
         // the choice holds whatever the look: it has its own key
         if (shellAlignment(mode) == mode && mode != alignment())
             writeShell("AlignIcons", mode);
@@ -258,7 +258,7 @@ void TaskbarSettings::setAutoHide(bool on)
 }
 
 // The edge is the panel's on Plasma (moved by hand, it still says where it
-// is), else rayeshellrc's, which the Hyprland taskbar follows
+// is), else slateshellrc's, which the Hyprland taskbar follows
 QString TaskbarSettings::position() const
 {
     if (!m_hyprland) {
@@ -312,7 +312,7 @@ void TaskbarSettings::setBarHeight(int pixels)
 
 bool TaskbarSettings::showDesktopCorner() const
 {
-    if (rayeClock())
+    if (slateClock())
         return shellBool("ShowDesktopCorner", true);
     const Panel *p = mainPanel(m_state);
     return p && TaskbarLogic::showDesktopCorner(*p);
@@ -320,7 +320,7 @@ bool TaskbarSettings::showDesktopCorner() const
 
 void TaskbarSettings::setShowDesktopCorner(bool on)
 {
-    if (rayeClock()) {
+    if (slateClock()) {
         if (on != showDesktopCorner())
             writeShell("ShowDesktopCorner", on);
         return;
@@ -330,7 +330,7 @@ void TaskbarSettings::setShowDesktopCorner(bool on)
 
 QString TaskbarSettings::combine() const
 {
-    if (rayeTasks())
+    if (slateTasks())
         return shellCombine(shellValue("Combine", QStringLiteral("always")));
     const Panel *p = mainPanel(m_state);
     return p ? TaskbarLogic::combine(*p) : QStringLiteral("always");
@@ -338,7 +338,7 @@ QString TaskbarSettings::combine() const
 
 void TaskbarSettings::setCombine(const QString &mode)
 {
-    if (rayeTasks()) {
+    if (slateTasks()) {
         if (shellCombine(mode) == mode && mode != combine())
             writeShell("Combine", mode);
         return;
@@ -371,7 +371,7 @@ void TaskbarSettings::setMultiDisplayButtons(const QString &mode)
     if (TaskbarLogic::multiDisplayButtons(mode) != mode || mode == multiDisplayButtons())
         return;
     writeTaskbarrc(QStringLiteral("MultiDisplayButtons"), mode);
-    // the Raye taskbar reads the same choice from rayeshellrc
+    // the Slate taskbar reads the same choice from slateshellrc
     writeShell("MultiDisplayApps", TaskbarLogic::multiDisplayApps(mode));
     runSync();
 }
@@ -526,7 +526,7 @@ void TaskbarSettings::forgetTaskViewCopies()
             return;
     }
     const QDir dir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/plasma_icons"));
-    const QStringList copies = dir.entryList({QStringLiteral("org.raye.taskview*.desktop")}, QDir::Files);
+    const QStringList copies = dir.entryList({QStringLiteral("org.slate.taskview*.desktop")}, QDir::Files);
     for (const QString &name : copies)
         QFile::remove(dir.filePath(name));
 }

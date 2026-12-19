@@ -4,7 +4,7 @@
 // dialogs), and clearing what is.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -32,7 +32,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "remember-files"
-        iconName: "org.raye.settings-activity-history"
+        iconName: "org.slate.settings-activity-history"
         iconFallback: "document-open-recent"
         title: i18nc("@label", "Remember the files I open")
         description: i18nc("@info", "Shows them in Start, in Recent in Files, and when you open or save a file. They stay on this PC.")

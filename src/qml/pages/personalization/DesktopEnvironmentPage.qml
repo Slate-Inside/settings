@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Personalization > Desktop environment: KDE Plasma (the Raye desktop) or
+// Personalization > Desktop environment: KDE Plasma (the Slate desktop) or
 // Hyprland, the one this account uses. A card per desktop with a small
 // picture of it; the one in use says so. Picking the other card shows,
 // right on the page, what a switch does (the open apps close and open
@@ -11,7 +11,7 @@
 import QtQuick
 import QtQuick.Window
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -19,8 +19,8 @@ PageScaffold {
     // the handbook chapter on Hyprland, in the user's language
     readonly property bool french: Qt.locale().name.startsWith("fr")
     readonly property string guideUrl: french
-        ? "https://github.com/Raye-Linux/handbook/blob/main/fr/12-hyprland.md"
-        : "https://github.com/Raye-Linux/handbook/blob/main/en/12-hyprland.md"
+        ? "https://github.com/Slate-Inside/handbook/blob/main/fr/12-hyprland.md"
+        : "https://github.com/Slate-Inside/handbook/blob/main/en/12-hyprland.md"
 
     crumbs: [{ text: i18nc("@title settings category", "Personalization"), target: "personalization" },
              { text: i18nc("@title settings page", "Desktop environment") }]
@@ -245,13 +245,13 @@ PageScaffold {
                 Layout.preferredWidth: 1
                 Layout.alignment: Qt.AlignTop
                 searchId: modelData
-                title: modelData === "plasma" ? i18nc("@title desktop environment", "KDE Plasma (the Raye desktop)")
+                title: modelData === "plasma" ? i18nc("@title desktop environment", "KDE Plasma (the Slate desktop)")
                                               : page.nameOf(modelData)
                 description: modelData === "hyprland"
                              ? i18nc("@info", "A tiling desktop: windows line up side by side on their own, and you do most things with the keyboard. For people who already know Hyprland.")
                              : modelData === "plasma-standard"
-                             ? i18nc("@info", "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Raye system. Your Raye desktop is kept as it is for when you come back.")
-                             : i18nc("@info", "The full Raye desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap.")
+                             ? i18nc("@info", "KDE Plasma as KDE makes it: its own look, taskbar and shortcuts, on the same fast Slate system. Your Slate desktop is kept as it is for when you come back.")
+                             : i18nc("@info", "The full Slate desktop, made to work like Windows: taskbar, Start menu, windows you drag and snap.")
                 checked: page.target === modelData
                 enabled: page.desktops.busy === ""
                 Accessible.description: description + " " + stateText
@@ -345,7 +345,7 @@ PageScaffold {
                 objectName: "downloadLine"
                 Layout.fillWidth: true
                 visible: !page.installed(page.target)
-                text: i18nc("@info", "%1 isn't installed yet. Raye downloads it first, so stay connected to the internet.", page.nameOf(page.target))
+                text: i18nc("@info", "%1 isn't installed yet. Slate downloads it first, so stay connected to the internet.", page.nameOf(page.target))
                 font: Theme.body
                 color: Theme.textSecondary
                 wrapMode: Text.WordWrap
@@ -447,7 +447,7 @@ PageScaffold {
         visible: page.desktops.hyprlandInstalled
         iconName: "document-edit"
         title: i18nc("@title", "Open my Hyprland settings")
-        description: i18nc("@info", "Your own file: change shortcuts, gaps, animations and screens. Raye never overwrites it, and you can go back to Raye's settings.")
+        description: i18nc("@info", "Your own file: change shortcuts, gaps, animations and screens. Slate never overwrites it, and you can go back to Slate's settings.")
         searchId: "hyprland-settings"
         buttonText: i18nc("@action:button", "Open")
         onButtonClicked: page.desktops.openHyprlandSettings()
@@ -460,13 +460,13 @@ PageScaffold {
         property bool wanted: false
         visible: page.desktops.hyprlandInstalled && page.shell.supported
         enabled: page.shell.busy === "" && page.desktops.busy === ""
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         title: i18nc("@title DankMaterialShell is a product name", "Use DankMaterialShell on Hyprland")
         description: page.shell.busy === "installing"
                      ? i18nc("@info", "Downloading and installing DankMaterialShell. This can take a few minutes.")
                      : page.shellFailed
                      ? i18nc("@info", "DankMaterialShell couldn't be set up. Check that you're connected to the internet, then try again.")
-                     : i18nc("@info", "A community bar, launcher and notifications instead of Raye's taskbar and Start, on Hyprland only. Raye downloads it from its makers (Dux Labs) the first time. Turn it off to get Raye's taskbar back.")
+                     : i18nc("@info", "A community bar, launcher and notifications instead of Slate's taskbar and Start, on Hyprland only. Slate downloads it from its makers (Dux Labs) the first time. Turn it off to get Slate's taskbar back.")
         searchId: "dankmaterialshell"
         checked: page.shell.busy !== "" ? wanted : page.shell.dms
         onToggled: {
@@ -483,7 +483,7 @@ PageScaffold {
         visible: page.desktops.hyprlandInstalled
         iconName: "help-contents"
         title: i18nc("@title", "Hyprland guide")
-        description: i18nc("@info", "How to change everything in Hyprland on Raye, with examples to copy, and how to try other people's setups.")
+        description: i18nc("@info", "How to change everything in Hyprland on Slate, with examples to copy, and how to try other people's setups.")
         searchId: "hyprland-guide"
         buttonText: i18nc("@action:button", "Read")
         onButtonClicked: Qt.openUrlExternally(page.guideUrl)
@@ -514,8 +514,8 @@ PageScaffold {
         iconName: "edit-delete"
         title: i18nc("@title", "Remove KDE Plasma (standard)")
         description: page.desktops.canRemoveStandard
-                     ? i18nc("@info", "The Raye desktop isn't touched, and you can install KDE Plasma (standard) again here.")
-                     : i18nc("@info", "Switch to the Raye desktop first: KDE Plasma (standard) is in use or opens at your next sign-in.")
+                     ? i18nc("@info", "The Slate desktop isn't touched, and you can install KDE Plasma (standard) again here.")
+                     : i18nc("@info", "Switch to the Slate desktop first: KDE Plasma (standard) is in use or opens at your next sign-in.")
         searchId: "remove-plasma-standard"
         buttonText: i18nc("@action:button", "Remove")
         onButtonClicked: removeStandardDialog.open()
@@ -534,7 +534,7 @@ PageScaffold {
         id: removeStandardDialog
         objectName: "removeStandardDialog"
         title: i18nc("@title:window", "Remove KDE Plasma (standard)?")
-        text: i18nc("@info", "Its sign-in choice is removed from this PC. The Raye desktop stays as it is, with your settings.")
+        text: i18nc("@info", "Its sign-in choice is removed from this PC. The Slate desktop stays as it is, with your settings.")
         primaryText: i18nc("@action:button", "Remove")
         onAccepted: page.desktops.remove("plasma-standard")
     }

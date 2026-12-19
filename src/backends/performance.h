@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // System > Performance options: the visual effects that cost the most on
-// a slow PC, one by one, and the four choices Windows offers (let Raye
+// a slow PC, one by one, and the four choices Windows offers (let Slate
 // choose, best appearance, best performance, custom).
 //
 //   animations     kdeglobals [KDE] AnimationDurationFactor (0 = off);
 //                  everything that moves follows it, window manager too
-//   window-open    kwinrc [Plugins] raye_windowsEnabled (Raye's own effect;
+//   window-open    kwinrc [Plugins] slate_windowsEnabled (Slate's own effect;
 //                  the stock scale one is shipped off)
-//   minimize       kwinrc [Plugins] squashEnabled, raye_maximizeEnabled
-//   menus          kwinrc [Plugins] raye_popupsEnabled, slidingpopupsEnabled
+//   minimize       kwinrc [Plugins] squashEnabled, slate_maximizeEnabled
+//   menus          kwinrc [Plugins] slate_popupsEnabled, slidingpopupsEnabled
 //   desktops       kwinrc [Plugins] slideEnabled
-//   transparency   kdeglobals [Raye] TransparencyEffects, kwinrc [Plugins]
+//   transparency   kdeglobals [Slate] TransparencyEffects, kwinrc [Plugins]
 //                  blurEnabled, contrastEnabled (the same as Colours)
-//   shadows        rayerc [Common] ShadowSize=ShadowNone (window borders
-//                  and the menus of the Raye style)
+//   shadows        slaterc [Common] ShadowSize=ShadowNone (window borders
+//                  and the menus of the Slate style)
 //
 //   wobbly windows kwinrc [Plugins] wobblywindowsEnabled; the one effect that
 //                  is off until the user turns it on (not part of "best
@@ -21,8 +21,8 @@
 //                  "best performance". KDE Plasma only.
 //
 // "On" puts the system's own value back (the user's key is removed), so a
-// later Raye update can still tune it. The choice made is kept in
-// kdeglobals [Raye] VisualEffectsMode; what is shown is worked out from
+// later Slate update can still tune it. The choice made is kept in
+// kdeglobals [Slate] VisualEffectsMode; what is shown is worked out from
 // the files, so a switch flipped on another page reads as Custom.
 #pragma once
 
@@ -60,7 +60,7 @@ public:
 
     // the effects, in the order the page lists them
     static const QStringList effectIds;
-    // below this much memory Raye picks speed; a "4 GB" PC reports a
+    // below this much memory Slate picks speed; a "4 GB" PC reports a
     // little less than 4 GiB, so it counts
     static constexpr qint64 lowMemoryKiB = 4000 * 1024;
 
@@ -114,7 +114,7 @@ private:
 
     KSharedConfigPtr m_globals;
     KSharedConfigPtr m_kwin;
-    KSharedConfigPtr m_raye;
+    KSharedConfigPtr m_slate;
     bool m_lowEnd = false;
     bool m_wobblyAvailable = true;
     bool m_wobblySupported = true;

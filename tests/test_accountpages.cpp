@@ -66,7 +66,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         QStandardPaths::setTestModeEnabled(true);
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
     }
 
     void everyPageIsReal_data()
@@ -81,9 +81,9 @@ private Q_SLOTS:
             if (category.id != QLatin1String("devices") && category.id != QLatin1String("accounts"))
                 continue;
             for (const Page &page : category.pages) {
-                // the Raye account pages import a module of their own,
+                // the Slate account pages import a module of their own,
                 // and test_pagereach knows about them
-                if (page.requirement == QLatin1String("raye-account"))
+                if (page.requirement == QLatin1String("slate-account"))
                     continue;
                 QTest::newRow(qPrintable(page.id)) << page.id << page.component;
                 ++count;
@@ -105,7 +105,7 @@ private Q_SLOTS:
         const auto previous = qInstallMessageHandler(collect);
         QQuickView view;
         view.engine()->rootContext()->setContextObject(new KLocalizedContext(view.engine()));
-        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + component));
+        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + component));
         QCoreApplication::processEvents();
         qInstallMessageHandler(previous);
         QVERIFY2(view.status() == QQuickView::Ready, qPrintable(qmlWarnings.join(QLatin1Char('\n'))));

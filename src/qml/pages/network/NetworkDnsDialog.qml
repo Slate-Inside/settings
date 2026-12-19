@@ -5,7 +5,7 @@
 // (DNS over TLS): only, or when the server allows it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

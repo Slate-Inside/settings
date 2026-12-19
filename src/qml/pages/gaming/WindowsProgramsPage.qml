@@ -2,7 +2,7 @@
 // Gaming > Windows programs, including programs in shared spaces.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -28,7 +28,7 @@ PageScaffold {
         objectName: "noPrograms"
         Layout.topMargin: Theme.s7
         visible: page.programs.length === 0
-        iconName: "org.raye.settings-windows-programs"
+        iconName: "org.slate.settings-windows-programs"
         title: i18nc("@title", "No Windows programs yet")
         message: i18nc("@info", "Double-click a .exe or .msi file to open it. Each program gets its own space, listed here.")
     }
@@ -48,7 +48,7 @@ PageScaffold {
         delegate: ButtonCard {
             required property var modelData
             Layout.fillWidth: true
-            iconName: "org.raye.settings-windows-programs"
+            iconName: "org.slate.settings-windows-programs"
             iconFallback: "application-x-ms-dos-executable"
             iconSource: modelData.iconSource
             title: modelData.name
@@ -77,7 +77,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-installed-apps"
+        iconName: "org.slate.settings-installed-apps"
         iconFallback: "preferences-system"
         title: i18nc("@title settings page", "Installed apps")
         target: "apps/installed"

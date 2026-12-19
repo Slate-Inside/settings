@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// raye-settings-runner: answers the Start menu's search with the pages
-// and rows of Raye Settings (org.kde.krunner1 on the session bus, name
-// org.raye.settings.runner, path /runner). Started by D-Bus on the first
+// slate-settings-runner: answers the Start menu's search with the pages
+// and rows of Slate Settings (org.kde.krunner1 on the session bus, name
+// org.slate.settings.runner, path /runner). Started by D-Bus on the first
 // search; quits after two quiet minutes, D-Bus starts it again.
 //
 // It never loads a settings module: their keywords come from the copy in
-// ~/.cache/raye-settings, which "raye-settings-runner --write-module-keywords"
+// ~/.cache/slate-settings, which "slate-settings-runner --write-module-keywords"
 // writes in a process of its own when the modules or the layout changed.
 
 #include "runnermatch.h"
@@ -65,7 +65,7 @@ void useCachedModuleKeywords()
     if (words)
         SearchIndex::setModuleKeywordSource(moduleKeywordsFrom(*words));
     else
-        qWarning("raye-settings-runner: no copy of the module keywords, reading the modules");
+        qWarning("slate-settings-runner: no copy of the module keywords, reading the modules");
 }
 
 } // namespace
@@ -173,8 +173,8 @@ private:
 int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
-    QCoreApplication::setApplicationName(QStringLiteral("raye-settings-runner"));
-    KLocalizedString::setApplicationDomain("raye-settings");
+    QCoreApplication::setApplicationName(QStringLiteral("slate-settings-runner"));
+    KLocalizedString::setApplicationDomain("slate-settings");
     if (app.arguments().contains(writeKeywordsOption))
         return writeModuleKeywordsFile();
 
@@ -186,11 +186,11 @@ int main(int argc, char *argv[])
     Runner runner;
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.registerObject(QStringLiteral("/runner"), &runner, QDBusConnection::ExportAllSlots)) {
-        qCritical("raye-settings-runner: cannot put /runner on the session bus");
+        qCritical("slate-settings-runner: cannot put /runner on the session bus");
         return 1;
     }
-    if (!bus.registerService(QStringLiteral("org.raye.settings.runner"))) {
-        qCritical("raye-settings-runner: org.raye.settings.runner is taken");
+    if (!bus.registerService(QStringLiteral("org.slate.settings.runner"))) {
+        qCritical("slate-settings-runner: org.slate.settings.runner is taken");
         return 1;
     }
     // build the index now, not on the first key the user types

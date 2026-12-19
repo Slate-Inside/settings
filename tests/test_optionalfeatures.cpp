@@ -50,7 +50,7 @@ private Q_SLOTS:
 
     void packageNames()
     {
-        QCOMPARE(OptionalFeatures::packageName(QStringLiteral("raye-gaming;0.3;all;installed:raye")), QStringLiteral("raye-gaming"));
+        QCOMPARE(OptionalFeatures::packageName(QStringLiteral("slate-gaming;0.3;all;installed:slate")), QStringLiteral("slate-gaming"));
         QCOMPARE(OptionalFeatures::packageName(QStringLiteral("plain")), QStringLiteral("plain"));
     }
 };

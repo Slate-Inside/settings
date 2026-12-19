@@ -507,7 +507,7 @@ QString DeviceInfo::penAndTouch() const
 
 QString DeviceInfo::kernelKind() const
 {
-    return m_facts.kernelRelease.endsWith(QLatin1String("-raye")) ? QStringLiteral("raye") : QStringLiteral("standard");
+    return m_facts.kernelRelease.endsWith(QLatin1String("-slate")) ? QStringLiteral("slate") : QStringLiteral("standard");
 }
 
 QString DeviceInfo::specificationsText(const QString &deviceName) const
@@ -529,21 +529,21 @@ QString DeviceInfo::specificationsText(const QString &deviceName) const
     return lines.join(QLatin1Char('\n'));
 }
 
-QString DeviceInfo::rayeSpecificationsText() const
+QString DeviceInfo::slateSpecificationsText() const
 {
     QStringList lines;
     auto add = [&lines](const QString &label, const QString &value) {
         if (!value.isEmpty())
             lines.append(label + QLatin1Char('\t') + value);
     };
-    add(i18nc("@label Raye specification", "Edition"), m_facts.edition);
-    add(i18nc("@label Raye specification", "Version"), m_facts.version);
+    add(i18nc("@label Slate specification", "Edition"), m_facts.edition);
+    add(i18nc("@label Slate specification", "Version"), m_facts.version);
     if (m_facts.installedOn.isValid())
-        add(i18nc("@label Raye specification", "Installed on"),
+        add(i18nc("@label Slate specification", "Installed on"),
             QLocale().toString(m_facts.installedOn.date(), QLocale::ShortFormat));
-    add(i18nc("@label Raye specification", "Kernel"),
-        kernelKind() == QLatin1String("raye") ? i18nc("@info kernel kind", "Raye") : i18nc("@info kernel kind", "Standard"));
-    add(i18nc("@label Raye specification", "Kernel version"), m_facts.kernelRelease);
+    add(i18nc("@label Slate specification", "Kernel"),
+        kernelKind() == QLatin1String("slate") ? i18nc("@info kernel kind", "Slate") : i18nc("@info kernel kind", "Standard"));
+    add(i18nc("@label Slate specification", "Kernel version"), m_facts.kernelRelease);
     return lines.join(QLatin1Char('\n'));
 }
 
@@ -569,8 +569,8 @@ bool DeviceInfo::hasDetails(const QString &module)
 {
     if (!isDetailsModule(module))
         return false;
-    // RAYE_HARDWARE_PREVIEW=all lists every part, for a look at the page
-    if (qEnvironmentVariable("RAYE_HARDWARE_PREVIEW") == QLatin1String("all"))
+    // SLATE_HARDWARE_PREVIEW=all lists every part, for a look at the page
+    if (qEnvironmentVariable("SLATE_HARDWARE_PREVIEW") == QLatin1String("all"))
         return true;
     for (const QString &dir : QCoreApplication::libraryPaths()) {
         for (const QString &sub : {QStringLiteral("/plasma/kcms/kinfocenter/"), QStringLiteral("/plasma/kcms/systemsettings/"),

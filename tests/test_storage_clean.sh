@@ -213,15 +213,15 @@ setup
 old 40 "$T/info/photo.jpg.trashinfo"
 old 40 "$H/.cache/thumbnails/normal/a.png"
 mkdir -p "$H/.config"
-printf '[Window]\nTrashDays=1\n\n[StorageSense]\nTrashDays=30\nThumbnails=false\n' > "$H/.config/raye-settingsrc"
+printf '[Window]\nTrashDays=1\n\n[StorageSense]\nTrashDays=30\nThumbnails=false\n' > "$H/.config/slate-settingsrc"
 run --apply --sense >/dev/null
 check "[ ! -e \"\$T/files/photo.jpg\" ] && [ -e \"\$T/files/old folder\" ]" "sense: trash days"
 check "[ -f \"\$H/.cache/thumbnails/normal/a.png\" ]" "sense: thumbnails off but cleaned"
-printf '[StorageSense]\nTrashDays=0\nThumbnails=true\n' > "$H/.config/raye-settingsrc"
+printf '[StorageSense]\nTrashDays=0\nThumbnails=true\n' > "$H/.config/slate-settingsrc"
 run --apply --sense >/dev/null
 check "[ -e \"\$T/files/old folder\" ]" "sense: TrashDays=0 still emptied the trash"
 check "[ ! -e \"\$H/.cache/thumbnails/normal/a.png\" ] && [ -f \"\$H/.cache/thumbnails/large/b.png\" ]" "sense: old thumbnails"
-printf '[StorageSense]\nTrashDays=$(touch %s/pwned)\n' "$tmp" > "$H/.config/raye-settingsrc"
+printf '[StorageSense]\nTrashDays=$(touch %s/pwned)\n' "$tmp" > "$H/.config/slate-settingsrc"
 run --apply --sense >/dev/null
 check "[ ! -e \"\$tmp/pwned\" ]" "sense ran text from the config file"
 out=$(run --sense)
@@ -263,21 +263,21 @@ setup
 mk "$H/Downloads/old.iso" 8
 old 40 "$H/Downloads/old.iso"
 mkdir -p "$H/.config"
-printf '[StorageSense]\nTrashDays=0\nThumbnails=false\nDownloadsDays=30\n' > "$H/.config/raye-settingsrc"
+printf '[StorageSense]\nTrashDays=0\nThumbnails=false\nDownloadsDays=30\n' > "$H/.config/slate-settingsrc"
 run --apply --sense >/dev/null
 check "[ ! -e \"\$H/Downloads/old.iso\" ]" "sense: DownloadsDays"
 setup
 mk "$H/Downloads/old.iso" 8
 old 40 "$H/Downloads/old.iso"
 mkdir -p "$H/.config"
-printf '[StorageSense]\nTrashDays=0\nThumbnails=false\nDownloadsDays=0\n' > "$H/.config/raye-settingsrc"
+printf '[StorageSense]\nTrashDays=0\nThumbnails=false\nDownloadsDays=0\n' > "$H/.config/slate-settingsrc"
 run --apply --sense >/dev/null
 check "[ -f \"\$H/Downloads/old.iso\" ]" "sense: DownloadsDays=0 deleted downloads"
 # only when space is low, and only when the timer started it
 printf '#!/bin/sh\nprintf "Filesystem 1024-blocks Used Available Capacity Mounted on\\n/dev/x 1000 %%s %%s x /\\n" "$((1000 - FREE))" "$FREE"\n' > "$tmp/bin/df"
 chmod +x "$tmp/bin/df"
-printf '[StorageSense]\nTrashDays=0\nThumbnails=false\nDownloadsDays=30\nFrequency=lowspace\n' > "$H/.config/raye-settingsrc"
-export FREE=500 TRIGGER_UNIT=raye-storage-sense.timer
+printf '[StorageSense]\nTrashDays=0\nThumbnails=false\nDownloadsDays=30\nFrequency=lowspace\n' > "$H/.config/slate-settingsrc"
+export FREE=500 TRIGGER_UNIT=slate-storage-sense.timer
 run --apply --sense >/dev/null
 check "[ -f \"\$H/Downloads/old.iso\" ]" "sense ran with plenty of space"
 FREE=50

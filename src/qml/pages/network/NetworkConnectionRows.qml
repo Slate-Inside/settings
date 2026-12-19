@@ -7,7 +7,7 @@
 //   Expander { NetworkConnectionRows { network: net; uuid: "…" } }
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ColumnLayout {
     id: rows

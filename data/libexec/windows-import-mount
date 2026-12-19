@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Accounts > Files from Windows: opens a Windows volume read-only for the
 # person who asked, for as long as Settings needs it. Run through pkexec
-# (org.raye.settings.windowsimport).
+# (org.slate.settings.windowsimport).
 #
 #   windows-import-mount hold DEVICE
 #
@@ -28,7 +28,7 @@ LC_ALL=C
 export LC_ALL
 umask 022
 
-base=${RAYE_WINDOWS_IMPORT_RUN:-/run/raye-windows-import}
+base=${SLATE_WINDOWS_IMPORT_RUN:-/run/slate-windows-import}
 
 say() { printf '%s\n' "$*"; }
 refuse() { say "refused $1"; exit 2; }
@@ -60,7 +60,7 @@ case $fstype in
 esac
 findmnt -rn -S "$dev" >/dev/null 2>&1 && refuse busy
 
-# ntfs-3g.probe's exit codes (see raye-preflight in the installer)
+# ntfs-3g.probe's exit codes (see slate-preflight in the installer)
 warning=
 ntfs-3g.probe --readwrite "$dev" >/dev/null 2>&1
 case $? in

@@ -3,7 +3,7 @@
 // of typing is set.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -17,7 +17,7 @@ PageScaffold {
         objectName: "onScreenKeyboard"
         Layout.fillWidth: true
         searchId: "on-screen-keyboard"
-        iconName: "org.raye.settings-text-input"
+        iconName: "org.slate.settings-text-input"
         iconFallback: "input-keyboard-virtual"
         title: i18nc("@title", "On-screen keyboard")
         description: input.available
@@ -32,7 +32,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         searchId: "typing"
-        iconName: "org.raye.settings-typing"
+        iconName: "org.slate.settings-typing"
         iconFallback: "input-keyboard"
         title: i18nc("@title settings page", "Typing")
         description: i18nc("@info", "Keyboard layouts and typing options")
@@ -40,7 +40,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-accessibility-keyboard"
+        iconName: "org.slate.settings-accessibility-keyboard"
         iconFallback: "input-keyboard"
         title: i18nc("@title settings page", "Keyboard accessibility")
         description: i18nc("@info", "Sticky keys, filter keys")

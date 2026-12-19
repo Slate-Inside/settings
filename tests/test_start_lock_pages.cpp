@@ -111,7 +111,7 @@ class TestStartLockPages : public QObject
         view->engine()->rootContext()->setContextObject(new KLocalizedContext(view->engine()));
         view->setResizeMode(QQuickView::SizeRootObjectToView);
         view->resize(1120, 760);
-        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/") + file));
+        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/personalization/") + file));
         if (view->status() != QQuickView::Ready)
             return nullptr;
         view->show();
@@ -139,7 +139,7 @@ class TestStartLockPages : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         qputenv("XDG_CONFIG_HOME", path(QStringLiteral("config")).toUtf8());
         qputenv("XDG_CONFIG_DIRS", path(QStringLiteral("xdg")).toUtf8());
@@ -153,7 +153,7 @@ private Q_SLOTS:
         QDir().mkpath(path(QStringLiteral("config")));
         QFile::remove(path(QStringLiteral("calls")));
         QFile::remove(path(QStringLiteral("given")));
-        for (const char *name : {"rayeshellrc", "kscreenlockerrc", "raye-settingsrc", "kwinrc"})
+        for (const char *name : {"slateshellrc", "kscreenlockerrc", "slate-settingsrc", "kwinrc"})
             KSharedConfig::openConfig(QString::fromLatin1(name))->reparseConfiguration();
     }
 
@@ -163,11 +163,11 @@ private Q_SLOTS:
         StartSettings start(path(QStringLiteral("no-menu")));
         QCOMPARE(start.layout(), QStringLiteral("default"));
         start.setLayout(QStringLiteral("pins"));
-        QCOMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "Layout"), QStringLiteral("pins"));
+        QCOMPARE(readConfig(QStringLiteral("slateshellrc"), {QStringLiteral("Start")}, "Layout"), QStringLiteral("pins"));
         start.setLayout(QStringLiteral("nonsense"));
         QCOMPARE(start.layout(), QStringLiteral("pins"));
         start.setLayout(QStringLiteral("recommendations"));
-        QCOMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "Layout"), QStringLiteral("recommendations"));
+        QCOMPARE(readConfig(QStringLiteral("slateshellrc"), {QStringLiteral("Start")}, "Layout"), QStringLiteral("recommendations"));
     }
 
     void startIconSizeIsWrittenAndFollowed()
@@ -182,16 +182,16 @@ private Q_SLOTS:
         QSignalSpy changed(&start, &StartSettings::changed);
         QVERIFY(start.setProperty("iconSize", QStringLiteral("large")));
         QCOMPARE(changed.count(), 1);
-        QCOMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "IconSize"), QStringLiteral("large"));
+        QCOMPARE(readConfig(QStringLiteral("slateshellrc"), {QStringLiteral("Start")}, "IconSize"), QStringLiteral("large"));
         QVERIFY(start.setProperty("iconSize", QStringLiteral("unknown")));
         QCOMPARE(start.property("iconSize").toString(), QStringLiteral("large"));
         QVERIFY(start.setProperty("iconSize", QStringLiteral("normal")));
-        QCOMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "IconSize"), QStringLiteral("normal"));
+        QCOMPARE(readConfig(QStringLiteral("slateshellrc"), {QStringLiteral("Start")}, "IconSize"), QStringLiteral("normal"));
     }
 
     void startReadsTheWordsTheShellAccepts()
     {
-        KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
+        KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("slateshellrc"));
         config->group(QStringLiteral("Start")).writeEntry("Layout", "morePins");
         config->sync();
         StartSettings start(path(QStringLiteral("no-menu")));
@@ -208,7 +208,7 @@ private Q_SLOTS:
         start.setFolder(QStringLiteral("not-a-folder"), true);
         const QStringList want = {QStringLiteral("files"), QStringLiteral("documents"), QStringLiteral("personal")};
         QCOMPARE(start.folders(), want);
-        QCOMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "Folders"), want.join(QLatin1Char(',')));
+        QCOMPARE(readConfig(QStringLiteral("slateshellrc"), {QStringLiteral("Start")}, "Folders"), want.join(QLatin1Char(',')));
     }
 
     // these words are the ones the shell's key table accepts: a word it does
@@ -256,7 +256,7 @@ private Q_SLOTS:
         lock.setPicture(QUrl(QStringLiteral("https://example.org/a.png")));
         QCOMPARE(lock.image(), picture);
 
-        lock.useRayePicture();
+        lock.useSlatePicture();
         QCOMPARE(lock.image(), QUrl());
         QCOMPARE(readConfig(QStringLiteral("kscreenlockerrc"),
                             {QStringLiteral("Greeter"), QStringLiteral("Wallpaper"), QStringLiteral("org.kde.image"), QStringLiteral("General")},
@@ -326,7 +326,7 @@ private Q_SLOTS:
     void signInFollowsAChangeOnceItIsOn()
     {
         writeFile(QStringLiteral("pics/a.png"), "x");
-        writeFile(QStringLiteral("theme.conf.user"), "[General]\nbackground=/var/lib/raye-settings/signin/picture.png\n");
+        writeFile(QStringLiteral("theme.conf.user"), "[General]\nbackground=/var/lib/slate-settings/signin/picture.png\n");
         writeHelper(0);
         LockScreenSettings lock;
         lock.setThemeConfigPath(path(QStringLiteral("theme.conf.user")));
@@ -334,12 +334,12 @@ private Q_SLOTS:
         QVERIFY(lock.onSignIn());
         lock.setPicture(QUrl::fromLocalFile(path(QStringLiteral("pics/a.png"))));
         QTRY_VERIFY(!lock.busy());
-        lock.useRayePicture();
+        lock.useSlatePicture();
         QTRY_VERIFY(!lock.busy());
         QCOMPARE(calls(), QStringList({QStringLiteral("--set"), QStringLiteral("--clear")}));
     }
 
-    // the Raye picture is on the sign-in screen already: no password for nothing
+    // the Slate picture is on the sign-in screen already: no password for nothing
     void noPictureNoHelper()
     {
         writeHelper(0);
@@ -454,7 +454,7 @@ private Q_SLOTS:
     {
         QFETCH(QString, file);
         QFETCH(QString, page);
-        QVERIFY2(QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/pages/personalization/") + file), qPrintable(file));
+        QVERIFY2(QFile::exists(QStringLiteral(":/qt/qml/org/slate/settings/pages/personalization/") + file), qPrintable(file));
         qmlWarnings.clear();
         const auto previous = qInstallMessageHandler(collect);
         QStringList drawn;
@@ -481,7 +481,7 @@ private Q_SLOTS:
         QQuickItem *card = withProperty(view->rootObject(), "title", QStringLiteral("More pins"));
         QVERIFY(card);
         QVERIFY(QMetaObject::invokeMethod(card, "click"));
-        QTRY_COMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "Layout"), QStringLiteral("pins"));
+        QTRY_COMPARE(readConfig(QStringLiteral("slateshellrc"), {QStringLiteral("Start")}, "Layout"), QStringLiteral("pins"));
     }
 
     void clickingAFolderWritesIt()
@@ -491,7 +491,7 @@ private Q_SLOTS:
         QQuickItem *card = withProperty(view->rootObject(), "title", QStringLiteral("Documents"));
         QVERIFY(card);
         QVERIFY(QMetaObject::invokeMethod(card, "click"));
-        QTRY_COMPARE(readConfig(QStringLiteral("rayeshellrc"), {QStringLiteral("Start")}, "Folders"),
+        QTRY_COMPARE(readConfig(QStringLiteral("slateshellrc"), {QStringLiteral("Start")}, "Folders"),
                      QStringLiteral("settings,files,documents"));
     }
 

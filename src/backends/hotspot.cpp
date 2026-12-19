@@ -63,20 +63,20 @@ namespace HotspotText
 
 QString connectionId()
 {
-    return QStringLiteral("Raye hotspot");
+    return QStringLiteral("Slate hotspot");
 }
 
 QString defaultName(const QString &hostname)
 {
     QString name = i18nc("@info default hotspot name, %1 is the computer name", "%1 hotspot",
-                         hostname.isEmpty() ? QStringLiteral("Raye") : hostname);
+                         hostname.isEmpty() ? QStringLiteral("Slate") : hostname);
     // a network name is at most 32 bytes: shorten the computer's name
     QString host = hostname;
     while (name.toUtf8().size() > 32 && !host.isEmpty()) {
         host.chop(1);
         name = i18nc("@info default hotspot name, %1 is the computer name", "%1 hotspot", host);
     }
-    return name.toUtf8().size() > 32 ? QStringLiteral("Raye hotspot") : name;
+    return name.toUtf8().size() > 32 ? QStringLiteral("Slate hotspot") : name;
 }
 
 QString newPassword()
@@ -261,12 +261,12 @@ QString Hotspot::store(const QString &name, const QString &password, const QStri
         auto reply = connection->update(map);
         reply.waitForFinished();
         if (reply.isError())
-            return i18nc("@info", "Raye couldn't save the hotspot. %1", reply.error().message());
+            return i18nc("@info", "Slate couldn't save the hotspot. %1", reply.error().message());
     } else {
         auto reply = NetworkManager::addConnection(map);
         reply.waitForFinished();
         if (reply.isError())
-            return i18nc("@info", "Raye couldn't save the hotspot. %1", reply.error().message());
+            return i18nc("@info", "Slate couldn't save the hotspot. %1", reply.error().message());
     }
     m_uuid = uuid;
     m_name = name;
@@ -297,7 +297,7 @@ QString Hotspot::setActive(bool on)
         return problem;
     auto connection = hotspotConnection();
     if (!connection)
-        return i18nc("@info", "Raye couldn't save the hotspot.");
+        return i18nc("@info", "Slate couldn't save the hotspot.");
     m_busy = true;
     Q_EMIT changed();
     auto reply = NetworkManager::activateConnection(connection->path(), device->uni(), QStringLiteral("/"));

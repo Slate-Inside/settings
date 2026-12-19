@@ -3,7 +3,7 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page

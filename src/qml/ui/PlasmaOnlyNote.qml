@@ -3,7 +3,7 @@
 // nothing would listen, so the page says so instead of looking like it works.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Rectangle {
     id: note

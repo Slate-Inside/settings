@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // A card of the "For you" row under the tiles (Your device, Bluetooth
 // devices, Make it yours): a title, a "…" button whose menu hides the
-// card for good (raye-settingsrc [Home] Hidden=), and the content.
+// card for good (slate-settingsrc [Home] Hidden=), and the content.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: card

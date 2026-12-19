@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // System > Advanced > For developers: whether Windows programs print
 // their debug messages. The launcher reads debug=on|off from
-// /etc/raye/windows.conf, then ~/.config/raye/windows.conf (last line
+// /etc/slate/windows.conf, then ~/.config/slate/windows.conf (last line
 // wins, the person's file after the system's).
 #pragma once
 

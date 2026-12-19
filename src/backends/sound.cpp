@@ -39,7 +39,7 @@ Context *context()
     // our streams are named after us, so the mixer can leave them out
     static bool named = false;
     if (!named) {
-        Context::setApplicationId(QStringLiteral("org.raye.settings"));
+        Context::setApplicationId(QStringLiteral("org.slate.settings"));
         named = true;
     }
     return Context::instance();
@@ -212,7 +212,7 @@ bool isHiddenStream(const QVariantMap &properties)
     const QString id = properties.value(QStringLiteral("application.id")).toString();
     return role == QLatin1String("event") || role == QLatin1String("filter")
         || id == QLatin1String("org.kde.kmixd") || id == QLatin1String("org.PulseAudio.pavucontrol")
-        || id == QLatin1String("org.raye.settings") || id == QLatin1String("org.kde.plasma-pa");
+        || id == QLatin1String("org.slate.settings") || id == QLatin1String("org.kde.plasma-pa");
 }
 
 QString profileTitle(const QString &name, const QString &description)

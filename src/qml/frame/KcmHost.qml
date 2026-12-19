@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// A Plasma settings module shown inside a Raye page (no page of the
-// shipped layout uses one any more; a test keeps it that way): the Raye
+// A Plasma settings module shown inside a Slate page (no page of the
+// shipped layout uses one any more; a test keeps it that way): the Slate
 // breadcrumb on top, never the module's own KDE title, the module on a
 // card, and an Apply / Cancel bar that slides up when there is
 // something to save. A module made of widgets opens in its own window;
@@ -8,7 +8,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: host
@@ -121,7 +121,7 @@ Item {
         anchors.centerIn: parent
         width: Math.min(parent.width - 2 * Theme.contentPadding, 480)
         visible: host.external
-        iconName: "org.raye.settings-status-info"
+        iconName: "org.slate.settings-status-info"
         title: i18n("These settings opened in their own window")
         message: i18n("Look for the window on the taskbar.")
         Button {
@@ -134,7 +134,7 @@ Item {
         anchors.centerIn: parent
         width: Math.min(parent.width - 2 * Theme.contentPadding, 480)
         visible: host.failed
-        iconName: "org.raye.settings-status-warning"
+        iconName: "org.slate.settings-status-warning"
         title: i18n("This page can't be shown")
         message: host.modules ? host.modules.error : ""
     }

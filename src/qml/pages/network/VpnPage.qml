@@ -3,7 +3,7 @@
 // and their options, and "Allow VPN over metered networks".
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "networktext.js" as Net
 
 PageScaffold {
@@ -35,7 +35,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         searchId: "add-vpn"
-        iconName: "org.raye.settings-vpn"
+        iconName: "org.slate.settings-vpn"
         iconFallback: "network-vpn"
         title: i18nc("@label", "VPN connections")
         description: vpnList.count === 0 ? i18nc("@info", "Add a VPN from the file your VPN provider gives you")
@@ -54,7 +54,7 @@ PageScaffold {
             required property string kind
             required property string connectionState
             Layout.fillWidth: true
-            iconName: "org.raye.settings-vpn"
+            iconName: "org.slate.settings-vpn"
             iconFallback: "network-vpn"
             title: Net.title(name)
             description: connectionState === "connected" ? i18nc("@info VPN state, %1 is its kind", "Connected · %1", kind)
@@ -102,7 +102,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "vpn-metered"
-        iconName: "org.raye.settings-network-advanced"
+        iconName: "org.slate.settings-network-advanced"
         iconFallback: "network-limited"
         title: i18nc("@label", "Allow VPN over metered networks")
         checked: vpnList.overMetered
@@ -117,7 +117,7 @@ PageScaffold {
         vpns: vpnList
     }
 
-    // a .conf opened from Files (or raye-settings --import-vpn): the Add
+    // a .conf opened from Files (or slate-settings --import-vpn): the Add
     // dialog opens with that file chosen
     function takeRequest() {
         const path = VpnImportRequest.take()

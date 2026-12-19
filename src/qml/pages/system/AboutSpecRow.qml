@@ -4,7 +4,7 @@
 // them out. A value still unknown is not shown at all.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: row

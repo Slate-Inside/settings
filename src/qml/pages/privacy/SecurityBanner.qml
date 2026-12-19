@@ -5,7 +5,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: banner
@@ -55,7 +55,7 @@ Item {
             Layout.alignment: Qt.AlignVCenter
             Kirigami.Icon {
                 anchors.fill: parent
-                source: "org.raye.settings-device-security"
+                source: "org.slate.settings-device-security"
                 fallback: "security-high"
             }
             StatusGlyph {

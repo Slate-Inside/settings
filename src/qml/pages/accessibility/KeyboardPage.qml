@@ -3,7 +3,7 @@
 // the on-screen keyboard, named and grouped as Windows does.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -26,7 +26,7 @@ PageScaffold {
 
     Expander {
         id: sticky
-        iconName: "org.raye.settings-accessibility-keyboard"
+        iconName: "org.slate.settings-accessibility-keyboard"
         iconFallback: "input-keyboard"
         title: i18n("Sticky keys")
         description: i18n("Press one key at a time for keyboard shortcuts")
@@ -94,7 +94,7 @@ PageScaffold {
 
     Expander {
         id: filter
-        iconName: "org.raye.settings-accessibility-keyboard"
+        iconName: "org.slate.settings-accessibility-keyboard"
         iconFallback: "input-keyboard"
         title: i18n("Filter keys")
         description: i18n("Ignore brief or repeated keystrokes")
@@ -142,7 +142,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-accessibility-keyboard"
+        iconName: "org.slate.settings-accessibility-keyboard"
         iconFallback: "input-keyboard"
         title: i18n("Toggle keys")
         description: i18n("Play a sound whenever you press Caps lock, Num lock or Scroll lock")
@@ -152,7 +152,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-accessibility-keyboard"
+        iconName: "org.slate.settings-accessibility-keyboard"
         iconFallback: "input-keyboard-virtual"
         title: i18n("On-screen keyboard")
         description: input.available
@@ -165,7 +165,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-accessibility-keyboard"
+        iconName: "org.slate.settings-accessibility-keyboard"
         iconFallback: "input-keyboard"
         title: i18n("Underline access keys")
         description: i18n("Access keys are underlined even when you aren't holding Alt")
@@ -175,7 +175,7 @@ PageScaffold {
     }
 
     Expander {
-        iconName: "org.raye.settings-notifications"
+        iconName: "org.slate.settings-notifications"
         iconFallback: "preferences-desktop-notification"
         title: i18n("Notification preferences")
         description: i18n("What happens when a keyboard shortcut turns sticky, filter or toggle keys on")
@@ -206,7 +206,7 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-typing"
+        iconName: "org.slate.settings-typing"
         iconFallback: "input-keyboard"
         title: i18n("Typing")
         description: i18n("Keyboard layouts and key repeat")

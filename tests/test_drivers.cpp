@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update > Optional updates: what ubuntu-drivers and dpkg print,
+// Slate Update > Optional updates: what ubuntu-drivers and dpkg print,
 // read into drivers. Installing needs PackageKit and the administrator:
 // that is tried on a real system, not here.
 #include "drivers.h"
@@ -102,7 +102,7 @@ private Q_SLOTS:
         QCOMPARE(DriverUpdates::packagesOf(firmware), QStringList{QStringLiteral("intel-microcode")});
     }
 
-    // what ubuntu-drivers lists for an RTX 3060 on Raye 1.0 (resolute):
+    // what ubuntu-drivers lists for an RTX 3060 on Slate 1.0 (resolute):
     // ten NVIDIA drivers, of three branches, server builds included
     void onlyTheRecommendedBranchIsOffered()
     {
@@ -138,22 +138,22 @@ private Q_SLOTS:
                                       QStringLiteral("xserver-xorg-video-nouveau=builtin")}));
     }
 
-    void notOfferedOnTheRayeKernel()
+    void notOfferedOnTheSlateKernel()
     {
         DriverEntry e;
         e.device = QStringLiteral("NVIDIA Corporation · AD104");
         e.package = QStringLiteral("nvidia-driver-595-open");
         e.modules = QStringLiteral("linux-modules-nvidia-595-open-generic-hwe-26.04");
         e.recommended = true;
-        QCOMPARE(DriverUpdates::stateOf(DriverUpdates::offered({e}, {}, QStringLiteral("7.0.14-raye")).at(0)),
+        QCOMPARE(DriverUpdates::stateOf(DriverUpdates::offered({e}, {}, QStringLiteral("7.0.14-slate")).at(0)),
                  QStringLiteral("kernel"));
         QCOMPARE(DriverUpdates::stateOf(DriverUpdates::offered({e}, {}, QStringLiteral("7.0.0-44-generic")).at(0)),
                  QStringLiteral("installable"));
-        // with the modules Raye signed for its kernel in the repository, it installs with them
-        const DriverEntry raye = DriverUpdates::offered({e}, {}, QStringLiteral("7.0.14-44r4-raye"),
-                                                        {QStringLiteral("linux-modules-nvidia-595-open-raye")}).at(0);
-        QCOMPARE(DriverUpdates::stateOf(raye), QStringLiteral("installable"));
-        QVERIFY(DriverUpdates::packagesOf(raye).contains(QStringLiteral("linux-modules-nvidia-595-open-raye")));
+        // with the modules Slate signed for its kernel in the repository, it installs with them
+        const DriverEntry slate = DriverUpdates::offered({e}, {}, QStringLiteral("7.0.14-44r4-slate"),
+                                                        {QStringLiteral("linux-modules-nvidia-595-open-slate")}).at(0);
+        QCOMPARE(DriverUpdates::stateOf(slate), QStringLiteral("installable"));
+        QVERIFY(DriverUpdates::packagesOf(slate).contains(QStringLiteral("linux-modules-nvidia-595-open-slate")));
     }
 
     void withoutARecommendationTheNewestBranch()
@@ -192,7 +192,7 @@ private Q_SLOTS:
             "01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GK208B [GeForce GT 730] [10de:1287] (rev a1)\n");
         const QStringList gpus = DriverUpdates::parseNvidiaLspci(lspciOut);
         QCOMPARE(gpus, QStringList{QStringLiteral("NVIDIA Corporation GK208B [GeForce GT 730]")});
-        const QList<DriverEntry> shown = DriverUpdates::offered({}, {}, QStringLiteral("7.0.14-44r4-raye"), {}, gpus);
+        const QList<DriverEntry> shown = DriverUpdates::offered({}, {}, QStringLiteral("7.0.14-44r4-slate"), {}, gpus);
         QCOMPARE(shown.size(), 1);
         QCOMPARE(DriverUpdates::stateOf(shown.at(0)), QStringLiteral("legacy"));
         QVERIFY(shown.at(0).builtin);

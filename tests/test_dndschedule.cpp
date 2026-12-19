@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Do not disturb during these times: what reaches raye-settingsrc, the
+// Do not disturb during these times: what reaches slate-settingsrc, the
 // timer's drop-in and systemctl (a stand-in that writes a log).
 #include "dndschedule.h"
 
@@ -47,8 +47,8 @@ private Q_SLOTS:
         script.write("#!/bin/sh\necho \"$*\" >> " + QFile::encodeName(log) + "\n");
         script.close();
         script.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
-        const QString config = dir.filePath(QStringLiteral("raye-settingsrc"));
-        const QString dropIn = dir.filePath(QStringLiteral("units/raye-dnd-schedule.timer.d/schedule.conf"));
+        const QString config = dir.filePath(QStringLiteral("slate-settingsrc"));
+        const QString dropIn = dir.filePath(QStringLiteral("units/slate-dnd-schedule.timer.d/schedule.conf"));
 
         DndSchedule s;
         s.setSystemctl(fake);
@@ -62,9 +62,9 @@ private Q_SLOTS:
         s.setEnabled(true);
         QVERIFY(readAll(config).contains(QStringLiteral("Enabled=true")));
         QVERIFY(readAll(dropIn).contains(QStringLiteral("OnCalendar=\nOnCalendar=*-*-* 22:00:00")));
-        QTRY_VERIFY_WITH_TIMEOUT(readAll(log).contains(QStringLiteral("--user start raye-dnd-schedule.service")), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(readAll(log).contains(QStringLiteral("--user start slate-dnd-schedule.service")), 5000);
         const QString first = readAll(log);
-        QVERIFY(first.indexOf(QStringLiteral("daemon-reload")) < first.indexOf(QStringLiteral("enable --now raye-dnd-schedule.timer")));
+        QVERIFY(first.indexOf(QStringLiteral("daemon-reload")) < first.indexOf(QStringLiteral("enable --now slate-dnd-schedule.timer")));
 
         s.setStart(QStringLiteral("21:30"));
         s.setDays(QStringLiteral("weekdays"));
@@ -77,7 +77,7 @@ private Q_SLOTS:
         QVERIFY(readAll(dropIn).contains(QStringLiteral("OnCalendar=Mon..Fri *-*-* 21:30:00")));
 
         s.setEnabled(false);
-        QTRY_VERIFY_WITH_TIMEOUT(readAll(log).contains(QStringLiteral("--user disable --now raye-dnd-schedule.timer")), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(readAll(log).contains(QStringLiteral("--user disable --now slate-dnd-schedule.timer")), 5000);
 
         DndSchedule again;
         again.setConfigFile(config);

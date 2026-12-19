@@ -3,7 +3,7 @@
 // opened to try its buttons and sticks.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -17,7 +17,7 @@ PageScaffold {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s6
         visible: controllers.count === 0
-        iconName: "org.raye.settings-controllers"
+        iconName: "org.slate.settings-controllers"
         title: i18nc("@info", "No controller connected")
         message: i18nc("@info", "Plug a controller in with a cable, or pair a wireless one in Bluetooth & devices.")
         Button {
@@ -41,7 +41,7 @@ PageScaffold {
             required property string bus
 
             Layout.fillWidth: true
-            iconName: "org.raye.settings-controllers"
+            iconName: "org.slate.settings-controllers"
             iconFallback: "input-gamepad"
             title: row.name
             description: row.bus === "bluetooth" ? i18nc("@info", "Connected with Bluetooth")
@@ -120,7 +120,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-bluetooth"
+        iconName: "org.slate.settings-bluetooth"
         iconFallback: "preferences-system-bluetooth"
         title: i18nc("@title settings page", "Bluetooth & devices")
         description: i18nc("@info", "Pair a wireless controller")
@@ -128,7 +128,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-game-mode"
+        iconName: "org.slate.settings-game-mode"
         iconFallback: "applications-games"
         title: i18nc("@title settings page", "Game Mode")
         description: i18nc("@info", "Give the whole PC to the game you play")

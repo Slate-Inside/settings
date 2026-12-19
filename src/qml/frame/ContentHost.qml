@@ -5,7 +5,7 @@
 // 250 ms); going back fades (167 ms); switching category cross-fades
 // (167 ms). All of it follows the user's animation speed.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: host
@@ -21,7 +21,7 @@ Item {
 
     Accessible.role: Accessible.Pane
 
-    function prefix(file) { return "qrc:/qt/qml/org/raye/settings/" + file }
+    function prefix(file) { return "qrc:/qt/qml/org/slate/settings/" + file }
 
     function categoryName(id) {
         if (!model)

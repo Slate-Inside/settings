@@ -32,7 +32,7 @@ function wrapPanel(p) {
         get location() { return p.location; },
         set location(value) { p.location = value; },
         readConfig: function(key, fallback) {
-            if (this.currentConfigGroup[0] == "Raye" && key == "Role" && p.role)
+            if (this.currentConfigGroup[0] == "Slate" && key == "Role" && p.role)
                 return p.role;
             if (this.currentConfigGroup[0] == "General" && key == "AppletOrder")
                 return p.widgets.map(function(w) { return w.id; }).join(";");

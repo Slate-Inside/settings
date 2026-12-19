@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Personalization > the theme, Colours and Themes: Raye Night or Raye
+// Personalization > the theme, Colours and Themes: Slate Night or Slate
 // Day, the accent colour, transparency and the accent on window borders.
 //
 //  - A theme is a look-and-feel package (plasma/look-and-feel/<id>),
@@ -7,19 +7,19 @@
 //    icons, cursor, window borders. Without --resetLayout, so the taskbar
 //    and the desktop stay as the user left them. A theme writes its own
 //    accent colour: a colour the user chose is put back right after.
-//  - "Choose your mode": Dark is Raye Night, Light is Raye Day.
-//  - Accent: raye-accent (from raye-theme) writes Raye Night or Raye Day
+//  - "Choose your mode": Dark is Slate Night, Light is Slate Day.
+//  - Accent: slate-accent (from slate-theme) writes Slate Night or Slate Day
 //    again with every accent shade taken from the theme's rule, and no
 //    [General] AccentColor, which would make Plasma blend the accent
-//    over the scheme. Outside Raye's schemes it falls back to
+//    over the scheme. Outside Slate's schemes it falls back to
 //    `plasma-apply-colorscheme --accent-color`. The accent shown is
 //    AccentColor when Plasma set one, the selection colour otherwise.
 //    [General] accentColorFromWallpaper is "Automatic".
-//  - Transparency effects: kdeglobals [Raye] TransparencyEffects (Raye's
+//  - Transparency effects: kdeglobals [Slate] TransparencyEffects (Slate's
 //    own windows follow it) and the compositor's blur and contrast
 //    effects (kwinrc [Plugins]), which also makes the shell draw opaque.
-//  - Accent on title bars and window borders: the Raye window border's
-//    rayerc [Windeco] AccentBorder.
+//  - Accent on title bars and window borders: the Slate window border's
+//    slaterc [Windeco] AccentBorder.
 #pragma once
 
 #include <KConfigGroup>
@@ -33,7 +33,7 @@ class AppearanceSettings : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
-    // [{ id, name, description, preview, current, raye }], Raye's own first
+    // [{ id, name, description, preview, current, slate }], Slate's own first
     Q_PROPERTY(QVariantList themes READ themes NOTIFY changed)
     Q_PROPERTY(QString currentTheme READ currentTheme NOTIFY changed)
     // "dark" or "light"
@@ -42,11 +42,11 @@ class AppearanceSettings : public QObject
     Q_PROPERTY(bool accentFromWallpaper READ accentFromWallpaper WRITE setAccentFromWallpaper NOTIFY changed)
     Q_PROPERTY(bool transparency READ transparency WRITE setTransparency NOTIFY changed)
     Q_PROPERTY(bool accentOnBorders READ accentOnBorders WRITE setAccentOnBorders NOTIFY changed)
-    // the window borders are Raye's (the accent border is theirs)
-    Q_PROPERTY(bool rayeBorders READ rayeBorders NOTIFY changed)
+    // the window borders are Slate's (the accent border is theirs)
+    Q_PROPERTY(bool slateBorders READ slateBorders NOTIFY changed)
     // a theme is being applied
     Q_PROPERTY(bool applying READ applying NOTIFY changed)
-    // the 24 accent colours offered, Raye violet first
+    // the 24 accent colours offered, Slate grey first
     Q_PROPERTY(QVariantList swatches READ swatches CONSTANT)
 
 public:
@@ -62,7 +62,7 @@ public:
     void setTransparency(bool on);
     bool accentOnBorders() const;
     void setAccentOnBorders(bool on);
-    bool rayeBorders() const;
+    bool slateBorders() const;
     bool applying() const { return m_applying; }
     QVariantList swatches() const;
 

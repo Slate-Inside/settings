@@ -13,8 +13,8 @@
 #include <unistd.h>
 
 GameControllers::GameControllers(QObject *parent)
-    // RAYE_CONTROLLERS_PREVIEW: another devices file, to draw the page with controllers
-    : GameControllers(qEnvironmentVariable("RAYE_CONTROLLERS_PREVIEW", QStringLiteral("/proc/bus/input/devices")), parent)
+    // SLATE_CONTROLLERS_PREVIEW: another devices file, to draw the page with controllers
+    : GameControllers(qEnvironmentVariable("SLATE_CONTROLLERS_PREVIEW", QStringLiteral("/proc/bus/input/devices")), parent)
 {
     // /dev/input gains and loses a jsN node when a controller comes and goes
     m_watcher = new QFileSystemWatcher({QStringLiteral("/dev/input")}, this);

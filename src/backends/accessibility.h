@@ -5,11 +5,11 @@
 // program that reads it is told.
 //   kdeglobals [General] font, menuFont, toolBarFont, smallestReadableFont,
 //              fixed; [WM] activeFont          text size, scaled together
-//   kdeglobals [Raye] TextSize                 the size picked (100-225 %)
-//   kdeglobals [Raye] TransparencyEffects, kwinrc [Plugins] blurEnabled,
+//   kdeglobals [Slate] TextSize                 the size picked (100-225 %)
+//   kdeglobals [Slate] TransparencyEffects, kwinrc [Plugins] blurEnabled,
 //              contrastEnabled                 transparency (as Colours)
 //   kdeglobals [KDE] AnimationDurationFactor   animations (0 = off)
-//   rayeshellrc [Notifications] ToastSeconds   notifications stay this long
+//   slateshellrc [Notifications] ToastSeconds   notifications stay this long
 //   kcminputrc [Mouse] cursorTheme, cursorSize pointer
 //   kwinrc [Plugins] shakecursorEnabled, zoomEnabled, magnifierEnabled,
 //              colorblindnesscorrectionEnabled
@@ -111,7 +111,7 @@ class PointerSettings : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
-    // [{ id: "Raye", name, preview: file URL of its arrow or "" }], Raye's first
+    // [{ id: "Slate", name, preview: file URL of its arrow or "" }], Slate's first
     Q_PROPERTY(QVariantList themes READ themes NOTIFY themesChanged)
     Q_PROPERTY(QString theme READ theme WRITE setTheme NOTIFY changed)
     Q_PROPERTY(int size READ size WRITE setSize NOTIFY changed)
@@ -149,7 +149,7 @@ public:
     Q_INVOKABLE void reload();
 
     // the cursor themes in the icon folders (a "cursors" folder each),
-    // Raye's first, then by name; the user's own copy wins
+    // Slate's first, then by name; the user's own copy wins
     static QList<Theme> findThemes();
 
 Q_SIGNALS:
@@ -266,7 +266,7 @@ class AccessSettings : public QObject
     // a shortcut that turns a setting on asks first, and beeps
     Q_PROPERTY(bool gestureConfirmation READ gestureConfirmation WRITE setGestureConfirmation NOTIFY changed)
     Q_PROPERTY(bool gestureBeep READ gestureBeep WRITE setGestureBeep NOTIFY changed)
-    // rayerc [Style] MnemonicsMode: always, not only while Alt is held
+    // slaterc [Style] MnemonicsMode: always, not only while Alt is held
     Q_PROPERTY(bool underlineAccessKeys READ underlineAccessKeys WRITE setUnderlineAccessKeys NOTIFY changed)
     // filter keys = slow keys and/or bounce keys
     Q_PROPERTY(bool filterKeys READ filterKeys WRITE setFilterKeys NOTIFY changed)

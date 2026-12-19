@@ -20,7 +20,7 @@
 #include <unistd.h>
 
 namespace {
-constexpr char helper[] = "/usr/libexec/raye-encryption";
+constexpr char helper[] = "/usr/libexec/slate-encryption";
 constexpr qsizetype maxPassword = 512;
 constexpr int pkexecDismissed = 126;
 constexpr int refusedCode = 2;
@@ -302,7 +302,7 @@ QString DiskEncryption::saveRecoveryKey(const QUrl &file)
     const int fd = ::open(QFile::encodeName(path).constData(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC | O_NOFOLLOW, 0600);
     if (fd < 0)
         return QStringLiteral("failed");
-    QByteArray text = "Raye Linux disk recovery key\n\n" + m_recoveryKey.toLatin1() + "\n";
+    QByteArray text = "SlateOS disk recovery key\n\n" + m_recoveryKey.toLatin1() + "\n";
     const bool ok = writeAll(fd, text.constData(), text.size());
     wipe(text);
     return (::close(fd) == 0 && ok) ? QString() : QStringLiteral("failed");
@@ -318,10 +318,10 @@ bool DiskEncryption::printRecoveryKey()
     if (m_recoveryKey.isEmpty() || !canPrint())
         return false;
     QProcess lp;
-    lp.start(QStringLiteral("lp"), {QStringLiteral("-t"), QStringLiteral("Raye recovery key"), QStringLiteral("-")});
+    lp.start(QStringLiteral("lp"), {QStringLiteral("-t"), QStringLiteral("Slate recovery key"), QStringLiteral("-")});
     if (!lp.waitForStarted(3000))
         return false;
-    QByteArray text = "Raye Linux disk recovery key\n\n" + m_recoveryKey.toLatin1() + "\n";
+    QByteArray text = "SlateOS disk recovery key\n\n" + m_recoveryKey.toLatin1() + "\n";
     lp.write(text);
     wipe(text);
     lp.closeWriteChannel();

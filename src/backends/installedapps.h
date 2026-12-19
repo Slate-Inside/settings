@@ -6,13 +6,13 @@
 //  - System apps: the .desktop entries of the system's packages; the
 //    package is asked to dpkg-query (version, installed size), the
 //    install date is the time dpkg wrote its file list. A package the
-//    Raye metapackages depend on cannot be uninstalled from here (that
+//    Slate metapackages depend on cannot be uninstalled from here (that
 //    would take the desktop with it), as Windows greys out Uninstall
 //    for its own parts.
-//  - Windows programs: `raye-windows list --json`.
+//  - Windows programs: `slate-windows list --json`.
 // Uninstalling is not done here: Store and system apps go through
-// `raye-store --uninstall <ref or id>`, Windows programs through
-// `raye-windows uninstall <space> <key>`. Both print JSON lines
+// `slate-store --uninstall <ref or id>`, Windows programs through
+// `slate-windows uninstall <space> <key>`. Both print JSON lines
 // ({"state": "removing|done|failed", "percent": n, "message": ".."}).
 // The list is read in a thread: dpkg and Flatpak take a moment.
 #pragma once
@@ -44,7 +44,7 @@ struct InstalledApp {
     QString package;     // the system package
     QString space;       // Windows program space and key
     QString key;
-    QString profile;     // Windows programs: "optimized" (a profile Raye checked) or "default"
+    QString profile;     // Windows programs: "optimized" (a profile Slate checked) or "default"
 };
 
 class InstalledApps : public QAbstractListModel
@@ -115,9 +115,9 @@ public:
     // a Depends: field -> the package names in it (every alternative)
     static QStringList parseDepends(const QString &depends);
     static QStringList parseAptCacheDepends(const QString &output);
-    // `raye-windows list --json`
+    // `slate-windows list --json`
     static QList<InstalledApp> parseWindowsList(const QByteArray &json);
-    // `raye-windows-profile` JSON ({space: {"optimized": bool}}) onto the list
+    // `slate-windows-profile` JSON ({space: {"optimized": bool}}) onto the list
     static void applyWindowsProfiles(QList<InstalledApp> &apps, const QByteArray &json);
     // the .desktop entries of these folders that a package owns
     // (`owners`: path -> package), one row each

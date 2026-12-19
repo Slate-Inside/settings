@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// What the Raye Update page shows for each state of the state file, the
+// What the Slate Update page shows for each state of the state file, the
 // download progress, and the history sorted by kind
 // (src/qml/pages/update/updatetext.js).
 #include <QFile>
@@ -59,7 +59,7 @@ private Q_SLOTS:
             if (!icon.contains(QStringLiteral("RotationAnimator")))
                 continue;
             ++turning;
-            QVERIFY2(icon.contains(QStringLiteral("source: \"org.raye.settings-status-updating\"")), qPrintable(icon.left(400)));
+            QVERIFY2(icon.contains(QStringLiteral("source: \"org.slate.settings-status-updating\"")), qPrintable(icon.left(400)));
             QVERIFY2(!icon.contains(QStringLiteral("status-ok")) && !icon.contains(QStringLiteral("status-warning")),
                      qPrintable(icon.left(400)));
         }
@@ -207,21 +207,21 @@ private Q_SLOTS:
     {
         QTest::addColumn<QString>("status");
         QTest::addColumn<QString>("notice");
-        const QString raye = QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: [{uri: '%1', problem: 'missing'}]}");
+        const QString slate = QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: [{uri: '%1', problem: 'missing'}]}");
         QTest::newRow("all read") << QStringLiteral("{phase: 'idle', checkedEverything: true, brokenSources: []}") << QString();
         QTest::newRow("old file") << QStringLiteral("{phase: 'idle'}") << QString();
-        QTest::newRow("Raye mirror list") << raye.arg(QStringLiteral("mirror+file:/etc/apt/mirrors/raye.list")) << QStringLiteral("raye");
-        QTest::newRow("Raye host") << raye.arg(QStringLiteral("https://dl.rayelinux.com/apt/")) << QStringLiteral("raye");
-        QTest::newRow("Raye second host") << raye.arg(QStringLiteral("https://raye-linux.github.io/packages/")) << QStringLiteral("raye");
+        QTest::newRow("Slate mirror list") << slate.arg(QStringLiteral("mirror+file:/etc/apt/mirrors/slate.list")) << QStringLiteral("slate");
+        QTest::newRow("Slate host") << slate.arg(QStringLiteral("https://dl.slateos.invalid/apt/")) << QStringLiteral("slate");
+        QTest::newRow("Slate second host") << slate.arg(QStringLiteral("https://slate-inside.github.io/packages/")) << QStringLiteral("slate");
         QTest::newRow("another source") << QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: [{uri: 'https://example.org/x', problem: 'offline'}]}") << QStringLiteral("offline");
-        QTest::newRow("a name that only looks like Raye") << QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: [{uri: 'https://rayepics.example/x', problem: 'invalid'}]}") << QStringLiteral("invalid");
+        QTest::newRow("a name that only looks like Slate") << QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: [{uri: 'https://slatepics.example/x', problem: 'invalid'}]}") << QStringLiteral("invalid");
         QTest::newRow("a word we do not know") << QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: [{uri: 'https://example.org/x', problem: 'strange'}]}") << QStringLiteral("unknown");
         QTest::newRow("the flag alone") << QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: []}") << QStringLiteral("unknown");
-        QTest::newRow("Raye second of two") << QStringLiteral("{phase: 'idle', brokenSources: [{uri: 'https://example.org/x', problem: 'offline'}, {uri: 'mirror+file:/etc/apt/mirrors/raye.list', problem: 'missing'}]}") << QStringLiteral("raye");
+        QTest::newRow("Slate second of two") << QStringLiteral("{phase: 'idle', brokenSources: [{uri: 'https://example.org/x', problem: 'offline'}, {uri: 'mirror+file:/etc/apt/mirrors/slate.list', problem: 'missing'}]}") << QStringLiteral("slate");
         // a check is running: what it found last time is about to be replaced
-        QTest::newRow("while checking") << QString(raye.arg(QStringLiteral("https://dl.rayelinux.com/apt/"))).replace(QStringLiteral("'idle'"), QStringLiteral("'checking'")) << QString();
+        QTest::newRow("while checking") << QString(slate.arg(QStringLiteral("https://dl.slateos.invalid/apt/"))).replace(QStringLiteral("'idle'"), QStringLiteral("'checking'")) << QString();
         // the whole check failed: the error says it, in its own words
-        QTest::newRow("error") << QString(raye.arg(QStringLiteral("https://dl.rayelinux.com/apt/"))).replace(QStringLiteral("'idle'"), QStringLiteral("'error'")) << QString();
+        QTest::newRow("error") << QString(slate.arg(QStringLiteral("https://dl.slateos.invalid/apt/"))).replace(QStringLiteral("'idle'"), QStringLiteral("'error'")) << QString();
     }
 
     void theSourceThatWasNotRead()
@@ -309,9 +309,9 @@ private Q_SLOTS:
     {
         m_js.evaluate(QStringLiteral(
             "var mem = remember({}, [{name: 'firefox', restart: false, state: 'installing'},"
-            "                        {name: 'raye-settings', origin: 'Raye:0.5', restart: false, state: 'queued'},"
+            "                        {name: 'slate-settings', origin: 'Slate:0.5', restart: false, state: 'queued'},"
             "                        {name: 'libc6', restart: true}], 1000)"));
-        QCOMPARE(m_js.evaluate(QStringLiteral("Object.keys(mem).sort().join(',')")).toString(), QStringLiteral("firefox,raye-settings"));
+        QCOMPARE(m_js.evaluate(QStringLiteral("Object.keys(mem).sort().join(',')")).toString(), QStringLiteral("firefox,slate-settings"));
         // a row seen before keeps its first time; only a new one makes a new object
         QVERIFY(m_js.evaluate(QStringLiteral("remember(mem, [{name: 'firefox', state: 'installed'}], 2000) === mem")).toBool());
         m_js.evaluate(QStringLiteral("var mem2 = remember(mem, [{name: 'firefox', state: 'installed'}, {name: 'vlc', state: 'queued'}], 2000)"));
@@ -322,10 +322,10 @@ private Q_SLOTS:
         // the run ended: firefox left pending, libc6 waits for the restart
         m_js.evaluate(QStringLiteral(
             "var rows = shownRows({pending: [{name: 'libc6', restart: true}],"
-            "                      lastInstall: {time: 1500, packages: ['firefox', 'raye-settings']}}, mem2)"));
-        QCOMPARE(m_js.evaluate(QStringLiteral("rows.map(r => r.name).join(',')")).toString(), QStringLiteral("firefox,raye-settings,libc6"));
+            "                      lastInstall: {time: 1500, packages: ['firefox', 'slate-settings']}}, mem2)"));
+        QCOMPARE(m_js.evaluate(QStringLiteral("rows.map(r => r.name).join(',')")).toString(), QStringLiteral("firefox,slate-settings,libc6"));
         QCOMPARE(m_js.evaluate(QStringLiteral("rows[0].state")).toString(), QStringLiteral("installed"));
-        QCOMPARE(m_js.evaluate(QStringLiteral("rows[1].origin")).toString(), QStringLiteral("Raye:0.5"));
+        QCOMPARE(m_js.evaluate(QStringLiteral("rows[1].origin")).toString(), QStringLiteral("Slate:0.5"));
         // an install from before the page saw the rows says nothing about them
         QCOMPARE(m_js.evaluate(QStringLiteral(
             "shownRows({pending: [], lastInstall: {time: 500, packages: ['firefox']}}, mem2).length")).toInt(), 0);
@@ -335,22 +335,22 @@ private Q_SLOTS:
         QCOMPARE(m_js.evaluate(QStringLiteral("shownRows(null, {}).length")).toInt(), 0);
     }
 
-    // 74d: Raye's own packages go together, under a release number when raye-system is in the set
-    void rayeGroup()
+    // 74d: Slate's own packages go together, under a release number when slate-system is in the set
+    void slateGroup()
     {
         m_js.evaluate(QStringLiteral(
             "var g = groupRows([{name: 'firefox', origin: 'mozilla:mozilla'},"
-            "                   {name: 'raye-system', origin: 'Raye:0.5/resolute', to: '1:0.5.17~beta1-2'},"
-            "                   {name: 'raye-shell', origin: 'Raye:0.5/resolute', to: '0.5.9'},"
+            "                   {name: 'slate-system', origin: 'Slate:0.5/resolute', to: '1:0.5.17~beta1-2'},"
+            "                   {name: 'slate-shell', origin: 'Slate:0.5/resolute', to: '0.5.9'},"
             "                   {name: 'libc6', origin: 'Ubuntu:26.04/resolute-security'},"
-            "                   {name: 'rayetool', origin: 'Rayed:x'},"
+            "                   {name: 'slatetool', origin: 'Slated:x'},"
             "                   {name: 'nothing'}])"));
-        QCOMPARE(m_js.evaluate(QStringLiteral("g.raye.map(r => r.name).join(',')")).toString(), QStringLiteral("raye-system,raye-shell"));
-        QCOMPARE(m_js.evaluate(QStringLiteral("g.other.map(r => r.name).join(',')")).toString(), QStringLiteral("firefox,libc6,rayetool,nothing"));
-        QCOMPARE(call(QStringLiteral("rayeRelease"), QStringLiteral("g.raye")).toString(), QStringLiteral("0.5.17"));
-        QCOMPARE(call(QStringLiteral("rayeRelease"), QStringLiteral("[{name: 'raye-shell', origin: 'Raye', to: '0.5.9'}]")).toString(), QString());
-        QCOMPARE(call(QStringLiteral("rayeRelease"), QStringLiteral("[{name: 'raye-system', origin: 'Raye', to: '0.6'}]")).toString(), QStringLiteral("0.6"));
-        QCOMPARE(call(QStringLiteral("rayeRelease"), QStringLiteral("[]")).toString(), QString());
+        QCOMPARE(m_js.evaluate(QStringLiteral("g.slate.map(r => r.name).join(',')")).toString(), QStringLiteral("slate-system,slate-shell"));
+        QCOMPARE(m_js.evaluate(QStringLiteral("g.other.map(r => r.name).join(',')")).toString(), QStringLiteral("firefox,libc6,slatetool,nothing"));
+        QCOMPARE(call(QStringLiteral("slateRelease"), QStringLiteral("g.slate")).toString(), QStringLiteral("0.5.17"));
+        QCOMPARE(call(QStringLiteral("slateRelease"), QStringLiteral("[{name: 'slate-shell', origin: 'Slate', to: '0.5.9'}]")).toString(), QString());
+        QCOMPARE(call(QStringLiteral("slateRelease"), QStringLiteral("[{name: 'slate-system', origin: 'Slate', to: '0.6'}]")).toString(), QStringLiteral("0.6"));
+        QCOMPARE(call(QStringLiteral("slateRelease"), QStringLiteral("[]")).toString(), QString());
     }
 
     void groupProgress()
@@ -403,10 +403,10 @@ private Q_SLOTS:
         QVERIFY(allowed("'dev', true, ['developer']"));
         QVERIFY(allowed("'beta', true, ['developer']"));
         QVERIFY(!allowed("'nightly', true, ['developer']"));
-        QVERIFY(allowed("'dev', true, ['raye-team']"));
-        QVERIFY(allowed("'beta', true, ['raye-team']"));
-        QVERIFY(!allowed("'dev', false, ['raye-team']"));
-        // RayeAccount.badges is a QStringList: QML hands it over as a list
+        QVERIFY(allowed("'dev', true, ['slate-team']"));
+        QVERIFY(allowed("'beta', true, ['slate-team']"));
+        QVERIFY(!allowed("'dev', false, ['slate-team']"));
+        // SlateAccount.badges is a QStringList: QML hands it over as a list
         // that is not a JS Array (seen in VM 130: a beta tester stayed locked)
         QVERIFY(allowed("'beta', true, {length: 1, 0: 'beta-tester', indexOf: undefined}"));
         QCOMPARE(lock("'public-beta', false, []"), QString());

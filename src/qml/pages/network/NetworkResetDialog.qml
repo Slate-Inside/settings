@@ -2,7 +2,7 @@
 // "Network reset": what it does before it does it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

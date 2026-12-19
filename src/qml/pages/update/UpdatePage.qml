@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update: what updating is doing now, with the one button that
+// Slate Update: what updating is doing now, with the one button that
 // moves it on (check, restart, resume), the updates waiting with their
 // download progress, then pause, history and advanced options.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 import "updatetext.js" as U
 
 PageScaffold {
     id: page
 
-    crumbs: [{ text: i18nc("@title settings page", "Raye Update") }]
+    crumbs: [{ text: i18nc("@title settings page", "Slate Update") }]
 
     readonly property var status: typeof updates !== "undefined" ? updates : null
     property real now: Date.now()
@@ -67,8 +67,8 @@ PageScaffold {
     readonly property var rows: { page.seen; return U.shownRows(page.status, page.seen) }
     readonly property var groups: U.groupRows(rows)
     readonly property int firmwareCount: status ? status.firmware.length : 0
-    // the rest of the list, with Raye's own packages in a group of their own
-    readonly property var otherRows: groups.raye.length > 0 ? groups.other : rows
+    // the rest of the list, with Slate's own packages in a group of their own
+    readonly property var otherRows: groups.slate.length > 0 ? groups.other : rows
     readonly property bool showList: rows.length + firmwareCount > 0 && state_ !== "paused"
     readonly property string listState: state_ === "downloading" ? i18nc("@info", "Downloading")
                                       : state_ === "installing" || state_ === "restarting" ? i18nc("@info", "Installing")
@@ -97,7 +97,7 @@ PageScaffold {
         case "no-space": return i18nc("@info", "There isn't enough free space to update. Free up some space and try again.")
         case "broken": return i18nc("@info", "Some updates can't be installed together. We'll try again later.")
         case "install-failed": return i18nc("@info", "Updates couldn't be installed. Your PC was not changed.")
-        case "interrupted": return i18nc("@info", "An earlier update was interrupted. Raye Update is repairing it.")
+        case "interrupted": return i18nc("@info", "An earlier update was interrupted. Slate Update is repairing it.")
         case "repair-failed": return page.status.errorDetail && page.status.errorDetail.indexOf(" ") < 0
                               ? i18nc("@info %1 is a package name", "An earlier update was interrupted and %1 couldn't be repaired yet. We'll try again.", page.status.errorDetail)
                               : i18nc("@info", "An earlier update was interrupted and couldn't be repaired yet. We'll try again.")
@@ -136,7 +136,7 @@ PageScaffold {
     }
 
     // "45% (41 MB of 87 MB) · 4 MB/s · about 3 minutes left"; the speed and
-    // the time only when raye-update knows them
+    // the time only when slate-update knows them
     function downloadText() {
         if (page.progress < 0)
             return page.lastChecked()
@@ -198,12 +198,12 @@ PageScaffold {
                     objectName: "heroStatusIcon"
                     anchors.fill: parent
                     visible: page.state_ !== "checking"
-                    source: page.state_ === "restart" || page.state_ === "armed" || page.state_ === "restarting" ? "org.raye.settings-status-restart"
-                          : page.busy ? "org.raye.settings-status-updating"
-                          : page.state_ === "error" || page.state_ === "incomplete" ? "org.raye.settings-status-warning"
-                          : page.state_ === "paused" || page.state_ === "waiting" ? "org.raye.settings-status-info"
-                          : ["never", "available", "install"].indexOf(page.state_) >= 0 ? "org.raye.settings-raye-update"
-                          : "org.raye.settings-status-ok"
+                    source: page.state_ === "restart" || page.state_ === "armed" || page.state_ === "restarting" ? "org.slate.settings-status-restart"
+                          : page.busy ? "org.slate.settings-status-updating"
+                          : page.state_ === "error" || page.state_ === "incomplete" ? "org.slate.settings-status-warning"
+                          : page.state_ === "paused" || page.state_ === "waiting" ? "org.slate.settings-status-info"
+                          : ["never", "available", "install"].indexOf(page.state_) >= 0 ? "org.slate.settings-slate-update"
+                          : "org.slate.settings-status-ok"
                     fallback: "update-none"
                 }
 
@@ -213,7 +213,7 @@ PageScaffold {
                     objectName: "heroSpinner"
                     anchors.fill: parent
                     visible: page.state_ === "checking"
-                    source: "org.raye.settings-status-updating"
+                    source: "org.slate.settings-status-updating"
                     fallback: "update-none"
                     RotationAnimator on rotation {
                         running: page.state_ === "checking" && !Theme.animationsOff
@@ -357,23 +357,23 @@ PageScaffold {
     }
 
     // --- what is waiting ------------------------------------------------------
-    // Raye's own packages, folded: one release, not a long technical list
+    // Slate's own packages, folded: one release, not a long technical list
     Expander {
-        id: rayeGroup
-        objectName: "rayeUpdates"
-        visible: page.showList && page.groups.raye.length > 0
-        iconName: "org.raye.settings-raye-update"
+        id: slateGroup
+        objectName: "slateUpdates"
+        visible: page.showList && page.groups.slate.length > 0
+        iconName: "org.slate.settings-slate-update"
         iconFallback: "system-software-update"
-        title: i18nc("@title %1 number of updates", "Raye updates (%1)", page.groups.raye.length)
-        description: page.groupDescription(page.groups.raye)
+        title: i18nc("@title %1 number of updates", "Slate updates (%1)", page.groups.slate.length)
+        description: page.groupDescription(page.groups.slate)
 
         Repeater {
-            model: page.groups.raye.slice(0, 60)
+            model: page.groups.slate.slice(0, 60)
             delegate: UpdateRow {}
         }
         ExpanderRow {
-            visible: page.groups.raye.length > 60
-            title: i18nc("@info", "And %1 more", page.groups.raye.length - 60)
+            visible: page.groups.slate.length > 60
+            title: i18nc("@info", "And %1 more", page.groups.slate.length - 60)
         }
     }
 
@@ -381,10 +381,10 @@ PageScaffold {
         objectName: "otherUpdates"
         visible: page.showList && page.otherRows.length + page.firmwareCount > 0
         expanded: page.otherRows.length + page.firmwareCount <= 8
-        iconName: "org.raye.settings-raye-update"
+        iconName: "org.slate.settings-slate-update"
         iconFallback: "system-software-update"
         title: {
-            if (rayeGroup.visible)
+            if (slateGroup.visible)
                 return i18nc("@title", "Other updates")
             const n = page.rows.length + page.firmwareCount
             // the size, while it waits to download (the status above says
@@ -393,7 +393,7 @@ PageScaffold {
                 return i18ncp("@title %2 a size", "One update · %2", "%1 updates · %2", n, page.sizeText(page.status.totalBytes))
             return i18ncp("@title", "One update", "%1 updates", n)
         }
-        description: rayeGroup.visible ? page.groupDescription(page.otherRows) : page.groupDescription(page.rows)
+        description: slateGroup.visible ? page.groupDescription(page.otherRows) : page.groupDescription(page.rows)
 
         Repeater {
             model: page.status ? page.status.firmware : []
@@ -422,8 +422,8 @@ PageScaffold {
         const p = U.groupProgress(list)
         if (page.state_ === "installing" && p.total > 0)
             return i18ncp("@info %1 and %2 numbers of updates", "%1 of %2 done", "%1 of %2 done", p.done, p.total)
-        if (list === page.groups.raye && U.rayeRelease(list) !== "")
-            return i18nc("@info %1 a Raye version, %2 what the updates do now", "Raye %1 · %2", U.rayeRelease(list), page.listState)
+        if (list === page.groups.slate && U.slateRelease(list) !== "")
+            return i18nc("@info %1 a Slate version, %2 what the updates do now", "Slate %1 · %2", U.slateRelease(list), page.listState)
         return page.listState
     }
 
@@ -513,7 +513,7 @@ PageScaffold {
     ComboCard {
         id: pauseCard
         searchId: "pause"
-        iconName: "org.raye.settings-status-info"
+        iconName: "org.slate.settings-status-info"
         iconFallback: "media-playback-pause"
         title: i18nc("@title", "Pause updates")
         description: page.state_ === "paused"
@@ -528,16 +528,16 @@ PageScaffold {
 
     NavCard {
         searchId: "update-optional"
-        iconName: "org.raye.settings-drivers"
+        iconName: "org.slate.settings-drivers"
         iconFallback: "preferences-system-hardware"
         title: i18nc("@title settings page", "Optional updates")
-        description: i18nc("@info", "Drivers for your hardware, Raye kernel")
+        description: i18nc("@info", "Drivers for your hardware, Slate kernel")
         target: "update/drivers"
     }
 
     NavCard {
         searchId: "update-history"
-        iconName: "org.raye.settings-update-history"
+        iconName: "org.slate.settings-update-history"
         iconFallback: "view-history"
         title: i18nc("@title settings page", "Update history")
         target: "update/history"
@@ -545,7 +545,7 @@ PageScaffold {
 
     NavCard {
         searchId: "update-advanced"
-        iconName: "org.raye.settings-update-advanced"
+        iconName: "org.slate.settings-update-advanced"
         iconFallback: "preferences-other"
         title: i18nc("@title settings page", "Advanced options")
         description: i18nc("@info", "Active hours, restarts")
@@ -554,9 +554,9 @@ PageScaffold {
 
     NavCard {
         searchId: "update-insider"
-        iconName: "org.raye.settings-update"
+        iconName: "org.slate.settings-update"
         iconFallback: "system-software-update"
-        title: i18nc("@title settings page", "Raye Insider")
+        title: i18nc("@title settings page", "Slate Insider")
         description: page.status && page.status.channel !== "stable"
                      ? (page.status.channel === "public-beta" ? i18nc("@info", "You're on Public Beta")
                         : page.status.channel === "beta" ? i18nc("@info", "You're on Beta")
@@ -571,7 +571,7 @@ PageScaffold {
         id: restartDialog
         title: i18nc("@title:window", "Restart now?")
         text: page.status && (page.status.state === "ready" || page.updateCount > 0)
-              ? i18n("Save your work first. Raye installs the updates while it restarts.")
+              ? i18n("Save your work first. Slate installs the updates while it restarts.")
               : i18n("Save your work first. Your PC restarts to finish installing updates.")
         primaryText: i18nc("@action:button", "Restart now")
         closeText: i18nc("@action:button", "Not now")

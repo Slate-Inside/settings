@@ -5,7 +5,7 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -17,8 +17,8 @@ PageScaffold {
     // the pictures of the system, and the Pictures folder
     BackgroundSettings { id: background }
 
-    readonly property bool rayePicture: lock.image.toString() === ""
-    readonly property url rayeWallpaper: background.wallpapers.length > 0 ? background.wallpapers[0].preview : ""
+    readonly property bool slatePicture: lock.image.toString() === ""
+    readonly property url slateWallpaper: background.wallpapers.length > 0 ? background.wallpapers[0].preview : ""
 
     // recent pictures first, then the pictures of the system
     readonly property var tiles: {
@@ -55,7 +55,7 @@ PageScaffold {
         Accessible.name: i18nc("@info", "Lock screen preview")
         Image {
             anchors.fill: parent
-            source: page.rayePicture ? page.rayeWallpaper : lock.image
+            source: page.slatePicture ? page.slateWallpaper : lock.image
             sourceSize: Qt.size(640, 400)
             fillMode: Image.PreserveAspectCrop
             asynchronous: true
@@ -69,14 +69,14 @@ PageScaffold {
                 font.family: Theme.body.family
                 font.pixelSize: 40
                 font.weight: Font.DemiBold
-                color: "#f1f0f4"
+                color: "#f0f1f1"
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: lock.showDate
                 text: new Date().toLocaleDateString(Qt.locale(), Locale.LongFormat)
                 font: Theme.caption
-                color: "#f1f0f4"
+                color: "#f0f1f1"
             }
         }
     }
@@ -84,15 +84,15 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         searchId: "lock-picture"
-        iconName: "org.raye.settings-lock-screen"
+        iconName: "org.slate.settings-lock-screen"
         iconFallback: "system-lock-screen"
         title: i18nc("@title", "Personalize your lock screen")
-        description: page.rayePicture ? i18nc("@info", "The Raye picture") : i18nc("@info", "Your picture")
+        description: page.slatePicture ? i18nc("@info", "The Slate picture") : i18nc("@info", "Your picture")
         Button {
             anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-            visible: !page.rayePicture
-            text: i18nc("@action:button", "Use the Raye picture")
-            onClicked: lock.useRayePicture()
+            visible: !page.slatePicture
+            text: i18nc("@action:button", "Use the Slate picture")
+            onClicked: lock.useSlatePicture()
         }
         Button {
             anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -123,13 +123,13 @@ PageScaffold {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s3
         searchId: "sign-in-picture"
-        iconName: "org.raye.settings-lock-screen"
+        iconName: "org.slate.settings-lock-screen"
         iconFallback: "system-lock-screen"
         title: i18nc("@title", "Show the lock screen picture on the sign-in screen")
-        description: page.rayePicture ? i18nc("@info", "The sign-in screen shows the Raye picture already")
+        description: page.slatePicture ? i18nc("@info", "The sign-in screen shows the Slate picture already")
                                       : i18nc("@info", "Anyone who can see this PC can see the picture. Needs root access.")
-        enabled: !page.rayePicture && !lock.busy
-        checked: lock.onSignIn || page.rayePicture
+        enabled: !page.slatePicture && !lock.busy
+        checked: lock.onSignIn || page.slatePicture
         onCheckedChanged: if (enabled && checked !== lock.onSignIn) lock.setOnSignIn(checked)
     }
 
@@ -137,7 +137,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "lock-clock"
-        iconName: "org.raye.settings-lock-screen"
+        iconName: "org.slate.settings-lock-screen"
         iconFallback: "clock"
         title: i18nc("@title", "Show the clock")
         checked: lock.showClock
@@ -146,7 +146,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "lock-date"
-        iconName: "org.raye.settings-lock-screen"
+        iconName: "org.slate.settings-lock-screen"
         iconFallback: "view-calendar"
         title: i18nc("@title", "Show the date")
         checked: lock.showDate
@@ -155,7 +155,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "lock-media"
-        iconName: "org.raye.settings-lock-screen"
+        iconName: "org.slate.settings-lock-screen"
         iconFallback: "multimedia-player"
         title: i18nc("@title", "Show the media card")
         checked: lock.showMediaControls
@@ -166,7 +166,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         searchId: "screen-timeout"
-        iconName: "org.raye.settings-power"
+        iconName: "org.slate.settings-power"
         iconFallback: "battery"
         title: i18nc("@title", "Screen timeout")
         description: i18nc("@info", "The screen locks when it turns off")
@@ -174,7 +174,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-background"
+        iconName: "org.slate.settings-background"
         iconFallback: "preferences-desktop-wallpaper"
         title: i18nc("@title settings page", "Background")
         target: "personalization/background"
@@ -199,7 +199,7 @@ PageScaffold {
         target: lock
         function onSignInFailed(reason) {
             // the switch goes back to what is true
-            onSignIn.checked = Qt.binding(() => lock.onSignIn || page.rayePicture)
+            onSignIn.checked = Qt.binding(() => lock.onSignIn || page.slatePicture)
             if (reason === "cancelled")
                 return
             signInError.text = reason === "picture"

@@ -121,7 +121,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         QStandardPaths::setTestModeEnabled(true);
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         m_thread.start();
     }
 
@@ -282,7 +282,7 @@ private Q_SLOTS:
 
     void hiddenCards()
     {
-        KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"))->deleteGroup(QStringLiteral("Home"));
+        KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"))->deleteGroup(QStringLiteral("Home"));
         FrameSettings frame;
         QVERIFY(frame.hiddenCards().isEmpty());
         QSignalSpy spy(&frame, &FrameSettings::hiddenCardsChanged);
@@ -291,9 +291,9 @@ private Q_SLOTS:
         frame.hideCard(QStringLiteral("bluetooth-devices"));
         QCOMPARE(spy.count(), 2);
         QCOMPARE(frame.hiddenCards(), (QStringList{QStringLiteral("your-device"), QStringLiteral("bluetooth-devices")}));
-        // written where the spec says: raye-settingsrc [Home] Hidden=
+        // written where the spec says: slate-settingsrc [Home] Hidden=
         KSharedConfig::Ptr fresh = KSharedConfig::openConfig(
-            QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/raye-settingsrc"),
+            QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/slate-settingsrc"),
             KConfig::SimpleConfig);
         QCOMPARE(fresh->group(QStringLiteral("Home")).readEntry(QStringLiteral("Hidden"), QStringList()).size(), 2);
         frame.showAllCards();
@@ -303,18 +303,18 @@ private Q_SLOTS:
     void looks()
     {
         QTemporaryDir root;
-        for (const char *id : {"org.raye.night.desktop", "org.raye.day.desktop"})
+        for (const char *id : {"org.slate.night.desktop", "org.slate.day.desktop"})
             QVERIFY(QDir().mkpath(root.filePath(QStringLiteral("usr/share/plasma/look-and-feel/%1/contents/previews").arg(QLatin1String(id)))));
-        QFile preview(root.filePath(QStringLiteral("usr/share/plasma/look-and-feel/org.raye.day.desktop/contents/previews/preview.png")));
+        QFile preview(root.filePath(QStringLiteral("usr/share/plasma/look-and-feel/org.slate.day.desktop/contents/previews/preview.png")));
         QVERIFY(preview.open(QIODevice::WriteOnly));
         preview.close();
         KSharedConfig::Ptr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
-        globals->group(QStringLiteral("KDE")).writeEntry(QStringLiteral("LookAndFeelPackage"), QStringLiteral("org.raye.day.desktop"));
+        globals->group(QStringLiteral("KDE")).writeEntry(QStringLiteral("LookAndFeelPackage"), QStringLiteral("org.slate.day.desktop"));
         globals->sync();
         FrameSettings frame(root.path());
         const QVariantList looks = frame.looks();
         QCOMPARE(looks.size(), 2);
-        QCOMPARE(looks.at(0).toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Raye Night"));
+        QCOMPARE(looks.at(0).toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Slate Night"));
         QVERIFY(!looks.at(0).toMap().value(QStringLiteral("current")).toBool());
         QVERIFY(looks.at(1).toMap().value(QStringLiteral("current")).toBool());
         QVERIFY(looks.at(0).toMap().value(QStringLiteral("preview")).toUrl().isEmpty());

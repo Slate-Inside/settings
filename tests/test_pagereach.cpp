@@ -222,7 +222,7 @@ private Q_SLOTS:
         QQuickView view(&engine, nullptr);
         view.setResizeMode(QQuickView::SizeRootObjectToView);
         view.resize(1120, 760);
-        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + component));
+        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + component));
         QCOMPARE(view.status(), QQuickView::Ready);
         view.show();
         QVERIFY(QTest::qWaitForWindowExposed(&view));
@@ -309,13 +309,13 @@ private Q_SLOTS:
             for (const Page &page : category.pages)
                 if (page.type == QLatin1String("qml") && !page.component.isEmpty()
                     && QFile::exists(QStringLiteral(SOURCE_DIR "/src/qml/") + page.component)
-                    && page.requirement != QLatin1String("raye-account"))
+                    && page.requirement != QLatin1String("slate-account"))
                     QTest::newRow(qPrintable(page.id)) << page.component;
     }
 
-    // The three pages behind "requires": "raye-account" import
-    // org.raye.account, a QML module of the account repository. Nothing
-    // builds that repository -- iso/tools/raye_tests_suites.py says so in
+    // The three pages behind "requires": "slate-account" import
+    // org.slate.account, a QML module of the account repository. Nothing
+    // builds that repository -- iso/tools/slate_tests_suites.py says so in
     // ACCOUNT_NO_BUILD -- so the module is installed nowhere and those
     // pages cannot load in any build of Settings. They are left out of
     // pageFilesLoad above by that declared requirement, never by reading
@@ -332,11 +332,11 @@ private Q_SLOTS:
             for (const Page &page : category.pages)
                 if (page.type == QLatin1String("qml") && !page.component.isEmpty()
                     && QFile::exists(QStringLiteral(SOURCE_DIR "/src/qml/") + page.component)
-                    && page.requirement == QLatin1String("raye-account"))
+                    && page.requirement == QLatin1String("slate-account"))
                     left << page.id;
         std::sort(left.begin(), left.end());
-        QCOMPARE(left, QStringList({QStringLiteral("accounts/raye-account"),
-                                    QStringLiteral("accounts/raye-backup"),
+        QCOMPARE(left, QStringList({QStringLiteral("accounts/slate-account"),
+                                    QStringLiteral("accounts/slate-backup"),
                                     QStringLiteral("accounts/your-devices")}));
     }
     void pageFilesLoad()
@@ -345,7 +345,7 @@ private Q_SLOTS:
         QQmlEngine engine;
         engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
         QQuickView view(&engine, nullptr);
-        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + component));
+        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + component));
         QCOMPARE(view.status(), QQuickView::Ready);
     }
 };

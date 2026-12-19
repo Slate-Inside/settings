@@ -5,7 +5,7 @@
 // when the system needs it).
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -19,7 +19,7 @@ PageScaffold {
     DateTimeSettings {
         id: clock
         onDone: (ok, error) => {
-            page.problem = ok || error === "denied" ? "" : i18n("Raye couldn't change the time settings. Try again.")
+            page.problem = ok || error === "denied" ? "" : i18n("Slate couldn't change the time settings. Try again.")
         }
     }
 
@@ -71,7 +71,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-date-time"
+        iconName: "org.slate.settings-date-time"
         iconFallback: "preferences-system-time"
         title: i18n("Set time automatically")
         description: clock.canAutomaticTime || !clock.available
@@ -85,7 +85,7 @@ PageScaffold {
 
     Card {
         id: zoneCard
-        iconName: "org.raye.settings-time"
+        iconName: "org.slate.settings-time"
         iconFallback: "preferences-system-time"
         title: i18n("Time zone")
         searchId: "time-zone"
@@ -108,7 +108,7 @@ PageScaffold {
     }
 
     ButtonCard {
-        iconName: "org.raye.settings-date-time"
+        iconName: "org.slate.settings-date-time"
         iconFallback: "view-calendar"
         title: i18n("Set the date and time manually")
         description: clock.automaticTime ? i18n("Turn off \"Set time automatically\" to change it") : ""
@@ -127,7 +127,7 @@ PageScaffold {
     SectionHeader { text: i18n("Additional settings") }
 
     Card {
-        iconName: "org.raye.settings-date-time"
+        iconName: "org.slate.settings-date-time"
         iconFallback: "view-refresh"
         title: i18n("Sync now")
         description: clock.lastSyncText !== ""
@@ -145,7 +145,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         iconFallback: "view-calendar-day"
         title: i18n("Show the date in the system tray")
         searchId: "show-date"
@@ -155,7 +155,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         iconFallback: "chronometer"
         title: i18n("Show seconds in the system tray clock")
         description: i18n("Uses a little more power")
@@ -166,7 +166,7 @@ PageScaffold {
     }
 
     ComboCard {
-        iconName: "org.raye.settings-date-time"
+        iconName: "org.slate.settings-date-time"
         iconFallback: "chronometer"
         title: i18n("Time format")
         description: i18n("How the clock shows hours")
@@ -182,7 +182,7 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-language"
+        iconName: "org.slate.settings-language"
         iconFallback: "preferences-desktop-locale"
         title: i18n("Language & region")
         description: i18n("Display language, date and number formats")

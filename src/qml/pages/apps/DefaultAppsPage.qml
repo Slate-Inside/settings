@@ -5,7 +5,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -153,7 +153,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-installed-apps"
+        iconName: "org.slate.settings-installed-apps"
         iconFallback: "applications-other"
         title: i18nc("@title settings page", "Installed apps")
         description: i18nc("@info", "See, repair and remove apps")

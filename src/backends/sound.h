@@ -33,7 +33,7 @@ namespace SoundText
 {
 // The volume the server calls 100 % (PA_VOLUME_NORM).
 constexpr qint64 normalVolume = 65536;
-// Raye lets the slider go to 100 %, as Windows does.
+// Slate lets the slider go to 100 %, as Windows does.
 int percentOf(qint64 volume);
 qint64 volumeOf(int percent);
 

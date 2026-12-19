@@ -15,10 +15,10 @@
 // from now. Turning do not disturb off anywhere clears Until, so the
 // master switch comes back on by itself.
 //
-// A focus session writes its end to rayeshellrc [Focus] Until (ISO
+// A focus session writes its end to slateshellrc [Focus] Until (ISO
 // time), where the taskbar clock reads it to show the timer, and turns
 // do not disturb on until the same time when the user wants that.
-// The choices of the Focus page live in raye-settingsrc [Focus].
+// The choices of the Focus page live in slate-settingsrc [Focus].
 #pragma once
 
 #include <KConfigWatcher>
@@ -125,8 +125,8 @@ private:
     void scheduleExpiry();
 
     KSharedConfigPtr m_notify;   // plasmanotifyrc
-    KSharedConfigPtr m_shell;    // rayeshellrc
-    KSharedConfigPtr m_own;      // raye-settingsrc
+    KSharedConfigPtr m_shell;    // slateshellrc
+    KSharedConfigPtr m_own;      // slate-settingsrc
     QList<KConfigWatcher::Ptr> m_watchers;
     QTimer *m_expiry = nullptr;
     QVariantList m_apps;

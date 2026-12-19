@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The launch screen: who is signed in with the Raye account and Raye
+// The launch screen: who is signed in with the Slate account and Slate
 // Update cards beside it, the "Find a setting" pill, the twelve tiles,
 // and the "For you" cards. Typing anywhere on it lands in the search.
 // The content is at most 1200 px wide, centred.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 FocusScope {
     id: home
@@ -26,7 +26,7 @@ FocusScope {
     function focusSearch(text) { search.startTyping(text) }
 
     function scrollToAnchor(anchor) {
-        const target = anchor === "raye-account" ? accountCard
+        const target = anchor === "slate-account" ? accountCard
                      : anchor === "update" ? updateCard
                      : anchor === "your-device" || anchor === "make-it-yours" || anchor === "bluetooth-devices"
                        ? findCard(forYou, anchor) : null
@@ -118,7 +118,7 @@ FocusScope {
                     columns: home.width >= 680 ? 2 : 1
                     columnSpacing: Theme.s4
                     rowSpacing: Theme.s4
-                    RayeAccountCard {
+                    SlateAccountCard {
                         id: accountCard
                         Layout.fillHeight: true
                         Layout.fillWidth: !hero.wide
@@ -188,7 +188,7 @@ FocusScope {
         title: i18nc("@title:window", "Restart now?")
         text: typeof updates !== "undefined" && updates.state !== "ready"
               ? i18n("Save your work first. Your PC restarts to finish installing updates.")
-              : i18n("Save your work first. Raye installs the updates while it restarts.")
+              : i18n("Save your work first. Slate installs the updates while it restarts.")
         primaryText: i18nc("@action:button", "Restart now")
         closeText: i18nc("@action:button", "Not now")
         onAccepted: if (typeof updates !== "undefined") updates.restartAndInstall()

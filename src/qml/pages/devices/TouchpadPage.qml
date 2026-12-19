@@ -4,7 +4,7 @@
 // taken away, so the page looks the same on every laptop.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -39,7 +39,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "touchpad"
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18nc("@title", "Touchpad")
         enabled: page.hasTouchpad
@@ -49,7 +49,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "keep-on-with-mouse"
-        iconName: "org.raye.settings-mouse"
+        iconName: "org.slate.settings-mouse"
         iconFallback: "input-mouse"
         title: i18nc("@title", "Leave touchpad on when a mouse is connected")
         enabled: page.can("supportsDisableEventsOnExternalMouse")
@@ -59,7 +59,7 @@ PageScaffold {
 
     SliderCard {
         searchId: "cursor-speed"
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "input-touchpad"
         title: i18nc("@title", "Cursor speed")
         enabled: page.can("supportsPointerAcceleration")
@@ -73,7 +73,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "disable-while-typing"
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18nc("@title", "Turn the touchpad off while I type")
         enabled: page.can("supportsDisableWhileTyping")
@@ -85,7 +85,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "tap-to-click"
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18nc("@title", "Tap with a single finger to click")
         enabled: page.revision >= 0 && page.read("tapFingerCount", 0) > 0
@@ -95,7 +95,7 @@ PageScaffold {
 
     ComboCard {
         searchId: "two-finger-tap"
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18nc("@title", "Tap with two fingers to")
         enabled: page.can("supportsLmrTapButtonMap")
@@ -106,7 +106,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "tap-and-drag"
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18nc("@title", "Tap twice and drag to select several items")
         enabled: page.read("tapFingerCount", 0) > 0
@@ -116,7 +116,7 @@ PageScaffold {
 
     ToggleCard {
         searchId: "corner-right-click"
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18nc("@title", "Press the lower right corner of the touchpad to right-click")
         description: checked ? "" : i18nc("@info", "Click with two fingers to right-click")
@@ -133,7 +133,7 @@ PageScaffold {
 
     ComboCard {
         searchId: "scroll-method"
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18nc("@title", "Scroll with")
         enabled: page.can("supportsScrollTwoFinger") && page.can("supportsScrollEdge")
@@ -147,7 +147,7 @@ PageScaffold {
 
     ComboCard {
         searchId: "scroll-direction"
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18nc("@title", "Scrolling direction")
         enabled: page.can("supportsNaturalScroll")

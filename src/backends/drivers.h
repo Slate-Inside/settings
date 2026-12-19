@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update > Optional updates: the drivers ubuntu-drivers knows for
+// Slate Update > Optional updates: the drivers ubuntu-drivers knows for
 // the devices of this PC, which one it recommends and which one is in.
 // Installing and removing go through PackageKit, which asks for the
 // administrator password itself.
 //
 // A driver whose kernel modules would have to be built on the machine
 // is shown but not offered: with Secure Boot it needs a key enrolment
-// screen, the same rule raye-drivers follows at the first start.
+// screen, the same rule slate-drivers follows at the first start.
 //
 // For an NVIDIA card only the branch ubuntu-drivers recommends is shown,
 // in its two kinds (open and NVIDIA's own kernel module): the older and
@@ -39,9 +39,9 @@ struct DriverEntry {
     bool installed = false;
     // another NVIDIA driver is installed: remove it before this one
     bool otherInstalled = false;
-    // an NVIDIA driver while the Raye kernel runs and the repository has no
-    // modules Raye signed for it (Ubuntu's only load on Ubuntu's kernel)
-    bool rayeKernel = false;
+    // an NVIDIA driver while the Slate kernel runs and the repository has no
+    // modules Slate signed for it (Ubuntu's only load on Ubuntu's kernel)
+    bool slateKernel = false;
     // older NVIDIA GPU (e.g. Fermi/Kepler GT 440, GT 730) whose proprietary
     // driver is no longer supported on modern kernels/Wayland: stays on nouveau
     bool legacyNvidia = false;
@@ -96,12 +96,12 @@ public:
     static QStringList parseInstalled(const QString &output);
     static QString stateOf(const DriverEntry &entry);
     // what to ask PackageKit for: the driver and its modules (and, for
-    // NVIDIA, its Control Panel and PRIME, as raye-drivers installs them)
+    // NVIDIA, its Control Panel and PRIME, as slate-drivers installs them)
     static QStringList packagesOf(const DriverEntry &entry);
     // the entries the page shows, from all ubuntu-drivers lists and the
     // installed names and the running kernel's release; sets
-    // otherInstalled and rayeKernel
-    // available: the linux-modules-nvidia-*-raye packages apt knows
+    // otherInstalled and slateKernel
+    // available: the linux-modules-nvidia-*-slate packages apt knows
     static QList<DriverEntry> offered(const QList<DriverEntry> &all, const QStringList &installed,
                                       const QString &kernel = QString(), const QStringList &available = {},
                                       const QStringList &nvidiaGpus = {});

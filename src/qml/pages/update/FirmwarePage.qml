@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update › Firmware updates: the parts of the PC that fwupd can
+// Slate Update › Firmware updates: the parts of the PC that fwupd can
 // update, the version each runs, and the newer one when there is one.
-// Raye Update downloads the cabinet with the other updates and installs
+// Slate Update downloads the cabinet with the other updates and installs
 // it at the next start-up, so the button here either asks it to look
 // and download, or restarts into the install.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 import "updatetext.js" as U
 
 PageScaffold {
     id: page
 
-    crumbs: [{ text: i18nc("@title settings page", "Raye Update"), target: "update" },
+    crumbs: [{ text: i18nc("@title settings page", "Slate Update"), target: "update" },
              { text: i18nc("@title settings page", "Firmware updates") }]
 
     readonly property var status: typeof updates !== "undefined" ? updates : null
@@ -21,12 +21,12 @@ PageScaffold {
     // when fwupd still offers it (the dbx it could not read back)
     readonly property var withUpdate: firmware.devices.filter(d => d.to !== "" && !U.firmwareCurrent(d.version, d.to))
     readonly property var upToDate: firmware.devices.filter(d => d.to === "" || U.firmwareCurrent(d.version, d.to))
-    // what Raye Update downloaded and fwupd will only install on mains power
+    // what Slate Update downloaded and fwupd will only install on mains power
     readonly property bool wantsCharger: status !== null && status.firmware.some(f => f.needsPower)
 
     FirmwareDevices { id: firmware }
 
-    // when Raye Update has fetched something new, read the devices again
+    // when Slate Update has fetched something new, read the devices again
     Connections {
         target: page.status
         function onChanged() {
@@ -61,7 +61,7 @@ PageScaffold {
         open: page.status !== null && page.status.errorCode === "firmware-failed"
         severity: "error"
         title: i18nc("@info", "A firmware update couldn't be installed")
-        message: i18nc("@info", "Your PC still runs the version it had. Raye Update tries again later.")
+        message: i18nc("@info", "Your PC still runs the version it had. Slate Update tries again later.")
     }
 
     InfoBar {
@@ -71,16 +71,16 @@ PageScaffold {
         closable: false
         severity: "informational"
         title: page.wantsCharger ? i18nc("@info", "Plug in the charger") : i18nc("@info", "Your PC restarts to install firmware")
-        message: i18nc("@info", "Keep it plugged in and don't turn it off while it updates. If your drive is encrypted, Raye gets it ready first, so it still unlocks on its own afterwards.")
+        message: i18nc("@info", "Keep it plugged in and don't turn it off while it updates. If your drive is encrypted, Slate gets it ready first, so it still unlocks on its own afterwards.")
     }
 
     EmptyState {
         visible: !firmware.supported || (!firmware.checking && firmware.devices.length === 0)
         Layout.topMargin: Theme.s6
-        iconName: "org.raye.settings-firmware"
+        iconName: "org.slate.settings-firmware"
         title: i18nc("@info", "No firmware to update")
         message: firmware.supported
-                 ? i18nc("@info", "None of the parts of this PC get firmware updates from Raye.")
+                 ? i18nc("@info", "None of the parts of this PC get firmware updates from Slate.")
                  : i18nc("@info", "The firmware update service isn't installed.")
     }
 
@@ -104,7 +104,7 @@ PageScaffold {
             required property var modelData
             readonly property string step: U.firmwareAction(page.status, modelData.deviceId, Date.now())
             Layout.fillWidth: true
-            iconName: "org.raye.settings-firmware"
+            iconName: "org.slate.settings-firmware"
             iconFallback: "cpu"
             title: modelData.name
             description: {
@@ -162,7 +162,7 @@ PageScaffold {
         delegate: Card {
             required property var modelData
             Layout.fillWidth: true
-            iconName: "org.raye.settings-firmware"
+            iconName: "org.slate.settings-firmware"
             iconFallback: "cpu"
             title: modelData.name
             description: modelData.vendor
@@ -178,7 +178,7 @@ PageScaffold {
     ContentDialog {
         id: restartDialog
         title: i18nc("@title:window", "Restart now?")
-        text: i18n("Save your work first. Raye installs the firmware while it restarts, which can take a few minutes. Keep your PC plugged in.")
+        text: i18n("Save your work first. Slate installs the firmware while it restarts, which can take a few minutes. Keep your PC plugged in.")
         primaryText: i18nc("@action:button", "Restart now")
         closeText: i18nc("@action:button", "Not now")
         onAccepted: page.status.restartAndInstall()

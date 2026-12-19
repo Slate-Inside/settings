@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // One troubleshooter at work: each check with its state as it runs, the
-// fixes Raye proposes (and whether they need an administrator), then
+// fixes Slate proposes (and whether they need an administrator), then
 // what was fixed and what to try for the rest. Nothing is changed before
 // "Fix problems" is pressed; closing the dialog stops what is running.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog
@@ -42,7 +42,7 @@ ContentDialog {
     function headline() {
         switch (runner.state) {
         case "checking": return i18n("Looking for problems…")
-        case "found": return i18np("Raye found a problem it can fix.", "Raye found problems it can fix.", runner.remedies.length)
+        case "found": return i18np("Slate found a problem it can fix.", "Slate found problems it can fix.", runner.remedies.length)
         case "fixing": return i18n("Fixing problems…")
         case "verifying": return i18n("Checking again…")
         case "done": case "failed": return runner.resultTitle
@@ -177,7 +177,7 @@ ContentDialog {
 
         Text {
             Layout.fillWidth: true
-            text: i18n("Raye will:")
+            text: i18n("Slate will:")
             font: Theme.body
             color: Theme.text
             horizontalAlignment: Text.AlignLeft

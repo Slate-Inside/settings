@@ -33,9 +33,9 @@ namespace {
 constexpr qint64 largestFile = 64 * 1024;
 const QString pluginDir = QStringLiteral("/usr/lib/NetworkManager/VPN");
 
-KConfigGroup rayeGroup()
+KConfigGroup slateGroup()
 {
-    return KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"))->group(QStringLiteral("Network"));
+    return KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"))->group(QStringLiteral("Network"));
 }
 
 bool isKey(const QString &text)
@@ -138,7 +138,7 @@ void openKde(const QString &uuid)
 {
     QProcess process;
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-    env.insert(QStringLiteral("RAYE_SETTINGS_KCMSHELL"), QStringLiteral("pass-through"));
+    env.insert(QStringLiteral("SLATE_SETTINGS_KCMSHELL"), QStringLiteral("pass-through"));
     process.setProcessEnvironment(env);
     process.setProgram(QStringLiteral("kcmshell6"));
     QStringList arguments{QStringLiteral("kcm_networkmanagement")};
@@ -372,7 +372,7 @@ QString interfaceName(const QString &name)
     result = result.left(15);
     while (result.endsWith(QLatin1Char('-')))
         result.chop(1);
-    return result.isEmpty() ? QStringLiteral("wg-raye") : result;
+    return result.isEmpty() ? QStringLiteral("wg-slate") : result;
 }
 
 QString uuidFromImport(const QString &output)
@@ -431,8 +431,8 @@ void VpnConnections::reload()
     QHash<QString, QString> states;
     const auto actives = NetworkManager::activeConnections();
     for (const auto &active : actives) {
-        if (!active->property("rayeWatched").toBool()) {
-            active->setProperty("rayeWatched", true);
+        if (!active->property("slateWatched").toBool()) {
+            active->setProperty("slateWatched", true);
             connect(active.data(), &NetworkManager::ActiveConnection::stateChanged, this, &VpnConnections::scheduleReload);
         }
         const auto state = active->state();
@@ -505,14 +505,14 @@ QHash<int, QByteArray> VpnConnections::roleNames() const
 
 bool VpnConnections::overMetered() const
 {
-    return rayeGroup().readEntry("VpnOverMetered", true);
+    return slateGroup().readEntry("VpnOverMetered", true);
 }
 
 void VpnConnections::setOverMetered(bool allow)
 {
     if (allow == overMetered())
         return;
-    KConfigGroup group = rayeGroup();
+    KConfigGroup group = slateGroup();
     group.writeEntry("VpnOverMetered", allow);
     group.sync();
     Q_EMIT overMeteredChanged();
@@ -582,7 +582,7 @@ void VpnConnections::importFile(const QString &provider, const QString &file, co
     }
     const QFileInfo info(url.toLocalFile());
     if (!info.exists() || !info.isFile() || !info.isReadable()) {
-        Q_EMIT importFinished(false, i18nc("@info", "Raye can't read this file."));
+        Q_EMIT importFinished(false, i18nc("@info", "Slate can't read this file."));
         return;
     }
     if (info.size() > largestFile) {
@@ -594,7 +594,7 @@ void VpnConnections::importFile(const QString &provider, const QString &file, co
     if (provider == QLatin1String("wireguard")) {
         QFile f(info.filePath());
         if (!f.open(QIODevice::ReadOnly)) {
-            Q_EMIT importFinished(false, i18nc("@info", "Raye can't read this file."));
+            Q_EMIT importFinished(false, i18nc("@info", "Slate can't read this file."));
             return;
         }
         NMVariantMapMap settings;
@@ -612,7 +612,7 @@ void VpnConnections::importFile(const QString &provider, const QString &file, co
             call->deleteLater();
             m_importName.clear();
             if (call->isError())
-                finishImport(false, i18nc("@info", "Raye couldn't save this VPN. %1", call->error().message()));
+                finishImport(false, i18nc("@info", "Slate couldn't save this VPN. %1", call->error().message()));
             else
                 finishImport(true, QString());
         });
@@ -635,7 +635,7 @@ void VpnConnections::importFile(const QString &provider, const QString &file, co
     const QString copy = folder->filePath(safe + QLatin1Char('.') + info.suffix());
     if (!folder->isValid() || !QFile::copy(info.filePath(), copy)) {
         m_importDir.reset();
-        Q_EMIT importFinished(false, i18nc("@info", "Raye can't read this file."));
+        Q_EMIT importFinished(false, i18nc("@info", "Slate can't read this file."));
         return;
     }
     m_import = new QProcess(this);

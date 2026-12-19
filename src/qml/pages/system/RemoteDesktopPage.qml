@@ -5,7 +5,7 @@
 // own window).
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -43,7 +43,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-remote-desktop"
+        iconName: "org.slate.settings-remote-desktop"
         iconFallback: "krdc"
         title: i18n("Remote Desktop")
         description: remote.installed && !remote.hasUsers && !remote.running
@@ -56,7 +56,7 @@ PageScaffold {
     }
 
     ButtonCard {
-        iconName: "org.raye.settings-other-users"
+        iconName: "org.slate.settings-other-users"
         iconFallback: "system-users"
         title: i18n("Who can connect")
         description: remote.hasUsers ? i18n("Change the accounts and passwords other devices use to sign in to this PC")
@@ -69,7 +69,7 @@ PageScaffold {
     }
 
     InfoCard {
-        iconName: "org.raye.settings-network"
+        iconName: "org.slate.settings-network"
         iconFallback: "network-wired"
         title: i18n("PC address")
         description: i18n("Type this in Remote Desktop Connection on the other device")

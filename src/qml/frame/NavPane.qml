@@ -9,7 +9,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 FocusScope {
     id: pane
@@ -100,7 +100,7 @@ FocusScope {
             // Home, then the categories of the layout
             readonly property var entries: {
                 const list = [{ id: "home", name: i18nc("@title the launch screen of Settings", "Home"),
-                                icon: "org.raye.settings-home", fallback: "go-home" }]
+                                icon: "org.slate.settings-home", fallback: "go-home" }]
                 if (pane.model) {
                     for (let i = 0; i < pane.model.rowCount(); ++i) {
                         const index = pane.model.index(i, 0)

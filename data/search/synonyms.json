@@ -39,7 +39,7 @@
     "targets": [
         {"id": "personalization/desktop", "terms": ["desktop", "change desktop", "switch desktop", "kde", "kde plasma", "plasma", "hyprland", "tiling", "tiling window manager", "window manager", "session", "desktop session", "sign-in session", "wayland session", "bureau", "changer de bureau", "passer à un autre bureau", "kde", "kde plasma", "plasma", "hyprland", "mosaïque", "gestionnaire de fenêtres en mosaïque", "gestionnaire de fenêtres", "session", "session de bureau", "session de connexion", "session wayland"]},
         {"id": "personalization/colors", "terms": ["dark", "dark mode", "dark theme", "light mode", "light theme", "night mode", "mode sombre", "thème sombre", "mode clair", "thème clair", "accent colour", "accent color", "couleur d'accentuation"]},
-        {"id": "personalization/themes", "terms": ["raye night", "raye day", "raye nuit", "raye jour", "look", "icons", "icônes", "cursor theme"]},
+        {"id": "personalization/themes", "terms": ["slate night", "slate day", "slate nuit", "slate jour", "look", "icons", "icônes", "cursor theme"]},
         {"id": "home", "terms": ["control panel", "panneau de configuration", "settings home"]},
         {"id": "system/recovery#restart-windows", "terms": ["restart windows", "restart to windows", "boot windows", "start windows", "dual boot", "redémarrer windows", "redémarrer sous windows", "démarrer windows", "double démarrage"]},
         {"id": "system/recovery", "terms": ["reset", "reset this pc", "reinstall", "repair", "rollback", "go back", "restore", "snapshot", "snapshots", "réinitialiser", "réinstaller", "réparer", "restaurer", "revenir en arrière", "advanced startup", "démarrage avancé", "uefi", "bios", "firmware settings"]},
@@ -84,7 +84,7 @@
         {"id": "gaming/windows-programs", "terms": [".exe", "exe", "windows apps", "windows app", "applications windows", "programmes windows", "run windows programs"]},
         {"id": "gaming/game-mode", "terms": ["game mode", "gaming performance", "performances en jeu", "fps"]},
         {"id": "gaming/controllers", "terms": ["gamepad", "joystick", "xbox controller", "playstation controller", "manette"]},
-        {"id": "update/raye-update", "terms": ["check for updates", "rechercher des mises à jour", "software update", "windows update"]},
+        {"id": "update/slate-update", "terms": ["check for updates", "rechercher des mises à jour", "software update", "windows update"]},
         {"id": "update/drivers", "terms": ["nvidia", "amd driver", "graphics driver", "pilote graphique", "optional updates"]},
         {"id": "update/firmware", "terms": ["bios update", "uefi update", "fwupd", "mise à jour du bios"]},
         {"id": "update/advanced", "terms": ["pause updates", "suspendre les mises à jour", "active hours", "heures d'activité", "kernel", "noyau"]}

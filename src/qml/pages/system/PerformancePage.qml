@@ -4,7 +4,7 @@
 // applies at once and stays after a restart.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -20,14 +20,14 @@ PageScaffold {
     ComboCard {
         objectName: "visualEffectsMode"
         Layout.fillWidth: true
-        iconName: "org.raye.settings-performance"
+        iconName: "org.slate.settings-performance"
         iconFallback: "speedometer"
         title: i18nc("@label:listbox", "Visual effects")
-        description: i18nc("@info", "Choose how Raye balances looks and speed on this PC")
+        description: i18nc("@info", "Choose how Slate balances looks and speed on this PC")
         searchId: "visual-effects-mode"
         textRole: "text"
         valueRole: "value"
-        model: [{ text: i18nc("@item:inlistbox visual effects", "Let Raye choose what's best for this PC"), value: "auto" },
+        model: [{ text: i18nc("@item:inlistbox visual effects", "Let Slate choose what's best for this PC"), value: "auto" },
                 { text: i18nc("@item:inlistbox visual effects", "Adjust for best appearance"), value: "appearance" },
                 { text: i18nc("@item:inlistbox visual effects", "Adjust for best performance"), value: "performance" },
                 { text: i18nc("@item:inlistbox visual effects", "Custom"), value: "custom" }]
@@ -111,7 +111,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-colors"
+        iconName: "org.slate.settings-colors"
         iconFallback: "preferences-desktop-color"
         title: i18nc("@title settings page", "Colors")
         description: i18nc("@info", "Light or dark mode, accent color")
@@ -119,7 +119,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-power"
+        iconName: "org.slate.settings-power"
         iconFallback: "battery"
         title: i18nc("@title settings page", "Power & battery")
         description: i18nc("@info", "Sleep, battery usage, power mode")
@@ -127,7 +127,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-game-mode"
+        iconName: "org.slate.settings-game-mode"
         iconFallback: "applications-games"
         title: i18nc("@title settings page", "Game Mode")
         description: i18nc("@info", "Performance while you play")

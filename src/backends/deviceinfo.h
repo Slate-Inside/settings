@@ -2,7 +2,7 @@
 // What this PC is, for System, About and the launch screen: model and
 // chassis (DMI), processor (/proc/cpuinfo), memory (/proc/meminfo),
 // graphics (PCI ids under /sys), disks (/sys/block), pen and touch
-// (/proc/bus/input/devices), the Raye version (os-release) and the
+// (/proc/bus/input/devices), the Slate version (os-release) and the
 // date it was installed. Nothing here needs root.
 //
 // The files are read once, in a thread, when the object is made; the
@@ -37,18 +37,18 @@ class DeviceInfo : public QObject
     Q_PROPERTY(QStringList graphics READ graphics NOTIFY changed)
     // ["477 GB SSD Samsung SSD 980"], internal disks only
     Q_PROPERTY(QStringList disks READ disks NOTIFY changed)
-    // the disk Raye is on, in bytes
+    // the disk Slate is on, in bytes
     Q_PROPERTY(qint64 storageTotal READ storageTotal NOTIFY changed)
     Q_PROPERTY(qint64 storageFree READ storageFree NOTIFY changed)
     Q_PROPERTY(QString systemType READ systemType NOTIFY changed)
     Q_PROPERTY(QString penAndTouch READ penAndTouch NOTIFY changed)
     // the machine id, written the way Windows writes a device id
     Q_PROPERTY(QString deviceId READ deviceId NOTIFY changed)
-    // os-release: "Raye Linux", "0.5 Beta Alpenglow"
+    // os-release: "SlateOS", "0.5 Beta Alpenglow"
     Q_PROPERTY(QString edition READ edition NOTIFY changed)
     Q_PROPERTY(QString version READ version NOTIFY changed)
     Q_PROPERTY(QDateTime installedOn READ installedOn NOTIFY changed)
-    // "raye" when the Raye kernel runs, "standard" otherwise
+    // "slate" when the Slate kernel runs, "standard" otherwise
     Q_PROPERTY(QString kernelKind READ kernelKind NOTIFY changed)
     Q_PROPERTY(QString kernelRelease READ kernelRelease NOTIFY changed)
 
@@ -108,7 +108,7 @@ public:
     // The device specifications as text, the way Copy puts them on the
     // clipboard ("Processor\tAMD Ryzen 7 ...").
     Q_INVOKABLE QString specificationsText(const QString &deviceName) const;
-    Q_INVOKABLE QString rayeSpecificationsText() const;
+    Q_INVOKABLE QString slateSpecificationsText() const;
     Q_INVOKABLE void copyToClipboard(const QString &text) const;
     // Hardware details: is this module of the system information tool
     // installed, and open it in a window of its own. Only the modules of

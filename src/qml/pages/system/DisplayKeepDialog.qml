@@ -3,7 +3,7 @@
 // screen goes back by itself. Esc and "Revert" go back at once.
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

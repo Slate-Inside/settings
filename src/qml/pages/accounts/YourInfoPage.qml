@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Accounts > Your info: your picture and your name. Both show on the
 // sign-in screen and at the top of Settings as soon as they change.
-// Signed in to a Raye account, they are the account's (every PC gets
-// them); on a local account, this is where you switch to a Raye account.
+// Signed in to a Slate account, they are the account's (every PC gets
+// them); on a local account, this is where you switch to a Slate account.
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -23,11 +23,11 @@ PageScaffold {
         onDone: CurrentUser.reload()
     }
 
-    readonly property var raye: AccountIdentity.signedIn ? AccountIdentity.raye : null
+    readonly property var slate: AccountIdentity.signedIn ? AccountIdentity.slate : null
 
     function setPicture(url) {
-        if (raye)
-            raye.uploadPicture(url)
+        if (slate)
+            slate.uploadPicture(url)
         else
             users.setMyPicture(url)
     }
@@ -48,16 +48,16 @@ PageScaffold {
         iconName: "folder-pictures"
         iconFallback: "folder-pictures"
         title: i18nc("@title", "Choose a file")
-        description: page.raye ? i18nc("@info", "Your other PCs get it too") : i18nc("@info", "A photo from this PC")
+        description: page.slate ? i18nc("@info", "Your other PCs get it too") : i18nc("@info", "A photo from this PC")
         buttonText: i18nc("@action:button", "Browse files")
         enabled: !users.busy
         onButtonClicked: pictureDialog.open()
     }
 
     Card {
-        searchId: "raye-pictures"
+        searchId: "slate-pictures"
         visible: users.avatars.length > 0
-        iconName: "org.raye.settings-your-info"
+        iconName: "org.slate.settings-your-info"
         iconFallback: "user-identity"
         title: i18nc("@title", "Or pick one of these")
     }
@@ -89,29 +89,29 @@ PageScaffold {
 
     Loader {
         Layout.fillWidth: true
-        active: Router.isAvailable("accounts/raye-account")
+        active: Router.isAvailable("accounts/slate-account")
         visible: status === Loader.Ready
-        source: Qt.resolvedUrl("RayeAccountInfo.qml")
+        source: Qt.resolvedUrl("SlateAccountInfo.qml")
     }
 
     ButtonCard {
         searchId: "name"
-        iconName: "org.raye.settings-your-info"
+        iconName: "org.slate.settings-your-info"
         iconFallback: "user-identity"
         title: i18nc("@title", "Your name")
-        description: page.raye ? AccountIdentity.name
+        description: page.slate ? AccountIdentity.name
                    : CurrentUser.realName !== "" ? CurrentUser.realName : CurrentUser.userName
         buttonText: i18nc("@action:button", "Change")
         enabled: !users.busy
         onButtonClicked: {
-            nameField.text = page.raye ? AccountIdentity.name : CurrentUser.realName
+            nameField.text = page.slate ? AccountIdentity.name : CurrentUser.realName
             nameDialog.open()
         }
     }
 
     InfoCard {
         searchId: "account-type"
-        iconName: "org.raye.settings-accounts"
+        iconName: "org.slate.settings-accounts"
         iconFallback: "system-users"
         title: i18nc("@title", "Account type")
         value: CurrentUser.accountLabel
@@ -120,7 +120,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-sign-in"
+        iconName: "org.slate.settings-sign-in"
         iconFallback: "preferences-desktop-user-password"
         title: i18nc("@title settings page", "Sign-in options")
         description: i18nc("@info", "Password, fingerprint, automatic sign-in")
@@ -139,7 +139,7 @@ PageScaffold {
         title: i18nc("@title:window", "Change your name")
         primaryText: i18nc("@action:button", "Change")
         primaryEnabled: nameField.text.trim() !== ""
-        onAccepted: page.raye ? page.raye.setDisplayName(nameField.text) : users.setMyName(nameField.text)
+        onAccepted: page.slate ? page.slate.setDisplayName(nameField.text) : users.setMyName(nameField.text)
         TextField {
             id: nameField
             Layout.fillWidth: true

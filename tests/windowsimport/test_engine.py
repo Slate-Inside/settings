@@ -54,7 +54,7 @@ def sample(base):
 def chrome_bookmarks():
     return json.dumps({"roots": {
         "bookmark_bar": {"type": "folder", "name": "Bookmarks bar", "children": [
-            {"type": "url", "name": "Raye <home>", "url": "https://rayelinux.com/"},
+            {"type": "url", "name": "Slate <home>", "url": "https://slateos.invalid/"},
             {"type": "url", "name": "Bad", "url": "javascript:alert(1)"}]},
         "other": {"type": "folder", "name": "Other bookmarks", "children": [
             {"type": "folder", "name": "Recipes", "children": [
@@ -423,15 +423,15 @@ class Run(Plan):
         self.assertEqual(report["links"], 1)
         self.assertEqual(report["wallpaper"], str(home / "Pictures/Windows wallpaper.jpg"))
         html = (home / "Documents/Bookmarks from Windows.html").read_text()
-        self.assertIn('HREF="https://rayelinux.com/"', html)
-        self.assertIn("Raye &lt;home&gt;", html)
+        self.assertIn('HREF="https://slateos.invalid/"', html)
+        self.assertIn("Slate &lt;home&gt;", html)
         self.assertIn("https://example.org/bread?a=1&amp;b=2", html)
         self.assertIn("https://www.mozilla.org/", html)
         self.assertNotIn("javascript:", html)
         self.assertNotIn("place:", html)
-        state = json.loads((self.tmp / "state/raye-settings/windows-import/state.json").read_text())
+        state = json.loads((self.tmp / "state/slate-settings/windows-import/state.json").read_text())
         self.assertEqual(state["status"], "done")
-        self.assertTrue((self.tmp / "state/raye-settings/windows-import/plan.json").exists())
+        self.assertTrue((self.tmp / "state/slate-settings/windows-import/plan.json").exists())
         # the source is never written
         self.assertFalse(any(p.name == wi.PART_NAME for p in (self.tmp / "c").rglob("*")))
 
@@ -449,7 +449,7 @@ class Run(Plan):
             code, events = self.run_plan(plan)
         self.assertEqual(code, 3)
         self.assertEqual(events[-1]["event"], "stopped")
-        state = self.tmp / "state/raye-settings/windows-import"
+        state = self.tmp / "state/slate-settings/windows-import"
         self.assertEqual(json.loads((state / "state.json").read_text())["status"], "stopped")
         resumed = json.loads((state / "plan.json").read_text())
         resumed["resume"] = True

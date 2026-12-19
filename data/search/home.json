@@ -1,13 +1,13 @@
 [
     {
-        "id": "home#raye-account",
-        "label": "Raye account",
-        "label_fr": "Compte Raye",
-        "label_es": "Cuenta de Raye",
-        "label_de": "Raye-Konto",
-        "label_pt": "Conta Raye",
-        "label_it": "Account Raye",
-        "label_uk": "Обліковий запис Raye",
+        "id": "home#slate-account",
+        "label": "Slate account",
+        "label_fr": "Compte Slate",
+        "label_es": "Cuenta de Slate",
+        "label_de": "Slate-Konto",
+        "label_pt": "Conta Slate",
+        "label_it": "Account Slate",
+        "label_uk": "Обліковий запис Slate",
         "keywords": [
             "account",
             "sign in",
@@ -23,13 +23,13 @@
     },
     {
         "id": "home#update",
-        "label": "Raye Update status",
-        "label_fr": "État de Raye Update",
-        "label_es": "Estado de Raye Update",
-        "label_de": "Raye Update-Status",
-        "label_pt": "Status do Raye Update",
-        "label_it": "Stato di Raye Update",
-        "label_uk": "Стан Raye Update",
+        "label": "Slate Update status",
+        "label_fr": "État de Slate Update",
+        "label_es": "Estado de Slate Update",
+        "label_de": "Slate Update-Status",
+        "label_pt": "Status do Slate Update",
+        "label_it": "Stato di Slate Update",
+        "label_uk": "Стан Slate Update",
         "keywords": [
             "up to date",
             "last checked",
@@ -94,8 +94,8 @@
         "label_it": "Rendilo tuo",
         "label_uk": "Зробіть його своїм",
         "keywords": [
-            "raye night",
-            "raye day",
+            "slate night",
+            "slate day",
             "light theme",
             "dark theme",
             "look"

@@ -13,7 +13,7 @@ nothing here ever writes to the source.
 
 A file counts as copied once it has been read back from the disk with the
 same size and SHA-256, the way Setup checks the files it keeps when it
-replaces Windows (installer: rayedisk_keep.Copier). It is written under a
+replaces Windows (installer: slatedisk_keep.Copier). It is written under a
 temporary name and only takes its real name after that read-back, so an
 interrupted copy never leaves half a file behind a good name. Copying again
 skips what is already there with the same size and time, which is how a
@@ -54,7 +54,7 @@ WINRE_TYPE = "de94bba4-06d1-4d40-a16a-bfd50179d6ac"
 BASIC_DATA = {"ebd0a0a2-b9e5-4433-87c0-68b6b72699c7", "0x7"}
 GIB = 1024 ** 3
 CHUNK = 4 * 1024 * 1024
-PART_NAME = ".raye-import.part"
+PART_NAME = ".slate-import.part"
 DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
 FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC
 # space left free on the receiving drive, so the PC can still work
@@ -332,7 +332,7 @@ SYSTEM_MOUNTS = ("/", "/boot", "/boot/efi", "/efi", "/home", "/usr", "/var", "/s
 
 def _user_mount(path):
     return bool(path) and path not in SYSTEM_MOUNTS and \
-        path.startswith(("/media/", "/run/media/", "/mnt/", "/run/raye-windows-import/"))
+        path.startswith(("/media/", "/run/media/", "/mnt/", "/run/slate-windows-import/"))
 
 
 def volumes(tree):
@@ -389,7 +389,7 @@ def _volume(device, disk):
     return {"device": device.get("path") or "", "fstype": fstype, "label": device.get("label") or "",
             "uuid": device.get("uuid") or "", "size": size, "external": external,
             "mountPoint": mount, "state": state,
-            # what the first sign-in asks about: Windows next to Raye
+            # what the first sign-in asks about: Windows next to Slate
             "windows": fstype in ("ntfs", "bitlocker") and not external and size >= 16 * GIB
                        and (parttype in BASIC_DATA or not parttype)}
 
@@ -923,7 +923,7 @@ def collect_bookmarks(base_fd, account):
     for browser in account["browsers"]:
         try:
             if browser["path"].endswith("/places.sqlite"):
-                with tempfile.TemporaryDirectory(prefix="raye-import-") as tmp:
+                with tempfile.TemporaryDirectory(prefix="slate-import-") as tmp:
                     copy = os.path.join(tmp, "places.sqlite")
                     with open(copy, "wb") as out:
                         out.write(_read_file(base_fd, browser["path"]))
@@ -958,7 +958,7 @@ def write_bookmarks(documents_fd, sections, lang):
 
 def state_dir():
     base = os.environ.get("XDG_STATE_HOME") or os.path.join(os.path.expanduser("~"), ".local/state")
-    return os.path.join(base, "raye-settings", "windows-import")
+    return os.path.join(base, "slate-settings", "windows-import")
 
 
 def write_json(path, data):
@@ -1123,7 +1123,7 @@ def main(argv):
     if len(argv) < 2:
         sys.stderr.write(__doc__)
         return 64
-    if os.geteuid() == 0 and not os.environ.get("RAYE_WINDOWS_IMPORT_AS_ROOT"):
+    if os.geteuid() == 0 and not os.environ.get("SLATE_WINDOWS_IMPORT_AS_ROOT"):
         # never as root: the files must belong to the person they are for
         sys.stderr.write("windows-import: run this as the person the files are for\n")
         return 64

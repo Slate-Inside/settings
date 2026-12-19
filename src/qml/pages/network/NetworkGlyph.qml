@@ -5,7 +5,7 @@
 // "not connected".
 import QtQuick
 import QtQuick.Shapes
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: glyph

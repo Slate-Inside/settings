@@ -23,9 +23,9 @@ const QString upowerPath = QStringLiteral("/org/freedesktop/UPower");
 const QString displayDevice = QStringLiteral("/org/freedesktop/UPower/devices/DisplayDevice");
 const QString deviceInterface = QStringLiteral("org.freedesktop.UPower.Device");
 const QString properties = QStringLiteral("org.freedesktop.DBus.Properties");
-// Raye's sleep guard (raye-base)
-const char sleepGuard[] = "/usr/libexec/raye-sleep-guard";
-const char sleepGuardState[] = "/var/lib/raye/sleep-guard/state.json";
+// Slate's sleep guard (slate-base)
+const char sleepGuard[] = "/usr/libexec/slate-sleep-guard";
+const char sleepGuardState[] = "/var/lib/slate/sleep-guard/state.json";
 // pkexec: the password prompt was closed
 constexpr int pkexecDismissed = 126;
 // Energy saver comes on by itself whenever the PC runs on battery (the
@@ -86,11 +86,11 @@ PowerSettings::PowerSettings(const QDBusConnection &bus, const QString &root, QO
     , m_bus(bus)
     , m_root(root)
     , m_config(KSharedConfig::openConfig(QStringLiteral("powerdevilrc")))
-    , m_own(KSharedConfig::openConfig(QStringLiteral("raye-settingsrc")))
+    , m_own(KSharedConfig::openConfig(QStringLiteral("slate-settingsrc")))
     , m_sleepCommand{QStringLiteral("pkexec"), QString::fromLatin1(sleepGuard), QStringLiteral("enable")}
     // the session part gives the lid back its sleep
     , m_sleepRestore{QStringLiteral("systemctl"), QStringLiteral("--user"), QStringLiteral("start"), QStringLiteral("--no-block"),
-                     QStringLiteral("raye-sleep-notice.service")}
+                     QStringLiteral("slate-sleep-notice.service")}
 {
     qDBusRegisterMetaType<HistoryItem>();
     qDBusRegisterMetaType<QList<HistoryItem>>();
@@ -110,9 +110,9 @@ PowerSettings::PowerSettings(const QDBusConnection &bus, const QString &root, QO
         m_bus.connect(service, path, properties, QStringLiteral("PropertiesChanged"), this,
                       SLOT(onProfilesChanged(QString, QVariantMap, QStringList)));
     }
-    // RAYE_POWER_PREVIEW=laptop draws a laptop on battery without asking
+    // SLATE_POWER_PREVIEW=laptop draws a laptop on battery without asking
     // the system anything: the way to look at the page on a desktop
-    if (qEnvironmentVariable("RAYE_POWER_PREVIEW") == QLatin1String("laptop")) {
+    if (qEnvironmentVariable("SLATE_POWER_PREVIEW") == QLatin1String("laptop")) {
         m_hasBattery = m_onBattery = m_lidPresent = true;
         m_level = 64;
         m_state = QStringLiteral("discharging");
@@ -452,8 +452,8 @@ bool PowerSettings::energySaverAutoAvailable() const
 {
     // the session service of the theme that switches the profile at the
     // battery level chosen here
-    for (const QString &path : {QStringLiteral("/usr/lib/systemd/user/raye-energy-saver.service"),
-                                QStringLiteral("/usr/libexec/raye-energy-saver"), QStringLiteral("/usr/bin/raye-energy-saver")}) {
+    for (const QString &path : {QStringLiteral("/usr/lib/systemd/user/slate-energy-saver.service"),
+                                QStringLiteral("/usr/libexec/slate-energy-saver"), QStringLiteral("/usr/bin/slate-energy-saver")}) {
         if (QFile::exists(m_root + path))
             return true;
     }

@@ -2,7 +2,7 @@
 // Wi-Fi: the networks in range, joining one with its password, and the
 // networks this computer knows.
 //
-// Raye asks NetworkManager directly. A new network gets its password in
+// Slate asks NetworkManager directly. A new network gets its password in
 // its own settings, so nothing pops up when it is right; when it is wrong
 // the page says so under the field. The sorting and the settings of a new
 // network are in WifiList, without NetworkManager, for the tests.

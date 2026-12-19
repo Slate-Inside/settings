@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
-from rayeportal import cli, config, security, system  # noqa: E402
+from slateportal import cli, config, security, system  # noqa: E402
 from test_portal import Base, FakeSystemctl  # noqa: E402
 
 
@@ -31,7 +31,7 @@ class AutoOff(FakeSystemctl):
 
     def test_enable_starts_the_clock_and_the_timer(self):
         self.assertEqual(cli.enable(), 0)
-        self.assertIn("raye-device-portal-expire.timer", self.asked())
+        self.assertIn("slate-device-portal-expire.timer", self.asked())
         self.assertLess(time.time() - config.last_used(), 5)
 
     def test_turns_off_after_hours_without_a_visit(self):
@@ -55,11 +55,11 @@ class AutoOff(FakeSystemctl):
 
     def test_timer_is_installed_but_never_enabled_by_the_package(self):
         units = os.path.join(os.path.dirname(HERE), "units")
-        with open(os.path.join(units, "raye-device-portal-expire.timer")) as f:
+        with open(os.path.join(units, "slate-device-portal-expire.timer")) as f:
             timer = f.read()
         self.assertIn("OnUnitActiveSec", timer)
         with open(os.path.join(os.path.dirname(HERE), "CMakeLists.txt")) as f:
-            self.assertIn("raye-device-portal-expire.timer", f.read())
+            self.assertIn("slate-device-portal-expire.timer", f.read())
 
 
 class PrivateOnly(unittest.TestCase):

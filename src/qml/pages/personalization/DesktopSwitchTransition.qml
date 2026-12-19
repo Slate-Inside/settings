@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The screen while Raye goes from one desktop to the other: every screen
+// The screen while Slate goes from one desktop to the other: every screen
 // fades to the colour the other desktop starts with, the small picture of
 // this desktop gives way to the other one, which grows to fill the screen;
 // then the session is left (finished()). With animations off (Plasma's
@@ -19,7 +19,7 @@
 import QtQuick
 import QtQuick.Window
 import org.kde.layershell as LayerShell
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: transition
@@ -33,9 +33,9 @@ Item {
     readonly property bool playing: shown
 
     // the colour the other desktop first draws: Hyprland's background_color
-    // (raye-hyprland), Raye's Plasma start screen (lookandfeel splash)
-    readonly property color backdropColor: to === "hyprland" ? "#0e0a17" : "#100f13"
-    readonly property color wordsColor: "#f3f1f7"
+    // (slate-hyprland), Slate's Plasma start screen (lookandfeel splash)
+    readonly property color backdropColor: to === "hyprland" ? "#0c0c0c" : "#0f1010"
+    readonly property color wordsColor: "#f2f2f2"
 
     // the animation is over: leave the session now
     signal finished()
@@ -107,7 +107,7 @@ Item {
             // the apps' own "Save changes?" questions must still get the keys
             LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
             LayerShell.Window.activateOnShow: false
-            LayerShell.Window.scope: "raye-desktop-switch"
+            LayerShell.Window.scope: "slate-desktop-switch"
 
             screen: modelData
             // where there is no layer shell (X11): the whole screen, on top

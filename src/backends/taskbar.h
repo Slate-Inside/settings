@@ -5,32 +5,32 @@
 // desktop layout builds them, and Plasma saves it in its own file:
 //
 //   Search            the search applet (org.kde.milou) after Start, or none
-//   Task view         an icon applet starting org.raye.taskview.desktop
+//   Task view         an icon applet starting org.slate.taskview.desktop
 //   Alignment         the spacer before Start: expanding (centre) or not (left);
-//                     always left with Raye's taskbar in the Windows 10 style
+//                     always left with Slate's taskbar in the Windows 10 style
 //                     ([Appearance] Look), which keeps the key as it is
 //   Automatically hide  the panel's hiding mode
-//   Position          the panel's location (and rayeshellrc [Taskbar] Position,
-//                     which Raye's applets and the Hyprland taskbar follow)
+//   Position          the panel's location (and slateshellrc [Taskbar] Position,
+//                     which Slate's applets and the Hyprland taskbar follow)
 //   Far corner        the show-desktop applet at the end of the panel
 //   Combine buttons   icontasks (icons only) or taskmanager (labels), and
 //                     its groupingStrategy / onlyGroupWhenFull / taskMaxWidth
 //   Tray icons        the tray's extraItems (system icons, on or off) and
 //                     shownItems / hiddenItems (apps, on the bar or under ^)
 //
-// With Raye's own taskbar (org.raye.start, org.raye.taskbar, org.raye.clock
+// With Slate's own taskbar (org.slate.start, org.slate.taskbar, org.slate.clock
 // on the main panel) these settings are not panel changes but keys of
-// rayeshellrc [Taskbar], which those applets follow at once: Search,
+// slateshellrc [Taskbar], which those applets follow at once: Search,
 // TaskView, Alignment, Combine, Badges, Flashing, ShowDesktopCorner,
 // MultiDisplayApps. Each part decides for itself: Search and Task view go
-// to rayeshellrc when Raye's Start is there, and so on.
+// to slateshellrc when Slate's Start is there, and so on.
 //
 // A change is made on every panel of the user's that has the part. The
-// taskbars raye-taskbar-sync puts on the other screens are its own: it
+// taskbars slate-taskbar-sync puts on the other screens are its own: it
 // copies the main one's settings to them. The two multi-display choices belong to the
 // program that puts a taskbar on each screen: they are written to
-// raye-taskbarrc [Taskbar] AllDisplays, MultiDisplayButtons, and that
-// program (/usr/libexec/raye-taskbar-sync) is run. It also runs after
+// slate-taskbarrc [Taskbar] AllDisplays, MultiDisplayButtons, and that
+// program (/usr/libexec/slate-taskbar-sync) is run. It also runs after
 // every other change: it copies the main taskbar's settings to the
 // taskbars of the other screens.
 #pragma once
@@ -69,7 +69,7 @@ struct Panel {
     QString location;
     // the panel's thickness in pixels (0 when the shell did not say)
     int height = 0;
-    // a taskbar raye-taskbar-sync made for another screen ([Raye] Role=secondary)
+    // a taskbar slate-taskbar-sync made for another screen ([Slate] Role=secondary)
     bool secondary = false;
     // left to right, in the panel's own order (its AppletOrder)
     QList<Widget> widgets;
@@ -143,14 +143,14 @@ QString readScript();
 // The script that runs `ops`, then prints the panels as they are after.
 QString applyScript(const QJsonArray &ops);
 
-// raye-taskbarrc [Taskbar] MultiDisplayButtons: a known value or "all".
+// slate-taskbarrc [Taskbar] MultiDisplayButtons: a known value or "all".
 QString multiDisplayButtons(const QString &value);
-// the same choice in rayeshellrc's words (MultiDisplayApps)
+// the same choice in slateshellrc's words (MultiDisplayApps)
 QString multiDisplayApps(const QString &buttons);
 
 // whether a panel holds an applet
 bool has(const Panel &panel, const QString &plugin);
-// rayeshellrc [Taskbar] values: a known one or the default
+// slateshellrc [Taskbar] values: a known one or the default
 QString shellSearch(const QString &value);        // box, iconlabel, icon, hidden
 QString shellAlignment(const QString &value);     // center, left
 QString shellCombine(const QString &value);       // always, full, never
@@ -165,10 +165,10 @@ const QString labelTasks = QStringLiteral("org.kde.plasma.taskmanager");
 const QString showDesktop = QStringLiteral("org.kde.plasma.showdesktop");
 const QString icon = QStringLiteral("org.kde.plasma.icon");
 const QString tray = QStringLiteral("org.kde.plasma.systemtray");
-const QString taskViewDesktop = QStringLiteral("org.raye.taskview.desktop");
-const QString rayeStart = QStringLiteral("org.raye.start");
-const QString rayeTasks = QStringLiteral("org.raye.taskbar");
-const QString rayeClock = QStringLiteral("org.raye.clock");
+const QString taskViewDesktop = QStringLiteral("org.slate.taskview.desktop");
+const QString slateStart = QStringLiteral("org.slate.start");
+const QString slateTasks = QStringLiteral("org.slate.taskbar");
+const QString slateClock = QStringLiteral("org.slate.clock");
 }
 
 class TaskbarSettings : public QObject
@@ -181,9 +181,9 @@ class TaskbarSettings : public QObject
     Q_PROPERTY(QString search READ search WRITE setSearch NOTIFY changed)
     Q_PROPERTY(bool taskView READ taskView WRITE setTaskView NOTIFY changed)
     Q_PROPERTY(QString alignment READ alignment WRITE setAlignment NOTIFY changed)
-    // the Windows 10 style keeps Raye's taskbar on the left
+    // the Windows 10 style keeps Slate's taskbar on the left
     // icon size and bar height in pixels, and whether they (and the
-    // alignment and auto-hide) can be set: on the Raye taskbar, or on Hyprland
+    // alignment and auto-hide) can be set: on the Slate taskbar, or on Hyprland
     Q_PROPERTY(int iconSize READ iconSize WRITE setIconSize NOTIFY changed)
     Q_PROPERTY(int barHeight READ barHeight WRITE setBarHeight NOTIFY changed)
     Q_PROPERTY(bool layoutAvailable READ layoutAvailable NOTIFY changed)
@@ -200,10 +200,10 @@ class TaskbarSettings : public QObject
     // "never", "always" or "full" (when the taskbar is full)
     Q_PROPERTY(QString smallButtons READ smallButtons WRITE setSmallButtons NOTIFY changed)
     Q_PROPERTY(bool recentSearches READ recentSearches WRITE setRecentSearches NOTIFY changed)
-    // the parts of Raye's own taskbar on the main panel
-    Q_PROPERTY(bool rayeStart READ rayeStart NOTIFY changed)
-    Q_PROPERTY(bool rayeTasks READ rayeTasks NOTIFY changed)
-    Q_PROPERTY(bool rayeClock READ rayeClock NOTIFY changed)
+    // the parts of Slate's own taskbar on the main panel
+    Q_PROPERTY(bool slateStart READ slateStart NOTIFY changed)
+    Q_PROPERTY(bool slateTasks READ slateTasks NOTIFY changed)
+    Q_PROPERTY(bool slateClock READ slateClock NOTIFY changed)
     // [{ id, name, icon, on }], by name
     Q_PROPERTY(QVariantList systemIcons READ systemIcons NOTIFY changed)
     Q_PROPERTY(QVariantList otherIcons READ otherIcons NOTIFY changed)
@@ -236,7 +236,7 @@ public:
     bool layoutAvailable() const;
     QString position() const;
     void setPosition(const QString &edge);
-    // whether the shell is Raye's own on Hyprland (no Plasma panel to ask)
+    // whether the shell is Slate's own on Hyprland (no Plasma panel to ask)
     bool hyprland() const { return m_hyprland; }
     void setHyprland(bool on) { m_hyprland = on; Q_EMIT changed(); }
     bool autoHide() const;
@@ -257,9 +257,9 @@ public:
     void setSmallButtons(const QString &mode);
     bool recentSearches() const;
     void setRecentSearches(bool on);
-    bool rayeStart() const { return mainHas(TaskbarLogic::rayeStart); }
-    bool rayeTasks() const { return mainHas(TaskbarLogic::rayeTasks); }
-    bool rayeClock() const { return mainHas(TaskbarLogic::rayeClock); }
+    bool slateStart() const { return mainHas(TaskbarLogic::slateStart); }
+    bool slateTasks() const { return mainHas(TaskbarLogic::slateTasks); }
+    bool slateClock() const { return mainHas(TaskbarLogic::slateClock); }
     QVariantList systemIcons() const;
     QVariantList otherIcons() const;
     bool severalDisplays() const { return m_screens > 1; }
@@ -290,7 +290,7 @@ private:
     QString shellValue(const char *key, const QString &fallback) const;
     bool shellBool(const char *key, bool fallback) const;
     void writeShell(const char *key, const QVariant &value);
-    // runs raye-taskbar-sync `runs` times in a row, then reads the panels again
+    // runs slate-taskbar-sync `runs` times in a row, then reads the panels again
     void runSync(int runs = 1);
     void forgetTaskViewCopies();
     void readRunningApps();

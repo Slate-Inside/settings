@@ -4,7 +4,7 @@
 // overlap over a taskbar with Start in the middle, Hyprland's thin bar at
 // the top and windows tiled side by side. 16:10, like most screens.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 Rectangle {
     id: preview
@@ -62,7 +62,7 @@ Rectangle {
             height: parent.height * 0.13
             color: Theme.layer
             Row {
-                // KDE's own taskbar starts on the left, Raye's is centred
+                // KDE's own taskbar starts on the left, Slate's is centred
                 anchors.verticalCenter: parent.verticalCenter
                 x: preview.desktop === "plasma-standard" ? parent.height * 0.4 : (parent.width - width) / 2
                 spacing: parent.height * 0.3

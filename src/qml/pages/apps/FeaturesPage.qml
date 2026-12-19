@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Apps > Optional features: packs of Raye to add or remove (gaming
+// Apps > Optional features: packs of Slate to add or remove (gaming
 // tools, Windows programs, more languages), each with Install or
 // Remove and its progress. The administrator password is asked by the
-// system when a pack is added or removed. The Raye kernel row leads to
-// Raye Update, where it is turned on.
+// system when a pack is added or removed. The Slate kernel row leads to
+// Slate Update, where it is turned on.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -28,7 +28,7 @@ PageScaffold {
     Text {
         Layout.fillWidth: true
         Layout.bottomMargin: Theme.s4
-        text: i18nc("@info", "Add more to Raye, or remove what you don't use to free up space.")
+        text: i18nc("@info", "Add more to Slate, or remove what you don't use to free up space.")
         font: Theme.body
         color: Theme.textSecondary
         wrapMode: Text.Wrap

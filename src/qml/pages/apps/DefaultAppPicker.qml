@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog
@@ -29,7 +29,7 @@ ContentDialog {
     Text {
         Layout.fillWidth: true
         visible: dialog.choices.length === 0
-        text: i18nc("@info", "No app on this PC can open this. Look for one in Raye Store.")
+        text: i18nc("@info", "No app on this PC can open this. Look for one in Slate Store.")
         font: Theme.body
         color: Theme.textSecondary
         wrapMode: Text.Wrap

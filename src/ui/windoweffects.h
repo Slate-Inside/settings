@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The blurred backdrop of the Settings window: the wallpaper shows
-// through, blurred, behind a see-through Raye background. When the
+// through, blurred, behind a see-through Slate background. When the
 // compositor has no blur, or the user turned transparency effects off,
 // the window is opaque instead (`translucent` says which). The setting
-// is kdeglobals [Raye] TransparencyEffects, followed while the window is
+// is kdeglobals [Slate] TransparencyEffects, followed while the window is
 // open.
 //
 //   WindowEffects {

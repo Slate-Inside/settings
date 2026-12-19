@@ -96,7 +96,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         QStandardPaths::setTestModeEnabled(true);
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
     }
 
     void userVolumes()
@@ -211,8 +211,8 @@ private Q_SLOTS:
 
         Disk system;
         system.mountPoints = QStringList{QStringLiteral("/")};
-        nameDisk(system, QStringLiteral("raye"), dir.path());
-        QCOMPARE(system.name, QStringLiteral("Raye"));
+        nameDisk(system, QStringLiteral("slate"), dir.path());
+        QCOMPARE(system.name, QStringLiteral("Slate"));
         QCOMPARE(system.kind, QStringLiteral("system"));
 
         Disk windows;
@@ -555,24 +555,24 @@ private Q_SLOTS:
         QTemporaryDir dir;
         QFile f(dir.filePath(QStringLiteral("fixture.json")));
         QVERIFY(f.open(QIODevice::WriteOnly));
-        f.write(R"({"disks":[{"id":"/dev/x","name":"Raye","total":100,"used":40,"free":60,"primary":true,"categories":[]}],
+        f.write(R"({"disks":[{"id":"/dev/x","name":"Slate","total":100,"used":40,"free":60,"primary":true,"categories":[]}],
                     "cleanup":[{"id":"trash","bytes":10,"count":1,"system":false}]})");
         f.close();
         writeScript(dir.filePath(QStringLiteral("helper")), "touch " + QFile::encodeName(dir.filePath(QStringLiteral("ran"))) + "\n");
-        qputenv("RAYE_STORAGE_PREVIEW", QFile::encodeName(dir.filePath(QStringLiteral("fixture.json"))));
+        qputenv("SLATE_STORAGE_PREVIEW", QFile::encodeName(dir.filePath(QStringLiteral("fixture.json"))));
         Storage storage;
         storage.setHelper(dir.filePath(QStringLiteral("helper")));
         storage.setPkexec(dir.filePath(QStringLiteral("helper")));
         storage.refresh();
         QVERIFY(!storage.scanning());
         QCOMPARE(storage.disks().size(), 1);
-        QCOMPARE(storage.disks().first().toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Raye"));
+        QCOMPARE(storage.disks().first().toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Slate"));
         storage.estimateCleanup();
         QCOMPARE(storage.cleanupTotal(), 10);
         QSignalSpy done(&storage, &Storage::cleanupFinished);
         storage.clean({QStringLiteral("trash"), QStringLiteral("apt")});
         QCOMPARE(done.size(), 1);
-        qunsetenv("RAYE_STORAGE_PREVIEW");
+        qunsetenv("SLATE_STORAGE_PREVIEW");
         QTest::qWait(100);
         QVERIFY(!QFile::exists(dir.filePath(QStringLiteral("ran"))));
     }
@@ -584,7 +584,7 @@ private Q_SLOTS:
         writeScript(dir.filePath(QStringLiteral("systemctl")),
                     "echo \"$*\" >> " + log + "\n"
                     "case \"$*\" in *is-enabled*) echo enabled ;; *LastTriggerUSec*) echo @1761400000 ;; esac\n");
-        const QString config = dir.filePath(QStringLiteral("raye-settingsrc"));
+        const QString config = dir.filePath(QStringLiteral("slate-settingsrc"));
         QFile f(config);
         QVERIFY(f.open(QIODevice::WriteOnly));
         f.write("[Home]\nHidden=bluetooth\n\n[StorageSense]\nTrashDays=60\nThumbnails=false\n");
@@ -611,15 +611,15 @@ private Q_SLOTS:
         storage.setSenseEnabled(false);
         QVERIFY(!storage.senseEnabled());
         QTRY_VERIFY_WITH_TIMEOUT(readAll(dir.filePath(QStringLiteral("systemctl.log")))
-                                     .contains(QStringLiteral("--user disable --now raye-storage-sense.timer")), 5000);
+                                     .contains(QStringLiteral("--user disable --now slate-storage-sense.timer")), 5000);
         storage.setSenseEnabled(true);
         QTRY_VERIFY_WITH_TIMEOUT(readAll(dir.filePath(QStringLiteral("systemctl.log")))
-                                     .contains(QStringLiteral("--user enable --now raye-storage-sense.timer")), 5000);
+                                     .contains(QStringLiteral("--user enable --now slate-storage-sense.timer")), 5000);
         storage.runSenseNow();
         QVERIFY(storage.senseRunning());
         QTRY_VERIFY_WITH_TIMEOUT(!storage.senseRunning(), 5000);
         QVERIFY(readAll(dir.filePath(QStringLiteral("systemctl.log")))
-                    .contains(QStringLiteral("--user start raye-storage-sense.service")));
+                    .contains(QStringLiteral("--user start slate-storage-sense.service")));
     }
 
     void senseScheduleAndDownloads()
@@ -629,9 +629,9 @@ private Q_SLOTS:
         writeScript(dir.filePath(QStringLiteral("systemctl")),
                     "echo \"$*\" >> " + log + "\n"
                     "case \"$*\" in *is-enabled*) echo enabled ;; esac\n");
-        const QString config = dir.filePath(QStringLiteral("raye-settingsrc"));
+        const QString config = dir.filePath(QStringLiteral("slate-settingsrc"));
         const QString units = dir.filePath(QStringLiteral("units"));
-        const QString dropIn = units + QStringLiteral("/raye-storage-sense.timer.d/frequency.conf");
+        const QString dropIn = units + QStringLiteral("/slate-storage-sense.timer.d/frequency.conf");
 
         Storage storage;
         storage.setSystemctl(dir.filePath(QStringLiteral("systemctl")));
@@ -648,7 +648,7 @@ private Q_SLOTS:
         QVERIFY(readAll(config).contains(QStringLiteral("Frequency=day")));
         QTRY_VERIFY_WITH_TIMEOUT(readAll(dir.filePath(QStringLiteral("systemctl.log"))).contains(QStringLiteral("--user daemon-reload")), 5000);
         QTRY_VERIFY_WITH_TIMEOUT(readAll(dir.filePath(QStringLiteral("systemctl.log")))
-                                     .contains(QStringLiteral("--user restart raye-storage-sense.timer")), 5000);
+                                     .contains(QStringLiteral("--user restart slate-storage-sense.timer")), 5000);
 
         // low disk space: checked every hour, the helper decides
         storage.setSenseFrequency(QStringLiteral("lowspace"));

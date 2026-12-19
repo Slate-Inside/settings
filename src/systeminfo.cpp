@@ -14,8 +14,8 @@
 #include <QStandardPaths>
 
 namespace {
-// switches to the Raye kernel safely (raye-kernel package)
-constexpr char kernelSetup[] = "/usr/libexec/raye-kernel-setup";
+// switches to the Slate kernel safely (slate-kernel package)
+constexpr char kernelSetup[] = "/usr/libexec/slate-kernel-setup";
 
 const QString secureBootVar =
     QStringLiteral("/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c");
@@ -33,13 +33,13 @@ QString home(const QString &relative)
 
 QString windowsRoot()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye/windows");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/slate/windows");
 }
 
 QString mangohudFile()
 {
     // read by systemd for the whole session, so every game gets it
-    return home(QStringLiteral(".config/environment.d/90-raye-mangohud.conf"));
+    return home(QStringLiteral(".config/environment.d/90-slate-mangohud.conf"));
 }
 } // namespace
 
@@ -91,11 +91,11 @@ void SystemInfo::refresh()
         : -1;
     m_tpm = QFile::exists(QStringLiteral("/dev/tpmrm0")) || QFile::exists(QStringLiteral("/sys/class/tpm/tpm0"));
     m_encrypted = crypttabHasEntries(readAll(QStringLiteral("/etc/crypttab")));
-    m_driversDone = readAll(QStringLiteral("/var/lib/raye/drivers-done")).trimmed();
+    m_driversDone = readAll(QStringLiteral("/var/lib/slate/drivers-done")).trimmed();
     m_gamemode = !QStandardPaths::findExecutable(QStringLiteral("gamemoderun")).isEmpty();
 
     QString status;
-    m_rayeKeyStatus.clear();
+    m_slateKeyStatus.clear();
     if (QFile::exists(QString::fromLatin1(kernelSetup))) {
         QProcess setup;
         setup.start(QString::fromLatin1(kernelSetup), {QStringLiteral("status")});
@@ -104,10 +104,10 @@ void SystemInfo::refresh()
         if (m_secureBoot == 0 && setup.state() == QProcess::NotRunning) {
             setup.start(QString::fromLatin1(kernelSetup), {QStringLiteral("status"), QStringLiteral("key")});
             if (setup.waitForFinished(5000) && setup.exitStatus() == QProcess::NormalExit && setup.exitCode() == 0)
-                m_rayeKeyStatus = QString::fromUtf8(setup.readAllStandardOutput()).trimmed();
+                m_slateKeyStatus = QString::fromUtf8(setup.readAllStandardOutput()).trimmed();
         }
     }
-    m_rayeKernel = kernelState(readAll(QStringLiteral("/proc/sys/kernel/osrelease")).trimmed(), status);
+    m_slateKernel = kernelState(readAll(QStringLiteral("/proc/sys/kernel/osrelease")).trimmed(), status);
 
     QProcess lspci;
     lspci.start(QStringLiteral("lspci"), {QStringLiteral("-mm")});
@@ -119,7 +119,7 @@ void SystemInfo::refresh()
 
 bool SystemInfo::recoveryKeyFile() const
 {
-    return QFile::exists(home(QStringLiteral(".local/share/raye/recovery-key")));
+    return QFile::exists(home(QStringLiteral(".local/share/slate/recovery-key")));
 }
 
 bool SystemInfo::mangohud() const
@@ -135,7 +135,7 @@ void SystemInfo::setMangohud(bool on)
         QDir().mkpath(QFileInfo(mangohudFile()).absolutePath());
         QFile f(mangohudFile());
         if (f.open(QIODevice::WriteOnly))
-            f.write("# set by Raye Settings > Gaming: frame rate overlay in every game\nMANGOHUD=1\n");
+            f.write("# set by Slate Settings > Gaming: frame rate overlay in every game\nMANGOHUD=1\n");
     } else {
         QFile::remove(mangohudFile());
     }
@@ -189,7 +189,7 @@ void SystemInfo::loadWindowsSpaces()
     Q_EMIT changed();
     if (m_windowsLister || m_windowsSpaces.isEmpty())
         return;
-    const QString tool = QStandardPaths::findExecutable(QStringLiteral("raye-windows"));
+    const QString tool = QStandardPaths::findExecutable(QStringLiteral("slate-windows"));
     if (tool.isEmpty())
         return;
     m_windowsLister = new QProcess(this);
@@ -216,7 +216,7 @@ void SystemInfo::lookForDrivers()
     // the boot-time run happens once; this one looks again, and the sudo
     // group may start it without a password
     QProcess::startDetached(QStringLiteral("systemctl"),
-                            {QStringLiteral("start"), QStringLiteral("--no-block"), QStringLiteral("raye-drivers-check.service")});
+                            {QStringLiteral("start"), QStringLiteral("--no-block"), QStringLiteral("slate-drivers-check.service")});
 }
 
 void SystemInfo::forgetWindowsApp(const QString &space, const QString &key)
@@ -248,7 +248,7 @@ void SystemInfo::forgetWindowsApp(const QString &space, const QString &key)
     const QStringList args = key.isEmpty()
         ? QStringList{QStringLiteral("remove-space"), space}
         : QStringList{QStringLiteral("uninstall"), space, key};
-    process->start(QStringLiteral("raye-windows"), args);
+    process->start(QStringLiteral("slate-windows"), args);
 }
 
 QString SystemInfo::kernelState(const QString &uname, const QString &setupStatus)
@@ -260,7 +260,7 @@ QString SystemInfo::kernelState(const QString &uname, const QString &setupStatus
                                       QStringLiteral("nvidia")};
     if (!known.contains(status))
         return QStringLiteral("unavailable");
-    if (uname.endsWith(QLatin1String("-raye")))
+    if (uname.endsWith(QLatin1String("-slate")))
         return QStringLiteral("running");
     // the states the page shows as they are; the others mean "not in use"
     if (status == QLatin1String("enrolled") || status == QLatin1String("pending")
@@ -291,14 +291,14 @@ QString SystemInfo::enrollmentCode(const QByteArray &output)
     return digits.match(code).hasMatch() ? code : QString();
 }
 
-void SystemInfo::enableRayeKernel()
+void SystemInfo::enableSlateKernel()
 {
     enroll(QStringLiteral("enroll"));
 }
 
-void SystemInfo::enrollRayeKey()
+void SystemInfo::enrollSlateKey()
 {
-    if (m_secureBoot == 0 && m_rayeKeyStatus != QLatin1String("enrolled"))
+    if (m_secureBoot == 0 && m_slateKeyStatus != QLatin1String("enrolled"))
         enroll(QStringLiteral("enroll-key"));
 }
 
@@ -326,7 +326,7 @@ void SystemInfo::enroll(const QString &command)
     setup->start(QStringLiteral("pkexec"), {QString::fromLatin1(kernelSetup), command});
 }
 
-void SystemInfo::disableRayeKernel()
+void SystemInfo::disableSlateKernel()
 {
     if (m_kernelBusy)
         return;

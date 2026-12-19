@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Where the window is, and how it got there.
 //
-// Every link in Raye Settings goes through the router: a page id
+// Every link in Slate Settings goes through the router: a page id
 // ("system/display"), a module id ("kcm_kscreen"), or a settings: URL
 // from another app. It keeps the back and forward history, carries the
 // anchor of a row to flash, and hides the pages this computer has no
@@ -29,7 +29,7 @@ public:
 
     // "bluetooth", "wifi", "battery", "touchpad", "tablet", "two-gpus",
     // "nvidia-panel" (NVIDIA's driver loaded and its panel installed),
-    // "windows", "btrfs", "fingerprint", "raye-account" (the account
+    // "windows", "btrfs", "fingerprint", "slate-account" (the account
     // preview is switched on and its QML module is installed). An empty
     // name is "always"; "wifi|bluetooth" is either of them.
     // Each probe reads files only, so asking costs nothing at start.
@@ -68,7 +68,7 @@ public:
     // The one QML talks to; main() builds it and registers it. Null
     // before that, and again once it is gone.
     static Router *instance();
-    // What `import org.raye.settings` hands out as Router: the one
+    // What `import org.slate.settings` hands out as Router: the one
     // main() built. A QML file loaded on its own (the load test, a
     // gallery) gets an empty router of its own.
     static Router *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
@@ -106,7 +106,7 @@ public:
     // its category when it has none yet), home gives "". A target the
     // layout does not know is passed on as it came.
     Q_INVOKABLE QString moduleFor(const QString &target) const;
-    // A link from outside (the command line, a second raye-settings):
+    // A link from outside (the command line, a second slate-settings):
     // the route moves, and the module for the window of today comes back.
     QString handOff(const QString &target);
     // The bare id of a target: no settings: scheme, slashes, query,
@@ -152,7 +152,7 @@ private:
     QString m_anchor;
 };
 
-// What `import org.raye.settings` names Router. Qt builds a singleton
+// What `import org.slate.settings` names Router. Qt builds a singleton
 // with its default constructor when the class has one, and Router has:
 // this wrapper makes QML ask Router::create(), which hands out the one
 // main() built.

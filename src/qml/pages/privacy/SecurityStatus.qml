@@ -2,7 +2,7 @@
 // How one protection stands, on the right of its card: a status mark and
 // one word ("On", "Off", "Not available").
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 Row {
     id: status

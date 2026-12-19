@@ -5,7 +5,7 @@
 // how it went, and reopens this dialog when the password was wrong.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

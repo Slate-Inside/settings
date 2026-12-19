@@ -6,13 +6,13 @@
 // them is counted in a thread of its own, folder by folder: the user's
 // folders, the apps (Flatpak and the packages that put an app in the
 // menu), the system (every other package), the files Clean up can free.
-// The last count is kept in ~/.cache/raye-settings/storage.json, so the
+// The last count is kept in ~/.cache/slate-settings/storage.json, so the
 // page shows it at once and replaces it when the new count is done.
 //
 // Clean up runs data/libexec/storage-clean: as the user for the trash
 // and the thumbnails, through pkexec for the system files. Storage
-// Sense is the user timer raye-storage-sense.timer, which runs the same
-// helper with the choices kept in raye-settingsrc [StorageSense].
+// Sense is the user timer slate-storage-sense.timer, which runs the same
+// helper with the choices kept in slate-settingsrc [StorageSense].
 #pragma once
 
 #include <QDateTime>
@@ -109,7 +109,7 @@ QList<Disk> groupDisks(const QList<Volume> &volumes);
 int volumeOf(const QString &path, const QList<Volume> &volumes);
 // The drive (index in disks) a path lives on, -1 when none.
 int diskOf(const QString &path, const QList<Volume> &volumes, const QList<Disk> &disks);
-// "Raye", "Windows", the label, "USB Drive" or "Local Disk".
+// "Slate", "Windows", the label, "USB Drive" or "Local Disk".
 // kind is set at the same time. sysRoot stands for / in the tests.
 void nameDisk(Disk &disk, const QString &label, const QString &sysRoot = QStringLiteral("/"));
 

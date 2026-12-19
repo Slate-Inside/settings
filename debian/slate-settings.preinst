@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+# Slate Settings answers for KDE System Settings: its two commands open
+# the Slate window (or a module on its own), and KDE's menu entry moves
+# out of the menu. Which other KDE entries show in the menu is decided
+# by the desktop entries of Slate, not here. Everything is put back when
+# slate-settings is removed.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    dpkg-divert --package slate-settings --add --rename \
+        --divert /usr/bin/systemsettings.kde /usr/bin/systemsettings
+    dpkg-divert --package slate-settings --add --rename \
+        --divert /usr/bin/kcmshell6.kde /usr/bin/kcmshell6
+    mkdir -p /usr/share/slate-settings/kde
+    dpkg-divert --package slate-settings --add --rename \
+        --divert /usr/share/slate-settings/kde/systemsettings.desktop \
+        /usr/share/applications/systemsettings.desktop
+
+    # test builds moved these two aside as well: put them back
+    for entry in org.kde.kinfocenter org.kde.kmenuedit; do
+        if [ "$(dpkg-divert --listpackage /usr/share/applications/$entry.desktop)" = slate-settings ]; then
+            dpkg-divert --package slate-settings --remove --rename \
+                --divert /usr/share/slate-settings/kde/$entry.desktop \
+                /usr/share/applications/$entry.desktop
+        fi
+    done
+fi
+#DEBHELPER#

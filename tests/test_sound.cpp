@@ -3,7 +3,7 @@
 // balance arithmetic, which streams the mixer leaves out, the profile
 // a card comes back on with, and the microphone level meter. The models
 // themselves are tried against a private PipeWire when one is running
-// (RAYE_TEST_PULSE=1, set by the render harness).
+// (SLATE_TEST_PULSE=1, set by the render harness).
 #include "sound.h"
 
 #include <KLocalizedString>
@@ -19,7 +19,7 @@ class TestSound : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
     }
 
     void volume()
@@ -106,7 +106,7 @@ private Q_SLOTS:
         QCOMPARE(appIcon({}), QStringLiteral("applications-multimedia"));
         QVERIFY(isHiddenStream({{QStringLiteral("media.role"), QStringLiteral("event")}}));
         QVERIFY(isHiddenStream({{QStringLiteral("application.id"), QStringLiteral("org.kde.kmixd")}}));
-        QVERIFY(isHiddenStream({{QStringLiteral("application.id"), QStringLiteral("org.raye.settings")}}));
+        QVERIFY(isHiddenStream({{QStringLiteral("application.id"), QStringLiteral("org.slate.settings")}}));
         QVERIFY(!isHiddenStream({{QStringLiteral("media.role"), QStringLiteral("music")}}));
     }
 
@@ -174,7 +174,7 @@ private Q_SLOTS:
     // two outputs and a microphone): the models fill and react.
     void liveServer()
     {
-        if (qEnvironmentVariable("RAYE_TEST_PULSE") != QLatin1String("1"))
+        if (qEnvironmentVariable("SLATE_TEST_PULSE") != QLatin1String("1"))
             QSKIP("no private sound server for this run");
         SoundDevices outputs;
         QTRY_VERIFY_WITH_TIMEOUT(outputs.rowCount() >= 2, 5000);

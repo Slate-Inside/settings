@@ -71,14 +71,14 @@ class TestMultitasking : public QObject
             QDir(dir).removeRecursively();
             QDir().mkpath(dir);
         }
-        for (const char *name : {"kwinrc", "rayeshellrc", "dolphinrc", "kdeglobals", "krdpserverrc"})
+        for (const char *name : {"kwinrc", "slateshellrc", "dolphinrc", "kdeglobals", "krdpserverrc"})
             KSharedConfig::openConfig(QString::fromLatin1(name))->reparseConfiguration();
     }
 
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         m_home = m_dir.filePath(QStringLiteral("config"));
         m_system = m_dir.filePath(QStringLiteral("xdg"));
@@ -109,12 +109,12 @@ private Q_SLOTS:
         QVERIFY(!m.taskbarAllDesktopsAvailable());
     }
 
-    // Raye's defaults in /etc/xdg are read, the user's copy wins
+    // Slate's defaults in /etc/xdg are read, the user's copy wins
     void multitaskingSystemDefaults()
     {
         writeFile(m_system + QStringLiteral("/kwinrc"),
-                  "[TabBox]\nDesktopMode=0\nShowDesktopMode=1\n[Script-org.raye.snap]\nSnapBar=false\n");
-        writeFile(user(QStringLiteral("kwinrc")), "[Script-org.raye.snap]\nSnapBar=true\n");
+                  "[TabBox]\nDesktopMode=0\nShowDesktopMode=1\n[Script-org.slate.snap]\nSnapBar=false\n");
+        writeFile(user(QStringLiteral("kwinrc")), "[Script-org.slate.snap]\nSnapBar=true\n");
         MultitaskingSettings m;
         QVERIFY(m.altTabAllDesktops());
         QVERIFY(m.altTabShowsDesktop());
@@ -136,7 +136,7 @@ private Q_SLOTS:
         m.setSnapLayoutsOnHover(false);
         m.setSnapBar(false);
         m.setSnapAssist(false);
-        const QString snap = QStringLiteral("Script-org.raye.snap");
+        const QString snap = QStringLiteral("Script-org.slate.snap");
         QCOMPARE(entry(user(QStringLiteral("kwinrc")), snap, QStringLiteral("SnapLayoutsOnHover")), QStringLiteral("false"));
         QCOMPARE(entry(user(QStringLiteral("kwinrc")), snap, QStringLiteral("SnapBar")), QStringLiteral("false"));
         QCOMPARE(entry(user(QStringLiteral("kwinrc")), snap, QStringLiteral("SnapAssist")), QStringLiteral("false"));
@@ -149,7 +149,7 @@ private Q_SLOTS:
         QCOMPARE(entry(user(QStringLiteral("kwinrc")), QStringLiteral("TabBox"), QStringLiteral("DesktopMode")), QStringLiteral("1"));
 
         m.setTaskbarAllDesktops(true);
-        QCOMPARE(entry(user(QStringLiteral("rayeshellrc")), QStringLiteral("Taskbar"), QStringLiteral("AllDesktops")), QStringLiteral("true"));
+        QCOMPARE(entry(user(QStringLiteral("slateshellrc")), QStringLiteral("Taskbar"), QStringLiteral("AllDesktops")), QStringLiteral("true"));
 
         // a fresh look at the files says the same
         MultitaskingSettings again;
@@ -163,12 +163,12 @@ private Q_SLOTS:
     // system defaults; a user's own copy does not count
     void taskbarRowNeedsTheShell()
     {
-        writeFile(user(QStringLiteral("rayeshellrc")), "[Taskbar]\nAllDesktops=true\n");
-        QVERIFY(!MultitaskingSettings::systemDefines(QStringLiteral("rayeshellrc"), QStringLiteral("Taskbar"), QStringLiteral("AllDesktops")));
+        writeFile(user(QStringLiteral("slateshellrc")), "[Taskbar]\nAllDesktops=true\n");
+        QVERIFY(!MultitaskingSettings::systemDefines(QStringLiteral("slateshellrc"), QStringLiteral("Taskbar"), QStringLiteral("AllDesktops")));
         QVERIFY(!MultitaskingSettings().taskbarAllDesktopsAvailable());
-        writeFile(m_system + QStringLiteral("/rayeshellrc"), "[Taskbar]\nAlignment=center\nAllDesktops=false\n");
-        QVERIFY(MultitaskingSettings::systemDefines(QStringLiteral("rayeshellrc"), QStringLiteral("Taskbar"), QStringLiteral("AllDesktops")));
-        QVERIFY(!MultitaskingSettings::systemDefines(QStringLiteral("rayeshellrc"), QStringLiteral("Taskbar"), QStringLiteral("Nope")));
+        writeFile(m_system + QStringLiteral("/slateshellrc"), "[Taskbar]\nAlignment=center\nAllDesktops=false\n");
+        QVERIFY(MultitaskingSettings::systemDefines(QStringLiteral("slateshellrc"), QStringLiteral("Taskbar"), QStringLiteral("AllDesktops")));
+        QVERIFY(!MultitaskingSettings::systemDefines(QStringLiteral("slateshellrc"), QStringLiteral("Taskbar"), QStringLiteral("Nope")));
         MultitaskingSettings m;
         QVERIFY(m.taskbarAllDesktopsAvailable());
         QVERIFY(m.taskbarAllDesktops());
@@ -185,9 +185,9 @@ private Q_SLOTS:
         a.setShowHidden(true);
         a.setEndTask(true);
         QCOMPARE(changed.count(), 3);
-        QCOMPARE(entry(user(QStringLiteral("dolphinrc")), QStringLiteral("Raye"), QStringLiteral("ShowExtensions")), QStringLiteral("true"));
-        QCOMPARE(entry(user(QStringLiteral("dolphinrc")), QStringLiteral("Raye"), QStringLiteral("ShowHidden")), QStringLiteral("true"));
-        QCOMPARE(entry(user(QStringLiteral("rayeshellrc")), QStringLiteral("Taskbar"), QStringLiteral("EndTask")), QStringLiteral("true"));
+        QCOMPARE(entry(user(QStringLiteral("dolphinrc")), QStringLiteral("Slate"), QStringLiteral("ShowExtensions")), QStringLiteral("true"));
+        QCOMPARE(entry(user(QStringLiteral("dolphinrc")), QStringLiteral("Slate"), QStringLiteral("ShowHidden")), QStringLiteral("true"));
+        QCOMPARE(entry(user(QStringLiteral("slateshellrc")), QStringLiteral("Taskbar"), QStringLiteral("EndTask")), QStringLiteral("true"));
         AdvancedSettings again;
         QVERIFY(again.showExtensions());
         QVERIFY(again.endTask());
@@ -228,7 +228,7 @@ private Q_SLOTS:
 
         AdvancedSettings a;
         QCOMPARE(a.terminals().size(), 2);
-        // nothing chosen: the one Raye ships
+        // nothing chosen: the one Slate ships
         QCOMPARE(a.terminal(), QStringLiteral("org.kde.konsole.desktop"));
         a.setTerminal(QStringLiteral("aaa-term.desktop"));
         QCOMPARE(entry(user(QStringLiteral("kdeglobals")), QStringLiteral("General"), QStringLiteral("TerminalService")), QStringLiteral("aaa-term.desktop"));
@@ -319,7 +319,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + file));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + file));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));

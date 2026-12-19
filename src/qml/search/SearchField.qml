@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // "Find a setting": the search box of Settings. On the launch screen it
-// is a pill 48 px high (the one place Raye is rounder than Windows); in
+// is a pill 48 px high (the one place Slate is rounder than Windows); in
 // the navigation pane, compact, a 36 px field. Typing drops the
 // suggestions under it. Up and Down walk them, Enter opens the one
 // chosen, or the results page when none is; Esc closes them, then
@@ -12,7 +12,7 @@
 import QtQuick
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 FocusScope {
     id: field

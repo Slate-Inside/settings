@@ -55,7 +55,7 @@ class TestDefaultApps : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         m_config = m_dir.filePath(QStringLiteral("config"));
         m_xdg = m_dir.filePath(QStringLiteral("xdg"));

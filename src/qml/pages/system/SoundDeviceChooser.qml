@@ -4,7 +4,7 @@
 // Picking one makes it the one apps use, at once.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ColumnLayout {
     id: chooser
@@ -54,6 +54,6 @@ ColumnLayout {
     Card {
         visible: repeater.count === 0
         title: chooser.emptyText
-        iconName: "org.raye.settings-status-info"
+        iconName: "org.slate.settings-status-info"
     }
 }

@@ -45,7 +45,7 @@ QString localized(const QSettings &ini, const QString &key, const QString &lang)
 SoundTheme::SoundTheme(QObject *parent)
     : QObject(parent)
     , m_config(KSharedConfig::openConfig(QStringLiteral("kdeglobals")))
-    , m_shell(KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::SimpleConfig))
+    , m_shell(KSharedConfig::openConfig(QStringLiteral("slateshellrc"), KConfig::SimpleConfig))
 {
 }
 

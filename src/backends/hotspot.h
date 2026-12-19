@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Mobile hotspot: share this computer's internet over Wi-Fi.
 //
-// The hotspot is one saved NetworkManager connection named "Raye
+// The hotspot is one saved NetworkManager connection named "Slate
 // hotspot" (Wi-Fi in access point mode, IPv4 shared). It is made the
 // first time it is turned on or edited.
 #pragma once

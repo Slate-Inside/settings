@@ -29,11 +29,11 @@ void writeWobbly(const KSharedConfigPtr &kwin, bool on)
 QStringList kwinEffects(const QString &id)
 {
     if (id == QLatin1String("window-open"))
-        return {QStringLiteral("raye_windowsEnabled")};
+        return {QStringLiteral("slate_windowsEnabled")};
     if (id == QLatin1String("minimize"))
-        return {QStringLiteral("squashEnabled"), QStringLiteral("raye_maximizeEnabled")};
+        return {QStringLiteral("squashEnabled"), QStringLiteral("slate_maximizeEnabled")};
     if (id == QLatin1String("menus"))
-        return {QStringLiteral("raye_popupsEnabled"), QStringLiteral("slidingpopupsEnabled")};
+        return {QStringLiteral("slate_popupsEnabled"), QStringLiteral("slidingpopupsEnabled")};
     if (id == QLatin1String("desktops"))
         return {QStringLiteral("slideEnabled")};
     if (id == QLatin1String("transparency"))
@@ -45,7 +45,7 @@ void writePlugins(const KSharedConfigPtr &kwin, const QStringList &keys, bool on
 {
     KConfigGroup g = kwin->group(plugins);
     for (const QString &key : keys) {
-        // on: back to the system's default (on in Raye)
+        // on: back to the system's default (on in Slate)
         if (on)
             g.deleteEntry(key, KConfig::Notify);
         else
@@ -65,7 +65,7 @@ PerformanceSettings::PerformanceSettings(QObject *parent)
     : QObject(parent)
     , m_globals(KSharedConfig::openConfig(QStringLiteral("kdeglobals")))
     , m_kwin(KSharedConfig::openConfig(QStringLiteral("kwinrc")))
-    , m_raye(KSharedConfig::openConfig(QStringLiteral("rayerc")))
+    , m_slate(KSharedConfig::openConfig(QStringLiteral("slaterc")))
 {
     m_lowEnd = isLowEnd(QString(), memoryKiB());
     m_wobblyAvailable = isPlasmaSession(qEnvironmentVariable("XDG_CURRENT_DESKTOP"));
@@ -86,7 +86,7 @@ void PerformanceSettings::reload()
 {
     m_globals->reparseConfiguration();
     m_kwin->reparseConfiguration();
-    m_raye->reparseConfiguration();
+    m_slate->reparseConfiguration();
     Q_EMIT changed();
 }
 
@@ -103,11 +103,11 @@ bool PerformanceSettings::effect(const QString &id) const
     if (id == QLatin1String("animations"))
         return m_globals->group(QStringLiteral("KDE")).readEntry("AnimationDurationFactor", 1.0) > 0;
     if (id == QLatin1String("transparency")) {
-        if (!m_globals->group(QStringLiteral("Raye")).readEntry("TransparencyEffects", true))
+        if (!m_globals->group(QStringLiteral("Slate")).readEntry("TransparencyEffects", true))
             return false;
     } else if (id == QLatin1String("shadows")) {
         // the window border writes the name, an older file may hold the number
-        const QString size = m_raye->group(QStringLiteral("Common")).readEntry("ShadowSize", QString());
+        const QString size = m_slate->group(QStringLiteral("Common")).readEntry("ShadowSize", QString());
         return size != QLatin1String("ShadowNone") && size != QLatin1String("0");
     }
     const QStringList keys = kwinEffects(id);
@@ -133,12 +133,12 @@ void PerformanceSettings::write(const QString &id, bool on)
     } else if (id == QLatin1String("transparency")) {
         writeTransparency(on);
     } else if (id == QLatin1String("shadows")) {
-        KConfigGroup g = m_raye->group(QStringLiteral("Common"));
+        KConfigGroup g = m_slate->group(QStringLiteral("Common"));
         if (on)
             g.deleteEntry("ShadowSize", KConfig::Notify);
         else
             g.writeEntry("ShadowSize", QStringLiteral("ShadowNone"), KConfig::Notify);
-        m_raye->sync();
+        m_slate->sync();
     } else {
         writePlugins(m_kwin, kwinEffects(id), on);
     }
@@ -147,10 +147,10 @@ void PerformanceSettings::write(const QString &id, bool on)
 void PerformanceSettings::writeTransparency(bool on)
 {
     KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
-    KConfigGroup raye = globals->group(QStringLiteral("Raye"));
-    raye.writeEntry("TransparencyEffects", on, KConfig::Notify);
+    KConfigGroup slate = globals->group(QStringLiteral("Slate"));
+    slate.writeEntry("TransparencyEffects", on, KConfig::Notify);
     globals->sync();
-    // Raye's surfaces follow the key; without the compositor's blur and
+    // Slate's surfaces follow the key; without the compositor's blur and
     // contrast Plasma's panels and menus are drawn opaque too
     writePlugins(KSharedConfig::openConfig(QStringLiteral("kwinrc")), kwinEffects(QStringLiteral("transparency")), on);
 }
@@ -174,7 +174,7 @@ void PerformanceSettings::setWobblyWindows(bool on)
     if (on && !effect(QStringLiteral("animations")))
         return;
     writeWobbly(m_kwin, on);
-    KConfigGroup g = m_globals->group(QStringLiteral("Raye"));
+    KConfigGroup g = m_globals->group(QStringLiteral("Slate"));
     g.writeEntry("VisualEffectsMode", QStringLiteral("custom"), KConfig::Notify);
     m_globals->sync();
     tell();
@@ -186,7 +186,7 @@ void PerformanceSettings::setEffect(const QString &id, bool on)
     if (!effectIds.contains(id) || effect(id) == on)
         return;
     write(id, on);
-    KConfigGroup g = m_globals->group(QStringLiteral("Raye"));
+    KConfigGroup g = m_globals->group(QStringLiteral("Slate"));
     g.writeEntry("VisualEffectsMode", QStringLiteral("custom"), KConfig::Notify);
     m_globals->sync();
     tell();
@@ -209,7 +209,7 @@ void PerformanceSettings::setMode(const QString &mode)
                 write(id, on);
         }
     }
-    KConfigGroup g = m_globals->group(QStringLiteral("Raye"));
+    KConfigGroup g = m_globals->group(QStringLiteral("Slate"));
     g.writeEntry("VisualEffectsMode", mode, KConfig::Notify);
     m_globals->sync();
     tell();
@@ -221,7 +221,7 @@ QString PerformanceSettings::mode() const
     int on = 0;
     for (const QString &id : effectIds)
         on += effect(id) ? 1 : 0;
-    return effectiveMode(m_globals->group(QStringLiteral("Raye")).readEntry("VisualEffectsMode", QString()), on,
+    return effectiveMode(m_globals->group(QStringLiteral("Slate")).readEntry("VisualEffectsMode", QString()), on,
                          effectIds.size(), m_lowEnd);
 }
 
@@ -317,7 +317,7 @@ void PerformanceSettings::askWobblySupport()
 }
 
 // the window manager loads and unloads effects and reads its file again;
-// the window borders and the Raye style reload on the same signal
+// the window borders and the Slate style reload on the same signal
 void PerformanceSettings::tell()
 {
     QDBusConnection bus = QDBusConnection::sessionBus();

@@ -139,7 +139,7 @@ private Q_SLOTS:
         QVERIFY(index.entry(QStringLiteral("system")));
         QVERIFY(index.entry(QStringLiteral("system/display")));
         QCOMPARE(index.entry(QStringLiteral("system/display#night-light"))->anchor, QStringLiteral("night-light"));
-        QCOMPARE(index.entry(QStringLiteral("system/display#night-light"))->icon, QStringLiteral("org.raye.settings-display"));
+        QCOMPARE(index.entry(QStringLiteral("system/display#night-light"))->icon, QStringLiteral("org.slate.settings-display"));
     }
 
     void badSources()
@@ -399,7 +399,7 @@ private Q_SLOTS:
         QVERIFY(!matches.isEmpty());
         QCOMPARE(matches.first().id, QStringLiteral("network/wifi"));
         QCOMPARE(matches.first().text, QStringLiteral("Wi-Fi"));
-        QCOMPARE(matches.first().iconName, QStringLiteral("org.raye.settings-wifi"));
+        QCOMPARE(matches.first().iconName, QStringLiteral("org.slate.settings-wifi"));
         QCOMPARE(matches.first().categoryRelevance, 70);
         QVERIFY(matches.first().relevance > 0 && matches.first().relevance <= 1);
         QVERIFY(matches.first().properties.value(QStringLiteral("subtext")).toString().contains(QStringLiteral("Network")));
@@ -408,7 +408,7 @@ private Q_SLOTS:
         QString program;
         QStringList arguments;
         QVERIFY(runnerCommand(index, QStringLiteral("system/display#night-light"), &program, &arguments));
-        QVERIFY(program.endsWith(QStringLiteral("raye-settings")));
+        QVERIFY(program.endsWith(QStringLiteral("slate-settings")));
         QCOMPARE(arguments, QStringList({QStringLiteral("--page"), QStringLiteral("system/display#night-light")}));
         // an id from outside is opened only when the index knows it
         QVERIFY(!runnerCommand(index, QStringLiteral("network/wifi; rm -rf ~"), &program, &arguments));

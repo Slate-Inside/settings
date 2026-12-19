@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// System › Recovery: restart to Windows, repair Raye, go back to a
+// System › Recovery: restart to Windows, repair Slate, go back to a
 // snapshot, reset the settings, advanced startup.
 //
 // The work is done by small programs next to Settings (data/libexec):
@@ -25,7 +25,7 @@ class Recovery : public QObject
     Q_OBJECT
     QML_ELEMENT
 
-    // a Windows boot entry that Raye can restart into, once
+    // a Windows boot entry that Slate can restart into, once
     Q_PROPERTY(bool windowsAvailable READ windowsAvailable NOTIFY availabilityChanged)
     // the system is a btrfs subvolume with snapshots
     Q_PROPERTY(bool goBackAvailable READ goBackAvailable NOTIFY availabilityChanged)
@@ -125,7 +125,7 @@ public:
     };
     static ResetStatus parseResetStatus(const QString &output);
 
-    // Where the programs are: the helpers' folder, raye-boot-windows,
+    // Where the programs are: the helpers' folder, slate-boot-windows,
     // and the folder the probes read / from. The tests point these at
     // fakes; the defaults are the installed paths.
     void setHelperDir(const QString &dir) { m_helperDir = dir; }

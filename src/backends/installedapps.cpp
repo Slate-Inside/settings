@@ -149,15 +149,15 @@ QList<InstalledApp> packageApps()
             QStringList{QStringLiteral("-W"), QStringLiteral("-f=${binary:Package}\\t${Version}\\t${Installed-Size}\\n")} + packages)
             .toUtf8());
     // what the desktop is made of cannot be removed from here (direct and
-    // transitive dependencies of raye-desktop / raye-system / raye-release)
-    QSet<QString> core{QStringLiteral("raye-settings"), QStringLiteral("raye-store"), QStringLiteral("raye-update"),
-                       QStringLiteral("raye-desktop"), QStringLiteral("raye-system"), QStringLiteral("raye-release"),
-                       QStringLiteral("raye-windows-apps"), QStringLiteral("raye-theme"), QStringLiteral("raye-shell"),
+    // transitive dependencies of slate-desktop / slate-system / slate-release)
+    QSet<QString> core{QStringLiteral("slate-settings"), QStringLiteral("slate-store"), QStringLiteral("slate-update"),
+                       QStringLiteral("slate-desktop"), QStringLiteral("slate-system"), QStringLiteral("slate-release"),
+                       QStringLiteral("slate-windows-apps"), QStringLiteral("slate-theme"), QStringLiteral("slate-shell"),
                        QStringLiteral("plasma-desktop"), QStringLiteral("plasma-workspace"), QStringLiteral("kwin-wayland"),
                        QStringLiteral("sddm")};
     const QString depends = run(QStringLiteral("dpkg-query"),
                                 {QStringLiteral("-W"), QStringLiteral("-f=${Depends}, ${Pre-Depends}\\n"),
-                                 QStringLiteral("raye-desktop"), QStringLiteral("raye-system"), QStringLiteral("raye-release")});
+                                 QStringLiteral("slate-desktop"), QStringLiteral("slate-system"), QStringLiteral("slate-release")});
     for (const QString &name : InstalledApps::parseDepends(depends))
         core.insert(name);
     const QString recursive = run(
@@ -165,7 +165,7 @@ QList<InstalledApp> packageApps()
         {QStringLiteral("depends"), QStringLiteral("--recurse"), QStringLiteral("--no-recommends"),
          QStringLiteral("--no-suggests"), QStringLiteral("--no-conflicts"), QStringLiteral("--no-breaks"),
          QStringLiteral("--no-replaces"), QStringLiteral("--no-enhances"),
-         QStringLiteral("raye-desktop"), QStringLiteral("raye-system"), QStringLiteral("raye-release")});
+         QStringLiteral("slate-desktop"), QStringLiteral("slate-system"), QStringLiteral("slate-release")});
     for (const QString &name : InstalledApps::parseAptCacheDepends(recursive))
         core.insert(name);
 
@@ -187,10 +187,10 @@ QList<InstalledApp> packageApps()
 
 QList<InstalledApp> windowsPrograms()
 {
-    const QString output = run(QStringLiteral("raye-windows"), {QStringLiteral("list"), QStringLiteral("--json")});
+    const QString output = run(QStringLiteral("slate-windows"), {QStringLiteral("list"), QStringLiteral("--json")});
     QList<InstalledApp> apps = InstalledApps::parseWindowsList(output.toUtf8());
     if (!apps.isEmpty())
-        InstalledApps::applyWindowsProfiles(apps, run(QStringLiteral("/usr/libexec/raye-windows-profile"), {}).toUtf8());
+        InstalledApps::applyWindowsProfiles(apps, run(QStringLiteral("/usr/libexec/slate-windows-profile"), {}).toUtf8());
     return apps;
 }
 
@@ -308,7 +308,7 @@ QList<InstalledApp> InstalledApps::parseWindowsList(const QByteArray &json)
         const QString icon = o.value(QStringLiteral("icon")).toString();
         if (QDir::isAbsolutePath(icon))
             a.iconSource = icon;
-        a.iconName = QStringLiteral("raye-windows-program");
+        a.iconName = QStringLiteral("slate-windows-program");
         a.removable = o.value(QStringLiteral("removable")).toBool(true);
         const QJsonArray desktop = o.value(QStringLiteral("desktopFiles")).toArray();
         if (!desktop.isEmpty())
@@ -591,10 +591,10 @@ bool InstalledApps::uninstall(const QString &id)
     QString program;
     QStringList arguments;
     if (a->source == QLatin1String("windows")) {
-        program = QStringLiteral("raye-windows");
+        program = QStringLiteral("slate-windows");
         arguments = {QStringLiteral("uninstall"), a->space, a->key, QStringLiteral("--json")};
     } else {
-        program = QStringLiteral("raye-store");
+        program = QStringLiteral("slate-store");
         arguments = {QStringLiteral("--uninstall"), a->source == QLatin1String("store") ? a->ref : a->appId};
     }
     const QString path = QStandardPaths::findExecutable(program);

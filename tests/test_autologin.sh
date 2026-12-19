@@ -11,28 +11,28 @@ check() { # description, then a command that must succeed
     what=$1; shift
     if "$@"; then echo "ok $what"; else echo "FAILED $what"; failed=1; fi
 }
-export RAYE_SDDM_CONF_DIR=$dir/conf.d RAYE_SDDM_HOME=$dir/sddm RAYE_SESSION_DIR=$dir/sessions
-export RAYE_TEST_UID=$(id -u)
+export SLATE_SDDM_CONF_DIR=$dir/conf.d SLATE_SDDM_HOME=$dir/sddm SLATE_SESSION_DIR=$dir/sessions
+export SLATE_TEST_UID=$(id -u)
 me=$(id -un)
-[ "$RAYE_TEST_UID" != 0 ] || { me=$(getent passwd 1 | cut -d: -f1); export RAYE_TEST_UID=1; }
+[ "$SLATE_TEST_UID" != 0 ] || { me=$(getent passwd 1 | cut -d: -f1); export SLATE_TEST_UID=1; }
 
 check "on writes my login" sh "$helper" on
-file=$dir/conf.d/zz-raye-autologin.conf
+file=$dir/conf.d/zz-slate-autologin.conf
 check "the file is there" test -f "$file"
 check "it names me" grep -qx "User=$me" "$file"
 check "it is in the section SDDM reads" grep -qx '\[Autologin\]' "$file"
 check "it picks the desktop session" grep -qx 'Session=plasma' "$file"
 check "everyone can read it (SDDM, Settings)" sh -c "[ \"\$(stat -c %a '$file')\" = 644 ]"
 check "--check says who" sh -c "[ \"\$(sh '$helper' --check)\" = '$me' ]"
-# read after sddm-raye.conf and sddm-theme-raye.conf
-check "it sorts after the packages' files" sh -c "[ \"\$(printf 'sddm-raye.conf\nsddm-theme-raye.conf\nzz-raye-autologin.conf\n' | LC_ALL=C sort | tail -1)\" = zz-raye-autologin.conf ]"
+# read after sddm-slate.conf and sddm-theme-slate.conf
+check "it sorts after the packages' files" sh -c "[ \"\$(printf 'sddm-slate.conf\nsddm-theme-slate.conf\nzz-slate-autologin.conf\n' | LC_ALL=C sort | tail -1)\" = zz-slate-autologin.conf ]"
 check "off takes it back" sh "$helper" off
 check "nothing is left" test ! -e "$file"
 check "off twice is fine" sh "$helper" off
 check "--check says nobody" sh -c "[ -z \"\$(sh '$helper' --check)\" ]"
 
 # only the caller: no way to name somebody else
-RAYE_TEST_UID=0 sh "$helper" on 2>/dev/null
+SLATE_TEST_UID=0 sh "$helper" on 2>/dev/null
 check "never the root account" test $? -eq 2
 sh "$helper" on someoneelse >/dev/null 2>&1
 check "an extra word changes nothing about who" grep -qx "User=$me" "$file"
@@ -41,13 +41,13 @@ sh "$helper" nonsense 2>/dev/null
 check "anything else is refused" test $? -eq 2
 # outside pkexec the test folder is honoured; under it, never
 mkdir -p "$dir/other"
-printf '[Autologin]\nUser=fromtestfolder\n' > "$dir/other/zz-raye-autologin.conf"
-check "the test folder is read outside pkexec" sh -c "RAYE_SDDM_CONF_DIR='$dir/other' sh '$helper' --check | grep -q fromtestfolder"
-check "pkexec ignores the test folder" sh -c "! PKEXEC_UID=$RAYE_TEST_UID RAYE_SDDM_CONF_DIR='$dir/other' sh '$helper' --check | grep -q fromtestfolder"
+printf '[Autologin]\nUser=fromtestfolder\n' > "$dir/other/zz-slate-autologin.conf"
+check "the test folder is read outside pkexec" sh -c "SLATE_SDDM_CONF_DIR='$dir/other' sh '$helper' --check | grep -q fromtestfolder"
+check "pkexec ignores the test folder" sh -c "! PKEXEC_UID=$SLATE_TEST_UID SLATE_SDDM_CONF_DIR='$dir/other' sh '$helper' --check | grep -q fromtestfolder"
 
 # what SDDM ends up with counts, not only our own file: the system folder,
 # the other files of /etc/sddm.conf.d and /etc/sddm.conf all take part
-export RAYE_SDDM_SYSTEM_DIR=$dir/system.d RAYE_SDDM_MAIN=$dir/sddm.conf
+export SLATE_SDDM_SYSTEM_DIR=$dir/system.d SLATE_SDDM_MAIN=$dir/sddm.conf
 mkdir -p "$dir/system.d"
 printf '[Autologin]\nUser=%s\n' "$me" > "$dir/conf.d/kde_settings.conf"
 check "--check says what SDDM reads" sh -c "[ \"\$(sh '$helper' --check)\" = '$me' ]"
@@ -73,29 +73,29 @@ printf '[Autologin]\nUser=%s\n' "$me" > "$dir/sddm.conf"
 sh "$helper" off 2>/dev/null
 check "off loses to sddm.conf and says so" test $? -ne 0
 rm -f "$dir/sddm.conf" "$file"
-check "pkexec ignores the test system folder" sh -c "printf '[Autologin]\nUser=fromtest\n' > '$dir/system.d/t.conf'; ! PKEXEC_UID=$RAYE_TEST_UID sh '$helper' --check | grep -q fromtest"
+check "pkexec ignores the test system folder" sh -c "printf '[Autologin]\nUser=fromtest\n' > '$dir/system.d/t.conf'; ! PKEXEC_UID=$SLATE_TEST_UID sh '$helper' --check | grep -q fromtest"
 rm -f "$dir/system.d/t.conf"
-unset RAYE_SDDM_SYSTEM_DIR RAYE_SDDM_MAIN
+unset SLATE_SDDM_SYSTEM_DIR SLATE_SDDM_MAIN
 
 # the desktop chosen in Personalization > Desktop environment (or on the
 # sign-in screen) is the one automatic sign-in opens
 mkdir -p "$dir/sddm/.config" "$dir/sessions"
-printf '[sessions]\n%s=raye-hyprland.desktop\n' "$me" > "$dir/sddm/.config/raye-signin.conf"
+printf '[sessions]\n%s=slate-hyprland.desktop\n' "$me" > "$dir/sddm/.config/slate-signin.conf"
 check "on with Hyprland chosen but not installed" sh "$helper" on
-check "opens Plasma, the desktop that is there" grep -qx 'Session=plasma' "$dir/conf.d/zz-raye-autologin.conf"
-touch "$dir/sessions/raye-hyprland.desktop"
+check "opens Plasma, the desktop that is there" grep -qx 'Session=plasma' "$dir/conf.d/zz-slate-autologin.conf"
+touch "$dir/sessions/slate-hyprland.desktop"
 check "on with Hyprland chosen" sh "$helper" on
-check "opens Hyprland" grep -qx 'Session=raye-hyprland.desktop' "$dir/conf.d/zz-raye-autologin.conf"
-printf '[sessions]\n%s=raye-plasma-standard.desktop\n' "$me" > "$dir/sddm/.config/raye-signin.conf"
-touch "$dir/sessions/raye-plasma-standard.desktop"
+check "opens Hyprland" grep -qx 'Session=slate-hyprland.desktop' "$dir/conf.d/zz-slate-autologin.conf"
+printf '[sessions]\n%s=slate-plasma-standard.desktop\n' "$me" > "$dir/sddm/.config/slate-signin.conf"
+touch "$dir/sessions/slate-plasma-standard.desktop"
 check "on with KDE Plasma (standard) chosen" sh "$helper" on
-check "opens KDE Plasma (standard)" grep -qx 'Session=raye-plasma-standard.desktop' "$dir/conf.d/zz-raye-autologin.conf"
-printf '[sessions]\nsomeoneelse=raye-hyprland.desktop\n' > "$dir/sddm/.config/raye-signin.conf"
+check "opens KDE Plasma (standard)" grep -qx 'Session=slate-plasma-standard.desktop' "$dir/conf.d/zz-slate-autologin.conf"
+printf '[sessions]\nsomeoneelse=slate-hyprland.desktop\n' > "$dir/sddm/.config/slate-signin.conf"
 check "on with Hyprland chosen by someone else" sh "$helper" on
-check "opens my own desktop" grep -qx 'Session=plasma' "$dir/conf.d/zz-raye-autologin.conf"
+check "opens my own desktop" grep -qx 'Session=plasma' "$dir/conf.d/zz-slate-autologin.conf"
 sh "$helper" off
 
 for file in autologin printing fingerprint-signin desktop-session; do
-    check "$file has a policy that runs it" grep -qs "/usr/libexec/raye-settings/$file<" "$SOURCE_DIR"/data/polkit/*.policy
+    check "$file has a policy that runs it" grep -qs "/usr/libexec/slate-settings/$file<" "$SOURCE_DIR"/data/polkit/*.policy
 done
 exit $failed

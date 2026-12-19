@@ -42,7 +42,7 @@ void scrub(QByteArray &secret)
 
 SignInSettings::SignInSettings(QObject *parent)
     : SignInSettings({QStringLiteral("/usr/lib/sddm/sddm.conf.d"), QStringLiteral("/etc/sddm.conf.d"), QStringLiteral("/etc/sddm.conf")},
-                     {QStringLiteral("pkexec"), QStringLiteral(RAYE_LIBEXECDIR "/autologin")},
+                     {QStringLiteral("pkexec"), QStringLiteral(SLATE_LIBEXECDIR "/autologin")},
                      QStringLiteral("passwd"), QStringLiteral("powerdevilrc"), loginName(), parent)
 {
     m_walletFollower = &SignInSettings::followWithWallet;
@@ -192,7 +192,7 @@ void SignInSettings::setLockWhenAway(bool on)
 
 bool SignInSettings::restartApps() const
 {
-    // the session manager's own default restores; Raye's /etc/xdg file says no
+    // the session manager's own default restores; Slate's /etc/xdg file says no
     const QString mode = m_session->group(QStringLiteral("General")).readEntry("loginMode", QStringLiteral("restorePreviousLogout"));
     return mode != QLatin1String("emptySession");
 }

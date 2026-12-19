@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.slate.settings.runner
+Exec=/usr/libexec/slate-settings/slate-settings-runner

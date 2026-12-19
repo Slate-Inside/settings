@@ -18,7 +18,7 @@
 
 using ModuleKeywordMap = QHash<QString, ModuleKeywords>;
 
-// ~/.cache/raye-settings/module-keywords
+// ~/.cache/slate-settings/module-keywords
 QString moduleKeywordFile();
 // What the copy depends on: the layout and search folders the installed
 // Settings reads, and the folders of the settings modules.

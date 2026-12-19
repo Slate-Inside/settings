@@ -6,7 +6,7 @@
 import QtQuick
 import QtQuick.Window
 import org.kde.layershell as LayerShell
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: identify
@@ -44,7 +44,7 @@ Item {
             LayerShell.Window.exclusionZone: -1
             LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
             LayerShell.Window.activateOnShow: false
-            LayerShell.Window.scope: "raye-display-identify"
+            LayerShell.Window.scope: "slate-display-identify"
 
             screen: modelData
             visible: identify.showing && output !== undefined

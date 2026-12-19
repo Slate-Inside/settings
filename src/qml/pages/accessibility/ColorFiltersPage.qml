@@ -4,7 +4,7 @@
 // the top shows the colours the filters change.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -43,7 +43,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-color-filters"
+        iconName: "org.slate.settings-color-filters"
         iconFallback: "preferences-desktop-color"
         title: i18n("Color filters")
         description: i18n("Change the colors of the whole screen to make them easier to tell apart")
@@ -108,7 +108,7 @@ PageScaffold {
     }
 
     SliderCard {
-        iconName: "org.raye.settings-color-filters"
+        iconName: "org.slate.settings-color-filters"
         iconFallback: "preferences-desktop-color"
         title: i18n("Intensity")
         description: i18n("How strongly the filter changes the colors")

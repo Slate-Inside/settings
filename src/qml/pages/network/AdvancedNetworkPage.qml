@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Network & internet › Advanced network settings: every adapter with
-// Disable / Enable, KDE's window for what Raye does not draw, and the
+// Disable / Enable, KDE's window for what Slate does not draw, and the
 // network reset.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "networktext.js" as Net
 
 PageScaffold {
@@ -41,7 +41,7 @@ PageScaffold {
             id: adapter
             required property var modelData
             Layout.fillWidth: true
-            iconName: modelData.kind === "wifi" ? "org.raye.settings-wifi" : modelData.kind === "ethernet" ? "org.raye.settings-ethernet" : "network-mobile"
+            iconName: modelData.kind === "wifi" ? "org.slate.settings-wifi" : modelData.kind === "ethernet" ? "org.slate.settings-ethernet" : "network-mobile"
             iconFallback: modelData.kind === "wifi" ? "network-wireless" : "network-wired"
             title: modelData.description
             description: Net.styled(modelData.statusText)
@@ -87,7 +87,7 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         searchId: "more-adapter-options"
-        iconName: "org.raye.settings-network-advanced"
+        iconName: "org.slate.settings-network-advanced"
         iconFallback: "preferences-system-network"
         title: i18nc("@label", "More network adapter options")
         description: i18nc("@info", "Bridges, VLANs, 802.1X and every setting of a connection, in a separate window")
@@ -99,7 +99,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         searchId: "network-reset"
-        iconName: "org.raye.settings-recovery"
+        iconName: "org.slate.settings-recovery"
         iconFallback: "view-refresh"
         title: i18nc("@label", "Network reset")
         description: netStatus.resetting ? i18nc("@info", "Resetting…")

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Personalization > Start and its Folders page: rayeshellrc [Start], which
+// Personalization > Start and its Folders page: slateshellrc [Start], which
 // the Start menu follows at once (KConfig::Notify).
 //
 // The shell lists some keys it does not read yet. A row for one of those

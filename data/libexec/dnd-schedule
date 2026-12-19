@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Do not disturb "during these times", from Settings > System >
-# Notifications. Run by raye-dnd-schedule.timer at the start time and at
+# Notifications. Run by slate-dnd-schedule.timer at the start time and at
 # sign-in: inside the window it turns do not disturb on until the end
 # time, by writing plasmanotifyrc [DoNotDisturb] Until, which the
 # notification server follows at once. Outside the window it does nothing,
@@ -9,7 +9,7 @@
 #
 #   dnd-schedule [--now "YYYY-MM-DD HH:MM"]
 #
-# The schedule is raye-settingsrc [DoNotDisturbSchedule]:
+# The schedule is slate-settingsrc [DoNotDisturbSchedule]:
 #   Enabled=true, Start=HH:MM, End=HH:MM, Days=everyday|weekdays|weekends
 # An end at or before the start is the next morning.
 set -u
@@ -33,7 +33,7 @@ else
 fi
 
 case ${XDG_CONFIG_HOME:-} in /*) config_home=$XDG_CONFIG_HOME ;; *) config_home=${HOME:-}/.config ;; esac
-conf=$config_home/raye-settingsrc
+conf=$config_home/slate-settingsrc
 [ -f "$conf" ] || exit 0
 
 enabled=false start= end= days=everyday

@@ -122,7 +122,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/system/DisplayPage.qml")));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/system/DisplayPage.qml")));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));

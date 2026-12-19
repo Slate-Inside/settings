@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Start > Folders: the folders next to the power button.
 //
-// The switches are saved in rayeshellrc. While the menu does not draw these
+// The switches are saved in slateshellrc. While the menu does not draw these
 // folders, the page says so: a switch that seems to do nothing is worse
 // than one that admits it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -18,7 +18,7 @@ PageScaffold {
     StartSettings { id: start }
 
     readonly property var rows: [
-        { id: "settings", icon: "org.raye.settings-system", fallback: "preferences-system", title: i18nc("@item folder on Start", "Settings") },
+        { id: "settings", icon: "org.slate.settings-system", fallback: "preferences-system", title: i18nc("@item folder on Start", "Settings") },
         { id: "files", icon: "system-file-manager", fallback: "folder", title: i18nc("@item folder on Start", "Files") },
         { id: "documents", icon: "folder-documents", fallback: "folder", title: i18nc("@item folder on Start", "Documents") },
         { id: "downloads", icon: "folder-download", fallback: "folder", title: i18nc("@item folder on Start", "Downloads") },
@@ -33,7 +33,7 @@ PageScaffold {
         objectName: "notShownYet"
         Layout.fillWidth: true
         visible: !start.foldersFollowed
-        iconName: "org.raye.settings-status-info"
+        iconName: "org.slate.settings-status-info"
         iconFallback: "dialog-information"
         title: i18nc("@title", "Not on Start yet")
         description: i18nc("@info", "Start doesn't show these folders yet. Your choices are kept for when it does.")

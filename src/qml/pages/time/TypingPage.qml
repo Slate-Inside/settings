@@ -3,7 +3,7 @@
 // key repeats, and where to add a layout.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -34,7 +34,7 @@ PageScaffold {
 
     Expander {
         id: layouts
-        iconName: "org.raye.settings-typing"
+        iconName: "org.slate.settings-typing"
         iconFallback: "input-keyboard"
         title: i18n("Keyboard layouts")
         description: keyboard.layouts.map((l) => l.name).join(", ")
@@ -84,7 +84,7 @@ PageScaffold {
 
     SliderCard {
         id: delayCard
-        iconName: "org.raye.settings-typing"
+        iconName: "org.slate.settings-typing"
         iconFallback: "input-keyboard"
         title: i18n("Repeat delay")
         description: i18n("How long to hold a key before it starts repeating")
@@ -99,7 +99,7 @@ PageScaffold {
 
     SliderCard {
         id: rateCard
-        iconName: "org.raye.settings-typing"
+        iconName: "org.slate.settings-typing"
         iconFallback: "input-keyboard"
         title: i18n("Repeat rate")
         description: i18n("How fast a held key repeats")
@@ -113,7 +113,7 @@ PageScaffold {
     }
 
     Card {
-        iconName: "org.raye.settings-text-input"
+        iconName: "org.slate.settings-text-input"
         iconFallback: "edit-rename"
         title: i18n("Try it here")
         TextField {
@@ -130,7 +130,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-text-input"
+        iconName: "org.slate.settings-text-input"
         iconFallback: "tools-check-spelling"
         title: i18n("Highlight misspelled words")
         description: i18n("In apps that check spelling as you type")
@@ -142,7 +142,7 @@ PageScaffold {
 
     ComboCard {
         id: spellingLanguage
-        iconName: "org.raye.settings-language"
+        iconName: "org.slate.settings-language"
         iconFallback: "preferences-desktop-locale"
         title: i18n("Spelling language")
         searchId: "spelling-language"
@@ -156,14 +156,14 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-accessibility-keyboard"
+        iconName: "org.slate.settings-accessibility-keyboard"
         iconFallback: "preferences-desktop-accessibility"
         title: i18n("Accessibility keyboard settings")
         description: i18n("Sticky keys, filter keys and the on-screen keyboard")
         target: "accessibility/keyboard"
     }
     NavCard {
-        iconName: "org.raye.settings-language"
+        iconName: "org.slate.settings-language"
         iconFallback: "preferences-desktop-locale"
         title: i18n("Language & region")
         description: i18n("Display language, date and number formats")

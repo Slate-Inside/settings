@@ -4,7 +4,7 @@
 // with Copy.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "networktext.js" as Net
 
 PageScaffold {
@@ -19,7 +19,7 @@ PageScaffold {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s8
         visible: netStatus.ethernet.length === 0
-        iconName: "org.raye.settings-ethernet"
+        iconName: "org.slate.settings-ethernet"
         title: i18nc("@info", "No Ethernet adapter")
         message: netStatus.wording.noEthernet
     }
@@ -100,7 +100,7 @@ PageScaffold {
                 Layout.fillWidth: true
                 enabled: adapter.editable
                 searchId: "metered"
-                iconName: "org.raye.settings-network-advanced"
+                iconName: "org.slate.settings-network-advanced"
                 iconFallback: "network-limited"
                 title: i18nc("@label", "Metered connection")
                 description: i18nc("@info", "Some apps might work differently to use less data when you're connected to this network")
@@ -115,7 +115,7 @@ PageScaffold {
                 Layout.fillWidth: true
                 enabled: adapter.editable
                 searchId: "ip-assignment"
-                iconName: "org.raye.settings-network-advanced"
+                iconName: "org.slate.settings-network-advanced"
                 iconFallback: "network-server"
                 title: i18nc("@label", "IP assignment:")
                 description: adapter.modelData.ipAuto ? i18nc("@info IP assignment", "Automatic (DHCP)")
@@ -131,7 +131,7 @@ PageScaffold {
                 Layout.fillWidth: true
                 enabled: adapter.editable
                 searchId: "dns"
-                iconName: "org.raye.settings-network-advanced"
+                iconName: "org.slate.settings-network-advanced"
                 iconFallback: "network-server"
                 title: i18nc("@label", "DNS server assignment:")
                 description: {
@@ -172,7 +172,7 @@ PageScaffold {
 
             Card {
                 Layout.fillWidth: true
-                iconName: "org.raye.settings-network-advanced"
+                iconName: "org.slate.settings-network-advanced"
                 iconFallback: "preferences-system-network"
                 title: i18nc("@label", "Authentication and other settings")
                 description: i18nc("@info", "802.1X sign-in, MTU and more, in a separate window")

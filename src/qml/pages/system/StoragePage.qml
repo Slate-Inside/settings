@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// System › Storage: how full the Raye drive is and what fills it, Clean
+// System › Storage: how full the Slate drive is and what fills it, Clean
 // up for the files nobody needs, Storage Sense to do it on a schedule, and
 // the other drives.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -74,7 +74,7 @@ PageScaffold {
         Layout.bottomMargin: Theme.s3
         open: page.showResult && !storage.cleaning && page.problem !== "cancelled"
         severity: page.problem === "" ? "success" : "warning"
-        title: page.problem === "busy" ? i18nc("@info", "Raye Update is busy")
+        title: page.problem === "busy" ? i18nc("@info", "Slate Update is busy")
              : page.problem === "denied" ? i18nc("@info", "This needs root access")
              : page.problem !== "" ? i18nc("@info", "Some files couldn't be deleted")
              : i18nc("@info %1 is a size", "%1 freed", storage.formatSize(Math.max(0, page.freed)))
@@ -108,7 +108,7 @@ PageScaffold {
     Expander {
         id: sense
         searchId: "storage-sense"
-        iconName: "org.raye.settings-storage"
+        iconName: "org.slate.settings-storage"
         iconFallback: "drive-harddisk"
         title: i18nc("@label", "Storage Sense")
         description: i18nc("@info", "Free up space by itself: delete old files from the trash and Downloads, and clean up thumbnails")
@@ -244,7 +244,7 @@ PageScaffold {
     LinkCard {
         visible: storage.disksToolAvailable
         searchId: "disks-volumes"
-        iconName: "org.raye.settings-hardware"
+        iconName: "org.slate.settings-hardware"
         iconFallback: "partitionmanager"
         title: i18nc("@label", "Disks & volumes")
         description: i18nc("@info", "Format drives and change their partitions")

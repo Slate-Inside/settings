@@ -4,7 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: page
@@ -45,7 +45,7 @@ Item {
                 anchors.centerIn: parent
                 width: 48
                 height: 48
-                // Raye's page glyphs are drawn in colour: show them as they are
+                // Slate's page glyphs are drawn in colour: show them as they are
                 source: page.iconName
             }
         }

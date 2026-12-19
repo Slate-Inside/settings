@@ -6,7 +6,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 GridLayout {
     id: cards
@@ -44,7 +44,7 @@ GridLayout {
                 Layout.alignment: Qt.AlignTop
                 implicitWidth: 64
                 implicitHeight: 64
-                source: "org.raye.settings-chassis-" + (deviceCard.device.chassis || "desktop")
+                source: "org.slate.settings-chassis-" + (deviceCard.device.chassis || "desktop")
                 fallback: "computer"
             }
             ColumnLayout {

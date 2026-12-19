@@ -3,7 +3,7 @@
 // a live preview, and Apply (as Windows: the size changes only then).
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -59,10 +59,10 @@ PageScaffold {
     }
 
     Card {
-        iconName: "org.raye.settings-text-size"
+        iconName: "org.slate.settings-text-size"
         iconFallback: "format-font-size-more"
         title: i18n("Text size")
-        description: i18n("Make text bigger everywhere in Raye and your apps")
+        description: i18n("Make text bigger everywhere in Slate and your apps")
         searchId: "text-size"
 
         Row {
@@ -119,14 +119,14 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-fonts"
+        iconName: "org.slate.settings-fonts"
         iconFallback: "preferences-desktop-font"
         title: i18n("Fonts")
         description: i18n("Choose and install fonts")
         target: "personalization/fonts"
     }
     NavCard {
-        iconName: "org.raye.settings-display"
+        iconName: "org.slate.settings-display"
         iconFallback: "video-display"
         title: i18n("Display")
         description: i18n("Make everything bigger with Scale")

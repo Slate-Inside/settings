@@ -40,7 +40,7 @@ QString resolutionText(const QSize &size, bool recommended);
 // exact one is missing.
 QString modeFor(const KScreen::ModeList &modes, const QSize &size, double hz);
 
-// The scale Raye suggests for a screen, in percent: the pixel density
+// The scale Slate suggests for a screen, in percent: the pixel density
 // over 110 dpi (a desk screen seen from arm's length), to the nearest
 // 25 %, from 100 to 300. No physical size known: 100.
 int recommendedScale(const QSize &pixels, const QSize &millimetres);

@@ -18,7 +18,7 @@ const QByteArray smallLayout = R"({
   "home": {"aliases": ["kcm_landingpage"]},
   "tiles": [{"target": "system"}, {"target": "devices/touchpad", "summary": "Taps"}],
   "categories": [
-    {"id": "system", "name": "System", "name_fr": "Système", "icon": "org.raye.settings-system",
+    {"id": "system", "name": "System", "name_fr": "Système", "icon": "org.slate.settings-system",
      "icon_fallback": "preferences-system", "summary": "Display and sound",
      "landing": "pages/system/SystemPage.qml",
      "pages": [
@@ -75,27 +75,27 @@ class Relays
 public:
     Relays()
     {
-        const QString bin = QStringLiteral(BUILD_DIR "/bin/raye-settings");
-        m_real = QFileInfo::exists(bin) ? bin : QStringLiteral(BUILD_DIR "/raye-settings");
+        const QString bin = QStringLiteral(BUILD_DIR "/bin/slate-settings");
+        m_real = QFileInfo::exists(bin) ? bin : QStringLiteral(BUILD_DIR "/slate-settings");
         QDir root(m_dir.path());
         root.mkpath(QStringLiteral("bin"));
-        root.mkpath(QStringLiteral("data/raye-settings"));
-        QFile::copy(QStringLiteral(LAYOUT_FILE), root.filePath(QStringLiteral("data/raye-settings/layout.json")));
-        script(QStringLiteral("bin/raye-settings"),
-               "if [ \"$1\" = --knows ]; then exec \"$RAYE_TEST_BINARY\" \"$@\"; fi\n"
-               "printf 'raye|' >> \"$RAYE_TEST_LOG\"\n");
-        script(QStringLiteral("kcmshell6.kde"), "printf 'kcmshell|' >> \"$RAYE_TEST_LOG\"\n");
-        script(QStringLiteral("systemsettings.kde"), "printf 'systemsettings|' >> \"$RAYE_TEST_LOG\"\n");
-        script(QStringLiteral("bin/raye-taskmanager"), "printf 'taskmanager|' >> \"$RAYE_TEST_LOG\"\n");
+        root.mkpath(QStringLiteral("data/slate-settings"));
+        QFile::copy(QStringLiteral(LAYOUT_FILE), root.filePath(QStringLiteral("data/slate-settings/layout.json")));
+        script(QStringLiteral("bin/slate-settings"),
+               "if [ \"$1\" = --knows ]; then exec \"$SLATE_TEST_BINARY\" \"$@\"; fi\n"
+               "printf 'slate|' >> \"$SLATE_TEST_LOG\"\n");
+        script(QStringLiteral("kcmshell6.kde"), "printf 'kcmshell|' >> \"$SLATE_TEST_LOG\"\n");
+        script(QStringLiteral("systemsettings.kde"), "printf 'systemsettings|' >> \"$SLATE_TEST_LOG\"\n");
+        script(QStringLiteral("bin/slate-taskmanager"), "printf 'taskmanager|' >> \"$SLATE_TEST_LOG\"\n");
     }
 
     bool ready() const
     {
         return m_dir.isValid() && QFileInfo::exists(m_real)
-            && QFileInfo(m_dir.filePath(QStringLiteral("bin/raye-settings"))).isExecutable();
+            && QFileInfo(m_dir.filePath(QStringLiteral("bin/slate-settings"))).isExecutable();
     }
 
-    // RAYE_PROFILE of the session the relay runs in ("" for none)
+    // SLATE_PROFILE of the session the relay runs in ("" for none)
     QString profile;
 
     // runs data/<relay> with these arguments, returns what got started
@@ -107,22 +107,22 @@ public:
         env.insert(QStringLiteral("PATH"), m_dir.filePath(QStringLiteral("bin")) + QStringLiteral(":/usr/bin:/bin"));
         env.insert(QStringLiteral("XDG_DATA_HOME"), m_dir.filePath(QStringLiteral("data")));
         env.insert(QStringLiteral("XDG_DATA_DIRS"), m_dir.filePath(QStringLiteral("data")));
-        env.insert(QStringLiteral("RAYE_SETTINGS_LAYOUT"), m_dir.filePath(QStringLiteral("data/raye-settings/layout.json")));
-        env.insert(QStringLiteral("RAYE_TEST_BINARY"), m_real);
-        env.insert(QStringLiteral("RAYE_TEST_LOG"), m_dir.filePath(QStringLiteral("log")));
-        env.insert(QStringLiteral("RAYE_SETTINGS_KCMSHELL_REAL"), m_dir.filePath(QStringLiteral("kcmshell6.kde")));
-        env.insert(QStringLiteral("RAYE_SETTINGS_SYSTEMSETTINGS_REAL"), m_dir.filePath(QStringLiteral("systemsettings.kde")));
+        env.insert(QStringLiteral("SLATE_SETTINGS_LAYOUT"), m_dir.filePath(QStringLiteral("data/slate-settings/layout.json")));
+        env.insert(QStringLiteral("SLATE_TEST_BINARY"), m_real);
+        env.insert(QStringLiteral("SLATE_TEST_LOG"), m_dir.filePath(QStringLiteral("log")));
+        env.insert(QStringLiteral("SLATE_SETTINGS_KCMSHELL_REAL"), m_dir.filePath(QStringLiteral("kcmshell6.kde")));
+        env.insert(QStringLiteral("SLATE_SETTINGS_SYSTEMSETTINGS_REAL"), m_dir.filePath(QStringLiteral("systemsettings.kde")));
         env.insert(QStringLiteral("QT_QPA_PLATFORM"), QStringLiteral("offscreen"));
         if (!as.isEmpty())
-            env.insert(QStringLiteral("RAYE_SETTINGS_AS"), as);
+            env.insert(QStringLiteral("SLATE_SETTINGS_AS"), as);
         if (profile.isEmpty())
-            env.remove(QStringLiteral("RAYE_PROFILE"));
+            env.remove(QStringLiteral("SLATE_PROFILE"));
         else
-            env.insert(QStringLiteral("RAYE_PROFILE"), profile);
+            env.insert(QStringLiteral("SLATE_PROFILE"), profile);
         if (passThrough.isEmpty())
-            env.remove(QStringLiteral("RAYE_SETTINGS_KCMSHELL"));
+            env.remove(QStringLiteral("SLATE_SETTINGS_KCMSHELL"));
         else
-            env.insert(QStringLiteral("RAYE_SETTINGS_KCMSHELL"), passThrough);
+            env.insert(QStringLiteral("SLATE_SETTINGS_KCMSHELL"), passThrough);
         QProcess p;
         p.setProcessEnvironment(env);
         p.start(QStringLiteral("sh"), QStringList{QStringLiteral(SOURCE_DIR "/data/") + relay} + arguments);
@@ -139,7 +139,7 @@ private:
         QFile f(m_dir.filePath(name));
         if (!f.open(QIODevice::WriteOnly))
             return; // ready() is false then: the test says so
-        f.write("#!/bin/sh\n" + firstLines + "for a in \"$@\"; do printf '%s|' \"$a\" >> \"$RAYE_TEST_LOG\"; done\n");
+        f.write("#!/bin/sh\n" + firstLines + "for a in \"$@\"; do printf '%s|' \"$a\" >> \"$SLATE_TEST_LOG\"; done\n");
         f.close();
         f.setPermissions(f.permissions() | QFileDevice::ExeOwner);
     }
@@ -157,10 +157,10 @@ public:
     MaintainerScripts()
     {
         QDir(m_dir.path()).mkpath(QStringLiteral("bin"));
-        // what `dpkg-divert --listpackage` answers, from RAYE_TEST_LISTED
+        // what `dpkg-divert --listpackage` answers, from SLATE_TEST_LISTED
         tool(QStringLiteral("dpkg-divert"),
              "[ \"$1\" = --listpackage ] && {\n"
-             "    echo \"dpkg-divert $*\" >> \"$RAYE_TEST_LOG\"; printf '%s\\n' \"$RAYE_TEST_LISTED\"; exit 0; }\n");
+             "    echo \"dpkg-divert $*\" >> \"$SLATE_TEST_LOG\"; printf '%s\\n' \"$SLATE_TEST_LISTED\"; exit 0; }\n");
         // only the version sums are real
         tool(QStringLiteral("dpkg"), "[ \"$1\" = --compare-versions ] && exec /usr/bin/dpkg \"$@\"\n");
         tool(QStringLiteral("mkdir"), "");
@@ -174,11 +174,11 @@ public:
         QFile::remove(m_dir.filePath(QStringLiteral("log")));
         QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
         env.insert(QStringLiteral("PATH"), m_dir.filePath(QStringLiteral("bin")) + QStringLiteral(":/usr/bin:/bin"));
-        env.insert(QStringLiteral("RAYE_TEST_LOG"), m_dir.filePath(QStringLiteral("log")));
-        env.insert(QStringLiteral("RAYE_TEST_LISTED"), listed);
+        env.insert(QStringLiteral("SLATE_TEST_LOG"), m_dir.filePath(QStringLiteral("log")));
+        env.insert(QStringLiteral("SLATE_TEST_LISTED"), listed);
         QProcess p;
         p.setProcessEnvironment(env);
-        p.start(QStringLiteral("sh"), QStringList{QStringLiteral(SOURCE_DIR "/debian/raye-settings.") + script} + arguments);
+        p.start(QStringLiteral("sh"), QStringList{QStringLiteral(SOURCE_DIR "/debian/slate-settings.") + script} + arguments);
         p.waitForFinished(20000);
         m_exitCode = p.exitStatus() == QProcess::NormalExit ? p.exitCode() : -1;
         QFile log(m_dir.filePath(QStringLiteral("log")));
@@ -194,7 +194,7 @@ private:
         QFile f(m_dir.filePath(QStringLiteral("bin/") + name));
         if (!f.open(QIODevice::WriteOnly))
             return;
-        f.write("#!/bin/sh\n" + firstLines + "echo \"" + name.toUtf8() + " $*\" >> \"$RAYE_TEST_LOG\"\n");
+        f.write("#!/bin/sh\n" + firstLines + "echo \"" + name.toUtf8() + " $*\" >> \"$SLATE_TEST_LOG\"\n");
         f.close();
         f.setPermissions(f.permissions() | QFileDevice::ExeOwner);
     }
@@ -204,11 +204,11 @@ private:
 };
 
 const QString addSystemsettings = QStringLiteral(
-    "dpkg-divert --package raye-settings --add --rename --divert /usr/bin/systemsettings.kde /usr/bin/systemsettings");
+    "dpkg-divert --package slate-settings --add --rename --divert /usr/bin/systemsettings.kde /usr/bin/systemsettings");
 const QString addKcmshell = QStringLiteral(
-    "dpkg-divert --package raye-settings --add --rename --divert /usr/bin/kcmshell6.kde /usr/bin/kcmshell6");
+    "dpkg-divert --package slate-settings --add --rename --divert /usr/bin/kcmshell6.kde /usr/bin/kcmshell6");
 const QString addEntry = QStringLiteral(
-    "dpkg-divert --package raye-settings --add --rename --divert /usr/share/raye-settings/kde/systemsettings.desktop "
+    "dpkg-divert --package slate-settings --add --rename --divert /usr/share/slate-settings/kde/systemsettings.desktop "
     "/usr/share/applications/systemsettings.desktop");
 
 QString removing(QString add)
@@ -388,7 +388,7 @@ private Q_SLOTS:
         const Layout layout = parseLayout(smallLayout, QStringLiteral("fr"));
         QCOMPARE(layout.tiles.size(), 2);
         QCOMPARE(layout.tiles.at(0).name, QStringLiteral("Système"));
-        QCOMPARE(layout.tiles.at(0).icon, QStringLiteral("org.raye.settings-system"));
+        QCOMPARE(layout.tiles.at(0).icon, QStringLiteral("org.slate.settings-system"));
         QCOMPARE(layout.tiles.at(0).iconFallback, QStringLiteral("preferences-system"));
         // the tile may say its own words
         QCOMPARE(layout.tiles.at(1).name, QStringLiteral("Touchpad"));
@@ -445,7 +445,7 @@ private Q_SLOTS:
         writeFile(root + QStringLiteral("/sys/class/drm/card1/dev"), "226:1\n");
         // a boot entry of this system only
         writeFile(root + QStringLiteral("/sys/firmware/efi/efivars/Boot0000-8be4df61-93ca-11d0-a2fe-00aa00004b98"),
-                  bootEntry(u"Raye Linux"));
+                  bootEntry(u"SlateOS"));
         // fprintd is there, but no reader it knows
         writeFile(root + QStringLiteral("/usr/share/dbus-1/system-services/net.reactivated.Fprint.service"),
                   "[D-BUS Service]\n");
@@ -496,15 +496,15 @@ private Q_SLOTS:
         QTemporaryDir dir;
         QVERIFY(dir.isValid());
         const QString root = dir.path();
-        qunsetenv("RAYE_ACCOUNT_PREVIEW");
-        QVERIFY(!Requirements(root).has(QStringLiteral("raye-account")));
+        qunsetenv("SLATE_ACCOUNT_PREVIEW");
+        QVERIFY(!Requirements(root).has(QStringLiteral("slate-account")));
         // the switch alone is not enough: the pages need the module
-        writeFile(root + QStringLiteral("/etc/raye/account-preview"), "");
+        writeFile(root + QStringLiteral("/etc/slate/account-preview"), "");
         const QByteArray imports = qgetenv("QML_IMPORT_PATH");
         qputenv("QML_IMPORT_PATH", QByteArray(root.toUtf8() + "/qml"));
-        QVERIFY(!Requirements(root).has(QStringLiteral("raye-account")));
-        writeFile(root + QStringLiteral("/qml/org/raye/account/qmldir"), "module org.raye.account\n");
-        QVERIFY(Requirements(root).has(QStringLiteral("raye-account")));
+        QVERIFY(!Requirements(root).has(QStringLiteral("slate-account")));
+        writeFile(root + QStringLiteral("/qml/org/slate/account/qmldir"), "module org.slate.account\n");
+        QVERIFY(Requirements(root).has(QStringLiteral("slate-account")));
         qputenv("QML_IMPORT_PATH", imports);
     }
 
@@ -551,16 +551,16 @@ private Q_SLOTS:
     }
 
     // the launch screen answers for KDE's own landing page, and the
-    // first Raye pages were linked as raye:<page>
+    // first Slate pages were linked as slate:<page>
     void readsOldAndKdeNamesForHome()
     {
         std::unique_ptr<Router> r(router());
         QVERIFY(r->navigate(QStringLiteral("system/display")));
         QVERIFY(r->navigate(QStringLiteral("kcm_landingpage")));
         QVERIFY(r->atHome());
-        QVERIFY(r->navigate(QStringLiteral("raye:system/recovery")));
+        QVERIFY(r->navigate(QStringLiteral("slate:system/recovery")));
         QCOMPARE(r->route(), QStringLiteral("system/recovery"));
-        QCOMPARE(r->resolve(QStringLiteral("raye:nothing")), QString());
+        QCOMPARE(r->resolve(QStringLiteral("slate:nothing")), QString());
     }
 
     // QML gets the router main() built, not one of its own
@@ -633,7 +633,7 @@ private Q_SLOTS:
         for (const QString &name : {QStringLiteral("bluetooth"), QStringLiteral("touchpad"),
                                     QStringLiteral("tablet"), QStringLiteral("two-gpus"),
                                     QStringLiteral("windows"), QStringLiteral("btrfs"),
-                                    QStringLiteral("raye-account"), QStringLiteral("wifi"),
+                                    QStringLiteral("slate-account"), QStringLiteral("wifi"),
                                     QStringLiteral("online-accounts")})
             r.requirements().set(name, true);
         for (const Category &c : layout.categories) {
@@ -648,11 +648,11 @@ private Q_SLOTS:
                 }
             }
         }
-        // a module Raye has no page for is left to the real one
+        // a module Slate has no page for is left to the real one
         QVERIFY(!r.navigate(QStringLiteral("kcm_kwinrules")));
     }
 
-    // kcmshell6 is ours: a module with a Raye page opens it, any other
+    // kcmshell6 is ours: a module with a Slate page opens it, any other
     // is handed to KDE's command untouched, as KCMUtils and Plasma call
     // it
     void kcmshellRelay()
@@ -660,18 +660,18 @@ private Q_SLOTS:
         Relays relays;
         QVERIFY(relays.ready());
         const QString kcmshell = QStringLiteral("kcmshell6");
-        QCOMPARE(relays.run(kcmshell, {QStringLiteral("kcm_kscreen")}), QStringLiteral("raye|--page|kcm_kscreen|"));
+        QCOMPARE(relays.run(kcmshell, {QStringLiteral("kcm_kscreen")}), QStringLiteral("slate|--page|kcm_kscreen|"));
         QCOMPARE(relays.run(kcmshell, {QStringLiteral("kcm_kwinrules")}), QStringLiteral("kcmshell|kcm_kwinrules|"));
         // what the caller wants the module opened on rides as the anchor
         QCOMPARE(relays.run(kcmshell, {QStringLiteral("--args"), QStringLiteral("output"), QStringLiteral("kcm_kscreen")}),
-                 QStringLiteral("raye|--page|kcm_kscreen#output|"));
+                 QStringLiteral("slate|--page|kcm_kscreen#output|"));
         QCOMPARE(relays.run(kcmshell, {QStringLiteral("--args=output"), QStringLiteral("kcm_pulseaudio")}),
-                 QStringLiteral("raye|--page|kcm_pulseaudio#output|"));
+                 QStringLiteral("slate|--page|kcm_pulseaudio#output|"));
         // KCMLauncher.openSystemSettings() falls back to kcmshell6 when
         // systemsettings.desktop is gone (it is, here): module first,
         // then --args with the words joined by a space
         QCOMPARE(relays.run(kcmshell, {QStringLiteral("kcm_kscreen"), QStringLiteral("--args"), QStringLiteral("a b")}),
-                 QStringLiteral("raye|--page|kcm_kscreen#a b|"));
+                 QStringLiteral("slate|--page|kcm_kscreen#a b|"));
         QCOMPARE(relays.run(kcmshell, {QStringLiteral("kcm_kwinrules"), QStringLiteral("--args"), QStringLiteral("uuid")}),
                  QStringLiteral("kcmshell|kcm_kwinrules|--args|uuid|"));
         // KCMLauncher.open() with several modules: the first one decides
@@ -684,41 +684,41 @@ private Q_SLOTS:
                  QStringLiteral("kcmshell|--caption|kcm_kscreen|--icon|video-display|kcm_kwinrules|"));
         QCOMPARE(relays.run(kcmshell, {QStringLiteral("--list")}), QStringLiteral("kcmshell|--list|"));
         QCOMPARE(relays.run(kcmshell, {QStringLiteral("--help")}), QStringLiteral("kcmshell|--help|"));
-        // started by Raye Settings itself: never back to the window
+        // started by Slate Settings itself: never back to the window
         QCOMPARE(relays.run(kcmshell, {QStringLiteral("kcm_kscreen")}, QStringLiteral("pass-through")),
                  QStringLiteral("kcmshell|kcm_kscreen|"));
     }
 
     // systemsettings is ours too, and KDE's window never shows for a
-    // module: one without a Raye page opens on its own
+    // module: one without a Slate page opens on its own
     void systemsettingsRelay()
     {
         Relays relays;
         QVERIFY(relays.ready());
         const QString settings = QStringLiteral("systemsettings");
-        QCOMPARE(relays.run(settings, {}), QStringLiteral("raye|"));
-        QCOMPARE(relays.run(settings, {QStringLiteral("kcm_kscreen")}), QStringLiteral("raye|--page|kcm_kscreen|"));
+        QCOMPARE(relays.run(settings, {}), QStringLiteral("slate|"));
+        QCOMPARE(relays.run(settings, {QStringLiteral("kcm_kscreen")}), QStringLiteral("slate|--page|kcm_kscreen|"));
         QCOMPARE(relays.run(settings, {QStringLiteral("kcm_mouse.desktop")}),
-                 QStringLiteral("raye|--page|kcm_mouse.desktop|"));
+                 QStringLiteral("slate|--page|kcm_mouse.desktop|"));
         QCOMPARE(relays.run(settings, {QStringLiteral("kcm_kwinrules")}), QStringLiteral("kcmshell|kcm_kwinrules|"));
         QCOMPARE(relays.run(settings, {QStringLiteral("--args"), QStringLiteral("x"), QStringLiteral("kcm_kwinrules")}),
                  QStringLiteral("kcmshell|--args|x|kcm_kwinrules|"));
         QCOMPARE(relays.run(settings, {QStringLiteral("--list")}), QStringLiteral("systemsettings|--list|"));
-        // kinfocenter is a link to systemsettings: Info Center is Raye's
-        // About page, and its System Monitor is Raye's Task Manager
-        const QString about = QStringLiteral("raye|--page|system/about|");
+        // kinfocenter is a link to systemsettings: Info Center is Slate's
+        // About page, and its System Monitor is Slate's Task Manager
+        const QString about = QStringLiteral("slate|--page|system/about|");
         QCOMPARE(relays.run(settings, {}, {}, QStringLiteral("kinfocenter")), about);
         QCOMPARE(relays.run(settings, {}, {}, QStringLiteral("kinfocenter")).contains(QLatin1String("systemsettings")), false);
         QCOMPARE(relays.run(settings, {QStringLiteral("kcm_ksysguard")}, {}, QStringLiteral("kinfocenter")),
                  QStringLiteral("taskmanager|"));
         QCOMPARE(relays.run(settings, {QStringLiteral("kcm_systemmonitor")}, {}, QStringLiteral("kinfocenter")),
                  QStringLiteral("taskmanager|"));
-        // a page Raye has no answer for still opens KDE's Info Center
+        // a page Slate has no answer for still opens KDE's Info Center
         QCOMPARE(relays.run(settings, {QStringLiteral("kcm_opengl")}, {}, QStringLiteral("kinfocenter")),
                  QStringLiteral("systemsettings|kcm_opengl|"));
     }
 
-    // KDE Plasma (standard): KDE's own settings windows, never Raye's
+    // KDE Plasma (standard): KDE's own settings windows, never Slate's
     void kdesOwnSettingsInStandardPlasma()
     {
         Relays relays;
@@ -728,9 +728,9 @@ private Q_SLOTS:
         QCOMPARE(relays.run(QStringLiteral("systemsettings"), {QStringLiteral("kcm_kscreen")}),
                  QStringLiteral("systemsettings|kcm_kscreen|"));
         QCOMPARE(relays.run(QStringLiteral("kcmshell6"), {QStringLiteral("kcm_kscreen")}), QStringLiteral("kcmshell|kcm_kscreen|"));
-        relays.profile = QStringLiteral("raye");
+        relays.profile = QStringLiteral("slate");
         QCOMPARE(relays.run(QStringLiteral("systemsettings"), {QStringLiteral("kcm_kscreen")}),
-                 QStringLiteral("raye|--page|kcm_kscreen|"));
+                 QStringLiteral("slate|--page|kcm_kscreen|"));
     }
 
     // today's window is handed the module that was asked for by name,
@@ -770,11 +770,11 @@ private Q_SLOTS:
             {QStringLiteral("settings:system/storage"), QStringLiteral("system")},
             // asked for by name, the phone module is what was wanted
             {QStringLiteral("kcm_mobile_wifi"), QStringLiteral("kcm_mobile_wifi")},
-            // Raye's own pages and categories
-            {QStringLiteral("raye:update"), QStringLiteral("raye:update")},
-            {QStringLiteral("update"), QStringLiteral("raye:update")},
-            {QStringLiteral("update/raye-update"), QStringLiteral("raye:update")},
-            {QStringLiteral("privacy/device-security"), QStringLiteral("raye:security")},
+            // Slate's own pages and categories
+            {QStringLiteral("slate:update"), QStringLiteral("slate:update")},
+            {QStringLiteral("update"), QStringLiteral("slate:update")},
+            {QStringLiteral("update/slate-update"), QStringLiteral("slate:update")},
+            {QStringLiteral("privacy/device-security"), QStringLiteral("slate:security")},
             {QStringLiteral("network"), QStringLiteral("network")},
             // home is the window as it opens; the unknown goes on as it came
             {QString(), QString()},
@@ -786,7 +786,7 @@ private Q_SLOTS:
                      qPrintable(target + QStringLiteral(" gave ") + r.moduleFor(target)));
     }
 
-    // a second raye-settings, or the command line: the route moves and
+    // a second slate-settings, or the command line: the route moves and
     // the window is told what to open
     void handsOffALink()
     {
@@ -836,7 +836,7 @@ private Q_SLOTS:
         const QString listKmenuedit = QStringLiteral(
             "dpkg-divert --listpackage /usr/share/applications/org.kde.kmenuedit.desktop");
         const QStringList install = {addSystemsettings, addKcmshell,
-                                     QStringLiteral("mkdir -p /usr/share/raye-settings/kde"), addEntry,
+                                     QStringLiteral("mkdir -p /usr/share/slate-settings/kde"), addEntry,
                                      listKinfocenter, listKmenuedit};
         QCOMPARE(scripts.run(QStringLiteral("preinst"), {QStringLiteral("install")}), install);
         QCOMPARE(scripts.exitCode(), 0);
@@ -845,17 +845,17 @@ private Q_SLOTS:
         // a test build that moved KDE's two menu entries: they come back
         const QStringList restored = scripts.run(QStringLiteral("preinst"), {QStringLiteral("upgrade"),
                                                                               QStringLiteral("0.1~dev5")},
-                                                 QStringLiteral("raye-settings"));
+                                                 QStringLiteral("slate-settings"));
         QVERIFY(restored.contains(QStringLiteral(
-            "dpkg-divert --package raye-settings --remove --rename --divert "
-            "/usr/share/raye-settings/kde/org.kde.kinfocenter.desktop /usr/share/applications/org.kde.kinfocenter.desktop")));
+            "dpkg-divert --package slate-settings --remove --rename --divert "
+            "/usr/share/slate-settings/kde/org.kde.kinfocenter.desktop /usr/share/applications/org.kde.kinfocenter.desktop")));
         QVERIFY(restored.contains(QStringLiteral(
-            "dpkg-divert --package raye-settings --remove --rename --divert "
-            "/usr/share/raye-settings/kde/org.kde.kmenuedit.desktop /usr/share/applications/org.kde.kmenuedit.desktop")));
+            "dpkg-divert --package slate-settings --remove --rename --divert "
+            "/usr/share/slate-settings/kde/org.kde.kmenuedit.desktop /usr/share/applications/org.kde.kmenuedit.desktop")));
         QVERIFY(scripts.run(QStringLiteral("preinst"), {QStringLiteral("abort-upgrade")}).isEmpty());
 
         const QStringList all = {removing(addSystemsettings), removing(addKcmshell), removing(addEntry),
-                                 QStringLiteral("rmdir /usr/share/raye-settings/kde")};
+                                 QStringLiteral("rmdir /usr/share/slate-settings/kde")};
         for (const QString &why : {QStringLiteral("remove"), QStringLiteral("abort-install"), QStringLiteral("disappear")})
             QCOMPARE(scripts.run(QStringLiteral("postrm"), {why}), all);
         QVERIFY(scripts.run(QStringLiteral("postrm"), {QStringLiteral("purge")}).isEmpty());
@@ -867,7 +867,7 @@ private Q_SLOTS:
                  QStringList{removing(addKcmshell)});
         QCOMPARE(scripts.run(QStringLiteral("postrm"), {QStringLiteral("abort-upgrade"), QStringLiteral("0.1~dev4")}),
                  (QStringList{removing(addKcmshell), removing(addSystemsettings), removing(addEntry),
-                              QStringLiteral("rmdir /usr/share/raye-settings/kde")}));
+                              QStringLiteral("rmdir /usr/share/slate-settings/kde")}));
         QCOMPARE(scripts.exitCode(), 0);
     }
 
@@ -875,7 +875,7 @@ private Q_SLOTS:
     // built, the placeholder until then
     void everyPageHasAFileToShow()
     {
-        QVERIFY(QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/PlaceholderPage.qml")));
+        QVERIFY(QFile::exists(QStringLiteral(":/qt/qml/org/slate/settings/PlaceholderPage.qml")));
         QFile f(QStringLiteral(LAYOUT_FILE));
         QVERIFY(f.open(QIODevice::ReadOnly));
         Router r;
@@ -892,7 +892,7 @@ private Q_SLOTS:
                 QCOMPARE(url, inSources ? p.component : QStringLiteral("PlaceholderPage.qml"));
                 if (inSources) {
                     ++built;
-                    QVERIFY(QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/") + p.component));
+                    QVERIFY(QFile::exists(QStringLiteral(":/qt/qml/org/slate/settings/") + p.component));
                 }
             }
         }

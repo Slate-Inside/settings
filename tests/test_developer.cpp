@@ -77,8 +77,8 @@ private Q_SLOTS:
         fakes(dev);
         dev.setDeveloperMode(true);
         const QString env = read(dev.environmentFile());
-        QVERIFY(env.contains(QStringLiteral("QT_LOGGING_RULES=raye.*.debug=true")));
-        QVERIFY(read(m_tmp.path() + QStringLiteral("/config/raye-developerrc")).contains(QStringLiteral("DeveloperMode=true")));
+        QVERIFY(env.contains(QStringLiteral("QT_LOGGING_RULES=slate.*.debug=true")));
+        QVERIFY(read(m_tmp.path() + QStringLiteral("/config/slate-developerrc")).contains(QStringLiteral("DeveloperMode=true")));
         DeveloperSettings again;
         QVERIFY(again.developerMode());
         dev.setDeveloperMode(false);
@@ -178,7 +178,7 @@ private Q_SLOTS:
     {
         DeveloperSettings dev;
         fakes(dev);
-        const QString keys = m_tmp.path() + QStringLiteral("/01-raye-keys-only.conf");
+        const QString keys = m_tmp.path() + QStringLiteral("/01-slate-keys-only.conf");
         write(m_tmp.path() + QStringLiteral("/sshd"), "#!/bin/sh\n", true);
         dev.setSshPaths(m_tmp.path() + QStringLiteral("/sshd"), keys);
         QVERIFY(dev.sshInstalled());
@@ -203,19 +203,19 @@ private Q_SLOTS:
         DeveloperSettings dev;
         fakes(dev);
         const QString etc = m_tmp.path() + QStringLiteral("/sshkeys/ssh");
-        const QString ours = etc + QStringLiteral("/sshd_config.d/01-raye-keys-only.conf");
+        const QString ours = etc + QStringLiteral("/sshd_config.d/01-slate-keys-only.conf");
         write(etc + QStringLiteral("/sshd_config"), "Include /etc/ssh/sshd_config.d/*.conf\nPasswordAuthentication yes\n");
         dev.setSshPaths(m_tmp.path() + QStringLiteral("/sshd"), ours);
         QVERIFY(!dev.sshKeysOnly());
         // set by hand in another drop-in: sshd refuses passwords already
-        write(etc + QStringLiteral("/sshd_config.d/01-raye-test.conf"), "# test\n  passwordauthentication   no\n");
+        write(etc + QStringLiteral("/sshd_config.d/01-slate-test.conf"), "# test\n  passwordauthentication   no\n");
         QVERIFY(dev.sshKeysOnly());
         QVERIFY(dev.sshKeysOnlyFixed());
         // the first value wins, and 00 is read before 01
         write(etc + QStringLiteral("/sshd_config.d/00-cloud.conf"), "PasswordAuthentication yes\n");
         QVERIFY(!dev.sshKeysOnly());
         QFile::remove(etc + QStringLiteral("/sshd_config.d/00-cloud.conf"));
-        QFile::remove(etc + QStringLiteral("/sshd_config.d/01-raye-test.conf"));
+        QFile::remove(etc + QStringLiteral("/sshd_config.d/01-slate-test.conf"));
         write(ours, "PasswordAuthentication no\n");
         QVERIFY(dev.sshKeysOnly());
         QVERIFY(!dev.sshKeysOnlyFixed());

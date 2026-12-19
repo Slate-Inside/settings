@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Privacy & security > Virus & threat protection: what keeps this PC
-// safe, each with how it stands now and a way to it. Raye has no
+// safe, each with how it stands now and a way to it. Slate has no
 // scanner running in the background; these are the protections it has.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "../update/updatetext.js" as U
 
 PageScaffold {
@@ -31,7 +31,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         searchId: "virus-firewall"
-        iconName: "org.raye.settings-device-security"
+        iconName: "org.slate.settings-device-security"
         iconFallback: "security-high"
         title: i18nc("@label", "Firewall")
         description: !firewall.installed ? i18nc("@info", "No firewall is installed")
@@ -49,11 +49,11 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         searchId: "virus-updates"
-        iconName: "org.raye.settings-update"
+        iconName: "org.slate.settings-update"
         iconFallback: "system-software-update"
         title: i18nc("@label", "Security updates")
         description: page.updatesOk || page.updating
-                     ? i18nc("@info", "Raye Update installs security fixes as soon as they come out")
+                     ? i18nc("@info", "Slate Update installs security fixes as soon as they come out")
                      : i18nc("@info", "Some updates are waiting. Install them to stay protected.")
         target: "update"
         SecurityStatus {
@@ -68,9 +68,9 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         searchId: "virus-apps"
-        iconName: "org.raye.settings-privacy-files"
+        iconName: "org.slate.settings-privacy-files"
         iconFallback: "preferences-security"
-        title: i18nc("@label", "Apps from Raye Store")
+        title: i18nc("@label", "Apps from Slate Store")
         description: i18nc("@info", "Each one runs apart from the system and only reaches the files and devices you allow")
         target: "privacy/files"
     }
@@ -78,17 +78,17 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         searchId: "virus-windows"
-        iconName: "org.raye.settings-windows-programs"
+        iconName: "org.slate.settings-windows-programs"
         iconFallback: "application-x-ms-dos-executable"
         title: i18nc("@label", "Windows programs")
-        description: i18nc("@info", "Each one gets its own space and can't change Raye's system files")
+        description: i18nc("@info", "Each one gets its own space and can't change Slate's system files")
         target: "gaming/windows-programs"
     }
 
     Text {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s3
-        text: i18nc("@info", "Raye doesn't run a virus scanner in the background. Only open files and programs you trust, and keep your PC up to date.")
+        text: i18nc("@info", "Slate doesn't run a virus scanner in the background. Only open files and programs you trust, and keep your PC up to date.")
         font: Theme.caption
         color: Theme.textSecondary
         wrapMode: Text.Wrap

@@ -5,7 +5,7 @@
 // switch. Clicking an app opens its settings over the list.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: root
@@ -40,7 +40,7 @@ Item {
         Expander {
             id: master
             searchId: "notifications"
-            iconName: "org.raye.settings-notifications"
+            iconName: "org.slate.settings-notifications"
             iconFallback: "preferences-desktop-notification-bell"
             title: i18nc("@title", "Notifications")
             description: i18nc("@info", "Get notifications from apps and other senders")
@@ -91,7 +91,7 @@ Item {
 
         ToggleCard {
             searchId: "do-not-disturb"
-            iconName: "org.raye.settings-focus"
+            iconName: "org.slate.settings-focus"
             iconFallback: "notifications-disabled"
             title: i18nc("@title", "Do not disturb")
             description: !notifications.enabled
@@ -107,7 +107,7 @@ Item {
 
         Expander {
             searchId: "dnd-automatically"
-            iconName: "org.raye.settings-focus"
+            iconName: "org.slate.settings-focus"
             iconFallback: "clock"
             title: i18nc("@title", "Turn on do not disturb automatically")
             enabled: notifications.enabled
@@ -196,7 +196,7 @@ Item {
         }
 
         NavCard {
-            iconName: "org.raye.settings-focus"
+            iconName: "org.slate.settings-focus"
             iconFallback: "clock"
             title: i18nc("@title settings page", "Focus")
             description: notifications.focusActive

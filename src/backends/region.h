@@ -10,7 +10,7 @@
 //             language's own locale, unless the user picked another
 // A new display language also asks the system to take it (locale1), because
 // the sign-in screen and the system services read the system's language.
-// Raye offers every language the desktop is translated into and whose
+// Slate offers every language the desktop is translated into and whose
 // locale the system can produce. The system generates the locale when
 // the language is applied.
 //

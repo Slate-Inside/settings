@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Background: a picture, a solid colour, a slideshow or
-// an animation (GIF, mp4, webm, drawn by Raye's org.raye.animated) on
+// an animation (GIF, mp4, webm, drawn by Slate's org.slate.animated) on
 // every desktop.
 //
 // What the desktop shows is read from the shell's own file
@@ -9,7 +9,7 @@
 // which is how the shell itself wants its wallpaper set, on all desktops
 // at once. Picture names go into the script as JSON strings, so a quote
 // in a file name stays a quote. The last five pictures are kept in
-// raye-settingsrc [Background] Recent for "Recent images".
+// slate-settingsrc [Background] Recent for "Recent images".
 #pragma once
 
 #include <QColor>
@@ -37,9 +37,9 @@ class BackgroundSettings : public QObject
     Q_PROPERTY(bool shuffle READ shuffle NOTIFY changed)
     // [url], newest first, at most five
     Q_PROPERTY(QVariantList recentImages READ recentImages NOTIFY changed)
-    // [{ url, name, preview }], Raye's own first
+    // [{ url, name, preview }], Slate's own first
     Q_PROPERTY(QVariantList wallpapers READ wallpapers NOTIFY wallpapersChanged)
-    // the animation on the desktop, and the ones Raye ships: [{ url, name, preview }]
+    // the animation on the desktop, and the ones Slate ships: [{ url, name, preview }]
     Q_PROPERTY(QUrl animation READ animation NOTIFY changed)
     Q_PROPERTY(QVariantList animations READ animations NOTIFY wallpapersChanged)
     Q_PROPERTY(bool pauseCovered READ pauseCovered NOTIFY changed)
@@ -111,7 +111,7 @@ public:
         bool pauseCovered = true;
         bool pauseOnBattery = true;
         int fillMode = 2;
-        QColor color = QColor(0x0e, 0x0a, 0x17);
+        QColor color = QColor(0x0c, 0x0c, 0x0c);
         QString folder;
         int interval = 1800;
         bool shuffle = true;

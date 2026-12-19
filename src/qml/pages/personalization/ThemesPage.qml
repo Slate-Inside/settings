@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Themes: what the theme in use is made of (background,
 // colour, sounds, mouse pointer, each leading to its page), then the
-// themes to choose from: Raye's own first, then any other installed
+// themes to choose from: Slate's own first, then any other installed
 // theme. Applying a theme keeps the taskbar and the desktop as they are.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -16,7 +16,7 @@ PageScaffold {
     AppearanceSettings { id: looks }
     BackgroundSettings { id: background }
 
-    readonly property url rayeWallpaper: background.wallpapers.length > 0 ? background.wallpapers[0].preview : ""
+    readonly property url slateWallpaper: background.wallpapers.length > 0 ? background.wallpapers[0].preview : ""
     readonly property var current: {
         for (const t of looks.themes) {
             if (t.current)
@@ -26,13 +26,13 @@ PageScaffold {
     }
 
     // a theme that is not installed any more only has its id left:
-    // "org.raye.night.desktop" reads "Raye Night"
+    // "org.slate.night.desktop" reads "Slate Night"
     function readableId(id) {
         const words = String(id || "").replace(/^(org|com|net)\./, "").replace(/\.desktop$/, "")
                                      .split(/[._-]+/).filter((w) => w !== "")
         return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
     }
-    readonly property bool hasOthers: looks.themes.some((t) => !t.raye)
+    readonly property bool hasOthers: looks.themes.some((t) => !t.slate)
 
     RowLayout {
         Layout.fillWidth: true
@@ -40,7 +40,7 @@ PageScaffold {
         spacing: Theme.s7
         PersonalizationPreview {
             Layout.alignment: Qt.AlignTop
-            image: background.mode === "picture" ? (background.previewImage.toString() !== "" ? background.previewImage : page.rayeWallpaper) : ""
+            image: background.mode === "picture" ? (background.previewImage.toString() !== "" ? background.previewImage : page.slateWallpaper) : ""
             color: background.mode === "color" ? background.color : Theme.backdropSolid
         }
         ColumnLayout {
@@ -66,7 +66,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-background"
+        iconName: "org.slate.settings-background"
         iconFallback: "preferences-desktop-wallpaper"
         title: i18nc("@title settings page", "Background")
         description: background.mode === "color" ? i18nc("@info", "Solid color")
@@ -75,17 +75,17 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-colors"
+        iconName: "org.slate.settings-colors"
         iconFallback: "preferences-desktop-color"
         title: i18nc("@title settings page", "Color")
         description: looks.accentFromWallpaper ? i18nc("@info accent color", "Automatic")
-                   : looks.swatchIndex(looks.accentColor) === 0 ? i18nc("@info accent color", "Raye violet")
+                   : looks.swatchIndex(looks.accentColor) === 0 ? i18nc("@info accent color", "Slate grey")
                    : i18nc("@info accent color", "Custom")
         target: "personalization/colors"
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-sounds"
+        iconName: "org.slate.settings-sounds"
         iconFallback: "preferences-desktop-notification"
         title: i18nc("@title settings page", "Sounds")
         description: i18nc("@info", "Sounds the system plays")
@@ -93,7 +93,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-mouse-pointer"
+        iconName: "org.slate.settings-mouse-pointer"
         iconFallback: "preferences-desktop-cursors"
         title: i18nc("@title settings page", "Mouse pointer")
         description: i18nc("@info", "Pointer style, size and color")
@@ -111,7 +111,7 @@ PageScaffold {
     ThemesChoice {
         Layout.fillWidth: true
         appearance: looks
-        wallpaper: page.rayeWallpaper
+        wallpaper: page.slateWallpaper
         property string searchId: "change-theme"
     }
 
@@ -123,13 +123,13 @@ PageScaffold {
         Layout.fillWidth: true
         visible: page.hasOthers
         appearance: looks
-        raye: false
+        slate: false
     }
 
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-color-filters"
+        iconName: "org.slate.settings-color-filters"
         iconFallback: "preferences-desktop-color"
         title: i18nc("@title settings page", "Color filters")
         description: i18nc("@info", "High contrast and color filters")

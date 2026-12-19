@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Time & language > Language & region: the language Raye shows, and the
+// Time & language > Language & region: the language Slate shows, and the
 // regional format of dates, times and numbers with examples. Both take
 // effect at the next sign-in; the page says so and offers to sign out.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -29,7 +29,7 @@ PageScaffold {
         severity: "informational"
         closable: false
         title: i18n("Sign out to finish")
-        message: i18n("Raye shows the new language and formats the next time you sign in.")
+        message: i18n("Slate shows the new language and formats the next time you sign in.")
 
         Button {
             text: i18nc("@action:button end the session", "Sign out")
@@ -41,7 +41,7 @@ PageScaffold {
 
     ComboCard {
         id: languageCard
-        iconName: "org.raye.settings-language"
+        iconName: "org.slate.settings-language"
         iconFallback: "preferences-desktop-locale"
         title: i18n("Display language")
         description: i18n("Settings, the Start menu and apps that support it appear in this language")
@@ -60,7 +60,7 @@ PageScaffold {
     }
 
     Card {
-        iconName: "org.raye.settings-language"
+        iconName: "org.slate.settings-language"
         iconFallback: "list-add"
         title: i18n("Add a language")
         description: i18n("Install another language, set the order of your languages and more")
@@ -74,10 +74,10 @@ PageScaffold {
 
     Expander {
         id: formatExpander
-        iconName: "org.raye.settings-language"
+        iconName: "org.slate.settings-language"
         iconFallback: "preferences-desktop-locale"
         title: i18n("Regional format")
-        description: i18n("Raye and some apps format dates and times based on your regional format")
+        description: i18n("Slate and some apps format dates and times based on your regional format")
         searchId: "regional-format"
 
         headerContent: [
@@ -126,14 +126,14 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-typing"
+        iconName: "org.slate.settings-typing"
         iconFallback: "input-keyboard"
         title: i18n("Typing")
         description: i18n("Keyboard layouts and key repeat")
         target: "time/typing"
     }
     NavCard {
-        iconName: "org.raye.settings-date-time"
+        iconName: "org.slate.settings-date-time"
         iconFallback: "preferences-system-time"
         title: i18n("Date & time")
         description: i18n("Time zone and clock")

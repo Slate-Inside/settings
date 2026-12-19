@@ -3,7 +3,7 @@
 // apps and the system play sounds at all.
 //   kdeglobals [Sounds] Theme  (a folder of XDG sounds/, with index.theme)
 //   kdeglobals [Sounds] Enable (read by the notification library)
-//   rayeshellrc [Sound] VolumeChime (the shell plays a sound on volume changes)
+//   slateshellrc [Sound] VolumeChime (the shell plays a sound on volume changes)
 #pragma once
 
 #include <KSharedConfig>

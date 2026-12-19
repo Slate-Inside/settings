@@ -2,9 +2,9 @@
 // Personalization > Taskbar: what each setting reads from the panels and
 // the changes it makes to them. The shell is played by a small copy of
 // Plasma's scripting interface in a JavaScript engine, so the scripts
-// the page sends are run for real: the panels below are the ones Raye
+// the page sends are run for real: the panels below are the ones Slate
 // builds (the main screen's with the tray, a second screen's without).
-// raye-taskbarrc is written in a config folder of the test's own. Then
+// slate-taskbarrc is written in a config folder of the test's own. Then
 // the page is loaded as Settings shows it.
 #include "taskbar.h"
 
@@ -41,7 +41,7 @@ void collect(QtMsgType type, const QMessageLogContext &context, const QString &m
     fprintf(stderr, "%s\n", qPrintable(message));
 }
 
-// The panels of a fresh Raye desktop with two screens: the main
+// The panels of a fresh Slate desktop with two screens: the main
 // screen's with the tray, a second screen's without.
 QByteArray readFile(const char *name)
 {
@@ -138,7 +138,7 @@ class TestTaskbar : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         m_home = m_dir.filePath(QStringLiteral("config"));
         qputenv("XDG_CONFIG_HOME", m_home.toUtf8());
@@ -152,8 +152,8 @@ private Q_SLOTS:
     {
         QDir(m_home).removeRecursively();
         QDir().mkpath(m_home);
-        KSharedConfig::openConfig(QStringLiteral("raye-taskbarrc"))->reparseConfiguration();
-        KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->reparseConfiguration();
+        KSharedConfig::openConfig(QStringLiteral("slate-taskbarrc"))->reparseConfiguration();
+        KSharedConfig::openConfig(QStringLiteral("slateshellrc"))->reparseConfiguration();
     }
 
     void values()
@@ -248,7 +248,7 @@ private Q_SLOTS:
         // right after Start, on both taskbars
         QCOMPARE(shell.plugins(3).mid(0, 4), (QStringList{QStringLiteral("panelspacer"), QStringLiteral("kickoff"),
                                                            QStringLiteral("milou"), QStringLiteral("icontasks")}));
-        // the second screen's taskbar is raye-taskbar-sync's: left as it is
+        // the second screen's taskbar is slate-taskbar-sync's: left as it is
         QVERIFY(!shell.plugins(30).contains(QStringLiteral("milou")));
         // asking again adds nothing
         taskbar.setSearch(QStringLiteral("icon"));
@@ -271,21 +271,21 @@ private Q_SLOTS:
                                                            QStringLiteral("icon"), QStringLiteral("icontasks")}));
         const auto button = find(shell.panel(3), TaskbarLogic::icon);
         QVERIFY(button);
-        QVERIFY(button->root.value(QStringLiteral("url")).toString().endsWith(QLatin1String("/org.raye.taskview.desktop")));
+        QVERIFY(button->root.value(QStringLiteral("url")).toString().endsWith(QLatin1String("/org.slate.taskview.desktop")));
         QVERIFY(button->root.value(QStringLiteral("url")).toString().startsWith(QLatin1String("file:///")));
         // the copies the icon applet made of its entry go with the last
         // button, other icons stay
         const QString icons = m_data + QStringLiteral("/plasma_icons/");
         QDir().mkpath(icons);
-        for (const char *name : {"org.raye.taskview.desktop", "org.raye.taskview (1).desktop", "org.kde.kate.desktop"})
+        for (const char *name : {"org.slate.taskview.desktop", "org.slate.taskview (1).desktop", "org.kde.kate.desktop"})
             QFile(icons + QString::fromLatin1(name)).open(QIODevice::WriteOnly);
         taskbar.setAutoHide(true); // the button is still there: its copy too
-        QVERIFY(QFile::exists(icons + QStringLiteral("org.raye.taskview.desktop")));
+        QVERIFY(QFile::exists(icons + QStringLiteral("org.slate.taskview.desktop")));
         taskbar.setAutoHide(false);
         taskbar.setTaskView(false);
         QVERIFY(!taskbar.taskView());
-        QVERIFY(!QFile::exists(icons + QStringLiteral("org.raye.taskview.desktop")));
-        QVERIFY(!QFile::exists(icons + QStringLiteral("org.raye.taskview (1).desktop")));
+        QVERIFY(!QFile::exists(icons + QStringLiteral("org.slate.taskview.desktop")));
+        QVERIFY(!QFile::exists(icons + QStringLiteral("org.slate.taskview (1).desktop")));
         QVERIFY(QFile::exists(icons + QStringLiteral("org.kde.kate.desktop")));
         QVERIFY(!shell.plugins(3).contains(QStringLiteral("icon")));
     }
@@ -481,22 +481,22 @@ private Q_SLOTS:
         QCOMPARE(shell.scripts.size(), sent);
     }
 
-    // the two multi-display choices go to raye-taskbarrc, then the program
+    // the two multi-display choices go to slate-taskbarrc, then the program
     // that places the taskbars runs
-    // Raye's own taskbar: the settings are rayeshellrc keys the applets
+    // Slate's own taskbar: the settings are slateshellrc keys the applets
     // follow, never panel changes
-    void rayeTaskbar()
+    void slateTaskbar()
     {
         FakeShell shell;
         shell.store = R"({"panels": [{"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "widgets": [
-            {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}},
-            {"id": 6, "plugin": "org.raye.taskbar", "general": {"rowWidth": "176"}, "root": {}},
+            {"id": 5, "plugin": "org.slate.start", "general": {}, "root": {}},
+            {"id": 6, "plugin": "org.slate.taskbar", "general": {"rowWidth": "176"}, "root": {}},
             {"id": 8, "plugin": "org.kde.plasma.systemtray", "general": {"extraItems": "org.kde.plasma.volume"}, "root": {}},
-            {"id": 20, "plugin": "org.raye.clock", "general": {}, "root": {}}]}]})";
+            {"id": 20, "plugin": "org.slate.clock", "general": {}, "root": {}}]}]})";
         TaskbarSettings taskbar(shell.shell(), describe);
         QVERIFY(taskbar.available());
-        QVERIFY(taskbar.rayeStart() && taskbar.rayeTasks() && taskbar.rayeClock());
-        // the defaults of rayeshellrc
+        QVERIFY(taskbar.slateStart() && taskbar.slateTasks() && taskbar.slateClock());
+        // the defaults of slateshellrc
         QCOMPARE(taskbar.search(), QStringLiteral("box"));
         QVERIFY(taskbar.taskView());
         QCOMPARE(taskbar.alignment(), QStringLiteral("center"));
@@ -517,7 +517,7 @@ private Q_SLOTS:
         QCOMPARE(shell.scripts.size(), scripts);
         QCOMPARE(shell.store, before);
 
-        const KConfigGroup g = KConfig(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar"));
+        const KConfigGroup g = KConfig(m_home + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar"));
         QCOMPARE(g.readEntry("Search"), QStringLiteral("iconlabel"));
         QCOMPARE(g.readEntry("TaskView"), QStringLiteral("false"));
         QCOMPARE(g.readEntry("AlignIcons"), QStringLiteral("left"));
@@ -533,10 +533,10 @@ private Q_SLOTS:
         taskbar.setAutoHide(true);
         QTRY_VERIFY(taskbar.autoHide());
 
-        // one choice for both: raye-taskbar-sync and the Raye taskbar
+        // one choice for both: slate-taskbar-sync and the Slate taskbar
         taskbar.setSyncProgram(QString());
         taskbar.setMultiDisplayButtons(QStringLiteral("window-only"));
-        QCOMPARE(KConfig(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar")).readEntry("MultiDisplayApps"),
+        QCOMPARE(KConfig(m_home + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar")).readEntry("MultiDisplayApps"),
                  QStringLiteral("open"));
         QCOMPARE(TaskbarLogic::multiDisplayApps(QStringLiteral("main-and-window")), QStringLiteral("main-and-open"));
         QCOMPARE(TaskbarLogic::multiDisplayApps(QStringLiteral("all")), QStringLiteral("all"));
@@ -547,9 +547,9 @@ private Q_SLOTS:
     {
         FakeShell shell;
         shell.store = R"({"panels": [{"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "widgets": [
-            {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}},
-            {"id": 6, "plugin": "org.raye.taskbar", "general": {}, "root": {}},
-            {"id": 20, "plugin": "org.raye.clock", "general": {}, "root": {}}]}]})";
+            {"id": 5, "plugin": "org.slate.start", "general": {}, "root": {}},
+            {"id": 6, "plugin": "org.slate.taskbar", "general": {}, "root": {}},
+            {"id": 20, "plugin": "org.slate.clock", "general": {}, "root": {}}]}]})";
         TaskbarSettings taskbar(shell.shell(), describe);
         QCOMPARE(taskbar.smallButtons(), QStringLiteral("never"));
         QVERIFY(taskbar.recentSearches());
@@ -557,27 +557,27 @@ private Q_SLOTS:
         taskbar.setSmallButtons(QStringLiteral("full"));
         taskbar.setSmallButtons(QStringLiteral("tiny")); // refused
         taskbar.setRecentSearches(false);
-        const KConfigGroup g = KConfig(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar"));
+        const KConfigGroup g = KConfig(m_home + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar"));
         QCOMPARE(g.readEntry("SmallButtons"), QStringLiteral("full"));
         QCOMPARE(g.readEntry("RecentSearches"), QStringLiteral("false"));
         QCOMPARE(taskbar.smallButtons(), QStringLiteral("full"));
         QVERIFY(!taskbar.recentSearches());
 
         // the shell's own spelling of the old value
-        KConfig(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar")).writeEntry("SmallButtons", "whenfull");
+        KConfig(m_home + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig).group(QStringLiteral("Taskbar")).writeEntry("SmallButtons", "whenfull");
         taskbar.reload();
         QCOMPARE(taskbar.smallButtons(), QStringLiteral("full"));
     }
 
-    // icon size and bar height: rayeshellrc keys the applets follow, kept in
+    // icon size and bar height: slateshellrc keys the applets follow, kept in
     // range; on Plasma the panel takes the same thickness
     void iconSizeAndBarHeight()
     {
         FakeShell shell;
         shell.store = R"({"panels": [{"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "height": 44, "widgets": [
-            {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}},
-            {"id": 6, "plugin": "org.raye.taskbar", "general": {}, "root": {}},
-            {"id": 20, "plugin": "org.raye.clock", "general": {}, "root": {}}]}]})";
+            {"id": 5, "plugin": "org.slate.start", "general": {}, "root": {}},
+            {"id": 6, "plugin": "org.slate.taskbar", "general": {}, "root": {}},
+            {"id": 20, "plugin": "org.slate.clock", "general": {}, "root": {}}]}]})";
         TaskbarSettings taskbar(shell.shell(), describe);
         QCOMPARE(taskbar.iconSize(), 24);
         QCOMPARE(taskbar.barHeight(), 48);
@@ -586,7 +586,7 @@ private Q_SLOTS:
         QCOMPARE(taskbar.iconSize(), 40);
         taskbar.setBarHeight(56);
         QCOMPARE(taskbar.barHeight(), 56);
-        KConfig rc(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        KConfig rc(m_home + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig);
         const KConfigGroup g = rc.group(QStringLiteral("Taskbar"));
         QCOMPARE(g.readEntry("IconSize"), QStringLiteral("40"));
         QCOMPARE(g.readEntry("BarHeight"), QStringLiteral("56"));
@@ -602,9 +602,9 @@ private Q_SLOTS:
     {
         FakeShell shell;
         shell.store = R"({"panels": [{"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "height": 48, "widgets": [
-            {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}},
-            {"id": 6, "plugin": "org.raye.taskbar", "general": {}, "root": {}},
-            {"id": 20, "plugin": "org.raye.clock", "general": {}, "root": {}}]}]})";
+            {"id": 5, "plugin": "org.slate.start", "general": {}, "root": {}},
+            {"id": 6, "plugin": "org.slate.taskbar", "general": {}, "root": {}},
+            {"id": 20, "plugin": "org.slate.clock", "general": {}, "root": {}}]}]})";
         TaskbarSettings taskbar(shell.shell(), describe);
         QTRY_VERIFY(taskbar.ready());
         // as shipped: the bottom, and nothing written
@@ -615,12 +615,12 @@ private Q_SLOTS:
             taskbar.setPosition(edge);
             QTRY_COMPARE(shell.panel(3).location, edge);
             QTRY_COMPARE(taskbar.position(), edge);
-            KConfig rc(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+            KConfig rc(m_home + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig);
             QCOMPARE(rc.group(QStringLiteral("Taskbar")).readEntry("Position"), edge);
         }
         // a panel moved by hand still says where it is, and is still the main one
         shell.store = R"({"panels": [{"id": 3, "screen": 0, "location": "left", "hiding": "none", "height": 48, "widgets": [
-            {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}}]}]})";
+            {"id": 5, "plugin": "org.slate.start", "general": {}, "root": {}}]}]})";
         taskbar.reload();
         QTRY_COMPARE(taskbar.position(), QStringLiteral("left"));
     }
@@ -634,12 +634,12 @@ private Q_SLOTS:
         QCOMPARE(taskbar.position(), QStringLiteral("bottom"));
         taskbar.setPosition(QStringLiteral("top"));
         QCOMPARE(taskbar.position(), QStringLiteral("top"));
-        KConfig rc(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        KConfig rc(m_home + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig);
         QCOMPARE(rc.group(QStringLiteral("Taskbar")).readEntry("Position"), QStringLiteral("top"));
     }
 
     // on Hyprland there is no Plasma panel: the same choices go to
-    // rayeshellrc alone, auto-hide included
+    // slateshellrc alone, auto-hide included
     void hyprlandWritesTheShellKeys()
     {
         FakeShell shell;
@@ -654,7 +654,7 @@ private Q_SLOTS:
         taskbar.setIconSize(28);
         QCOMPARE(taskbar.alignment(), QStringLiteral("left"));
         QVERIFY(taskbar.autoHide());
-        KConfig rc(m_home + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        KConfig rc(m_home + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig);
         const KConfigGroup g = rc.group(QStringLiteral("Taskbar"));
         QCOMPARE(g.readEntry("AlignIcons"), QStringLiteral("left"));
         QCOMPARE(g.readEntry("AutoHide"), QStringLiteral("true"));
@@ -662,16 +662,16 @@ private Q_SLOTS:
         QCOMPARE(g.readEntry("IconSize"), QStringLiteral("28"));
     }
 
-    // the stock taskbar keeps its panel changes and leaves rayeshellrc alone
+    // the stock taskbar keeps its panel changes and leaves slateshellrc alone
     void stockTaskbarLeavesShellrc()
     {
         FakeShell shell;
         TaskbarSettings taskbar(shell.shell(), describe);
-        QVERIFY(!taskbar.rayeStart() && !taskbar.rayeTasks() && !taskbar.rayeClock());
+        QVERIFY(!taskbar.slateStart() && !taskbar.slateTasks() && !taskbar.slateClock());
         taskbar.setSearch(QStringLiteral("box"));
         taskbar.setAlignment(QStringLiteral("left"));
         QTRY_COMPARE(taskbar.alignment(), QStringLiteral("left"));
-        QVERIFY(!QFile::exists(m_home + QStringLiteral("/rayeshellrc")));
+        QVERIFY(!QFile::exists(m_home + QStringLiteral("/slateshellrc")));
     }
 
     void multipleDisplays()
@@ -682,7 +682,7 @@ private Q_SLOTS:
         QCOMPARE(taskbar.multiDisplayButtons(), QStringLiteral("all"));
 
         const QString marker = m_dir.filePath(QStringLiteral("synced"));
-        const QString program = m_dir.filePath(QStringLiteral("raye-taskbar-sync"));
+        const QString program = m_dir.filePath(QStringLiteral("slate-taskbar-sync"));
         {
             QFile f(program);
             QVERIFY(f.open(QIODevice::WriteOnly));
@@ -693,7 +693,7 @@ private Q_SLOTS:
 
         taskbar.setAllDisplays(false);
         QVERIFY(!taskbar.allDisplays());
-        const QString file = m_home + QStringLiteral("/raye-taskbarrc");
+        const QString file = m_home + QStringLiteral("/slate-taskbarrc");
         QCOMPARE(KConfig(file, KConfig::SimpleConfig).group(QStringLiteral("Taskbar")).readEntry("AllDisplays", true), false);
         QTRY_VERIFY(QFile::exists(marker));
 
@@ -755,7 +755,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/TaskbarPage.qml")));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/personalization/TaskbarPage.qml")));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));
@@ -773,8 +773,8 @@ private Q_SLOTS:
         QVERIFY2(qmlWarnings.isEmpty(), qPrintable(qmlWarnings.join(QLatin1Char('\n'))));
     }
 
-    // On Hyprland the page said "Raye can't reach the taskbar" and grayed
-    // out rows: there is no Plasma panel there. It shows the rows Raye's
+    // On Hyprland the page said "Slate can't reach the taskbar" and grayed
+    // out rows: there is no Plasma panel there. It shows the rows Slate's
     // own taskbar follows and a note, and hides the Plasma-only ones.
     void pageOnHyprland()
     {
@@ -785,7 +785,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/TaskbarPage.qml")));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/personalization/TaskbarPage.qml")));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));
@@ -814,7 +814,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/TaskbarPage.qml")));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/personalization/TaskbarPage.qml")));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));
@@ -829,7 +829,7 @@ private Q_SLOTS:
     // the button the task view applet starts is installed with Settings
     void taskViewEntry()
     {
-        QFile f(QStringLiteral(SOURCE_DIR "/data/org.raye.taskview.desktop"));
+        QFile f(QStringLiteral(SOURCE_DIR "/data/org.slate.taskview.desktop"));
         QVERIFY(f.open(QIODevice::ReadOnly));
         const QString text = QString::fromUtf8(f.readAll());
         QVERIFY(text.contains(QLatin1String("invokeShortcut string:Overview")));

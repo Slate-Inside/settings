@@ -7,14 +7,14 @@
 
 namespace {
 
-// The Raye glyph when it is installed, the stock one until then, so a
+// The Slate glyph when it is installed, the stock one until then, so a
 // fresh checkout still shows an icon on every row.
-QString iconFor(const QString &raye, const QString &fallback)
+QString iconFor(const QString &slate, const QString &fallback)
 {
-    if (raye.isEmpty())
+    if (slate.isEmpty())
         return fallback;
-    if (fallback.isEmpty() || QIcon::hasThemeIcon(raye))
-        return raye;
+    if (fallback.isEmpty() || QIcon::hasThemeIcon(slate))
+        return slate;
     return fallback;
 }
 

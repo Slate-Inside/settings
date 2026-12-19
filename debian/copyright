@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: raye-settings
-Source: https://github.com/Raye-Linux/settings
+Upstream-Name: slate-settings
+Source: https://github.com/Slate-Inside/settings
 
 Files: *
 Copyright: 2026 techoraye

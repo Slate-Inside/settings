@@ -4,7 +4,7 @@
 // password is asked by the system when the name is saved.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

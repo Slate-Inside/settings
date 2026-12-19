@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Personalization > Desktop style: rayeshellrc [Appearance] Look, which the
+// Personalization > Desktop style: slateshellrc [Appearance] Look, which the
 // taskbar, Start and the window frames follow at once. The key is read
 // with the words the shell accepts, written with KConfig::Notify (checked
 // on a session bus of the test's own), and the two pages show it: the
@@ -68,17 +68,17 @@ QByteArray readFile(const QString &name)
     return f.readAll();
 }
 
-// Raye's own taskbar, as the shell's scripting hands it out
-const QByteArray rayePanels = R"({"panels": [{"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "widgets": [
-    {"id": 5, "plugin": "org.raye.start", "general": {}, "root": {}},
-    {"id": 6, "plugin": "org.raye.taskbar", "general": {}, "root": {}},
+// Slate's own taskbar, as the shell's scripting hands it out
+const QByteArray slatePanels = R"({"panels": [{"id": 3, "screen": 0, "location": "bottom", "hiding": "none", "widgets": [
+    {"id": 5, "plugin": "org.slate.start", "general": {}, "root": {}},
+    {"id": 6, "plugin": "org.slate.taskbar", "general": {}, "root": {}},
     {"id": 8, "plugin": "org.kde.plasma.systemtray", "general": {}, "root": {}},
-    {"id": 20, "plugin": "org.raye.clock", "general": {}, "root": {}}]}]})";
+    {"id": 20, "plugin": "org.slate.clock", "general": {}, "root": {}}]}]})";
 
 // runs the scripts the backend sends on a copy of those panels
-TaskbarSettings::Shell rayeShell()
+TaskbarSettings::Shell slateShell()
 {
-    auto store = std::make_shared<QByteArray>(rayePanels);
+    auto store = std::make_shared<QByteArray>(slatePanels);
     const QByteArray fake = readFile(QStringLiteral("shell.js"));
     return [store, fake](const QString &script, const std::function<void(bool, const QString &)> &done) {
         QJSEngine engine;
@@ -110,14 +110,14 @@ class TestShellLook : public QObject
 
     QString written(const char *group, const char *key) const
     {
-        return KConfig(config() + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig)
+        return KConfig(config() + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig)
             .group(QString::fromLatin1(group))
             .readEntry(key, QStringLiteral("<absent>"));
     }
 
     void writeLook(const QString &value)
     {
-        KSharedConfigPtr shellrc = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
+        KSharedConfigPtr shellrc = KSharedConfig::openConfig(QStringLiteral("slateshellrc"));
         shellrc->group(QStringLiteral("Appearance")).writeEntry("Look", value);
         shellrc->sync();
     }
@@ -127,7 +127,7 @@ class TestShellLook : public QObject
         auto view = std::make_unique<QQuickView>(&engine, nullptr);
         view->setResizeMode(QQuickView::SizeRootObjectToView);
         view->resize(1120, 760);
-        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/personalization/") + file));
+        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/personalization/") + file));
         if (view->status() != QQuickView::Ready)
             return nullptr;
         view->show();
@@ -140,7 +140,7 @@ class TestShellLook : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         qputenv("XDG_CONFIG_HOME", config().toUtf8());
         qputenv("XDG_CONFIG_DIRS", m_dir.filePath(QStringLiteral("xdg")).toUtf8());
@@ -170,7 +170,7 @@ private Q_SLOTS:
     {
         QDir(config()).removeRecursively();
         QDir().mkpath(config());
-        KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->reparseConfiguration();
+        KSharedConfig::openConfig(QStringLiteral("slateshellrc"))->reparseConfiguration();
     }
 
     void normalize_data()
@@ -213,7 +213,7 @@ private Q_SLOTS:
         QCOMPARE(look.look(), QStringLiteral("windows10"));
         QVERIFY(look.windows10());
         writeLook(QStringLiteral("something else"));
-        KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->reparseConfiguration();
+        KSharedConfig::openConfig(QStringLiteral("slateshellrc"))->reparseConfiguration();
         QCOMPARE(look.look(), QStringLiteral("windows11"));
     }
 
@@ -245,7 +245,7 @@ private Q_SLOTS:
     {
         if (!m_hasBus)
             QSKIP("no dbus-daemon to hear KConfig::Notify on");
-        KConfigWatcher::Ptr watcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")));
+        KConfigWatcher::Ptr watcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("slateshellrc")));
         QSignalSpy heard(watcher.data(), &KConfigWatcher::configChanged);
         ShellLook look;
         look.setLook(QStringLiteral("windows10"));
@@ -261,7 +261,7 @@ private Q_SLOTS:
     // either look
     void taskbarAlignmentFollowsTheLook()
     {
-        TaskbarSettings taskbar(rayeShell(), describe);
+        TaskbarSettings taskbar(slateShell(), describe);
         QVERIFY(taskbar.available());
         QCOMPARE(taskbar.alignment(), QStringLiteral("center"));
 
@@ -299,7 +299,7 @@ private Q_SLOTS:
             },
             describe);
         QVERIFY(taskbar.available());
-        QVERIFY(!taskbar.rayeTasks());
+        QVERIFY(!taskbar.slateTasks());
     }
 
     void personalizationPage()
@@ -350,7 +350,7 @@ private Q_SLOTS:
             QVERIFY(view);
             auto *taskbar = view->rootObject()->findChild<TaskbarSettings *>();
             QVERIFY(taskbar);
-            taskbar->useShell(rayeShell(), describe);
+            taskbar->useShell(slateShell(), describe);
             QTRY_VERIFY(taskbar->available());
 
             QQuickItem *row = withProperty(view->rootObject(), "searchId", QStringLiteral("taskbar-alignment"));

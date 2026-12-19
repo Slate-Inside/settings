@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update › Update history: what was installed and when, by kind
+// Slate Update › Update history: what was installed and when, by kind
 // (kernel, drivers, firmware, the rest of the system), newest first.
 // Going back to how the PC was before an update is in Recovery.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "updatetext.js" as U
 
 PageScaffold {
     id: page
 
-    crumbs: [{ text: i18nc("@title settings page", "Raye Update"), target: "update" },
+    crumbs: [{ text: i18nc("@title settings page", "Slate Update"), target: "update" },
              { text: i18nc("@title settings page", "Update history") }]
 
     readonly property var status: typeof updates !== "undefined" ? updates : null
@@ -36,7 +36,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: page.groups.length === 0
         title: i18nc("@info", "No updates installed yet")
-        message: i18nc("@info", "Updates Raye Update installs show up here.")
+        message: i18nc("@info", "Updates Slate Update installs show up here.")
     }
 
     Repeater {
@@ -46,9 +46,9 @@ PageScaffold {
             required property var modelData
             required property int index
             expanded: index === 0
-            iconName: modelData.kind === "kernel" || modelData.kind === "firmware" ? "org.raye.settings-firmware"
-                    : modelData.kind === "driver" ? "org.raye.settings-drivers"
-                    : "org.raye.settings-update-history"
+            iconName: modelData.kind === "kernel" || modelData.kind === "firmware" ? "org.slate.settings-firmware"
+                    : modelData.kind === "driver" ? "org.slate.settings-drivers"
+                    : "org.slate.settings-update-history"
             iconFallback: "view-history"
             title: page.kindTitle(modelData.kind, modelData.rows.length)
 
@@ -72,7 +72,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-recovery"
+        iconName: "org.slate.settings-recovery"
         iconFallback: "edit-undo"
         title: i18nc("@title settings page", "Recovery")
         description: i18nc("@info", "Go back to how your PC was before an update")

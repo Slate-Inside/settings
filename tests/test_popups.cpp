@@ -35,9 +35,9 @@ struct Stage {
         view->setColor(page);
         view->resize(800, 600);
         QQmlComponent component(&engine);
-        component.setData("import QtQuick\nimport QtQuick.Templates as T\nimport org.raye.settings\n"
+        component.setData("import QtQuick\nimport QtQuick.Templates as T\nimport org.slate.settings\n"
                           "Item { width: 800; height: 600\n" + qml + "\n}",
-                          QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/popuptest.qml")));
+                          QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/popuptest.qml")));
         auto *root = qobject_cast<QQuickItem *>(component.create());
         if (!root) {
             qWarning("%s", qPrintable(component.errorString()));
@@ -149,7 +149,7 @@ private Q_SLOTS:
         QCOMPARE(stage.popup->property("picked").toString(), QStringLiteral("uninstall"));
     }
 
-    // Menus, lists, flyouts and tooltips open on the two Raye surfaces:
+    // Menus, lists, flyouts and tooltips open on the two Slate surfaces:
     // a bare template has no size or background, and the controls of
     // the session's style would bring their own colours.
     void everyPopupIsAFlyout()
@@ -178,7 +178,7 @@ private Q_SLOTS:
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    KLocalizedString::setApplicationDomain("raye-settings");
+    KLocalizedString::setApplicationDomain("slate-settings");
     TestPopups test;
     QTEST_SET_MAIN_SOURCE_PATH
     return QTest::qExec(&test, argc, argv);

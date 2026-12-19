@@ -3,7 +3,7 @@
 // Portal. They belong to the portal only, not to an account of the PC.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

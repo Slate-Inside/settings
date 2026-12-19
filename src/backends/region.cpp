@@ -452,7 +452,7 @@ void RegionSettings::setFormat(const QString &locale)
 void RegionSettings::openMoreOptions()
 {
     // the relay would send this module back to this window;
-    // RAYE_SETTINGS_KCMSHELL (set by main) lets it through
+    // SLATE_SETTINGS_KCMSHELL (set by main) lets it through
     QProcess::startDetached(QStringLiteral("kcmshell6"), {QStringLiteral("kcm_regionandlang")});
 }
 

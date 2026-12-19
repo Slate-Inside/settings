@@ -110,7 +110,7 @@ int TextSizeSettings::clampPercent(int percent)
 
 int TextSizeSettings::percent() const
 {
-    return clampPercent(m_globals->group(QStringLiteral("Raye")).readEntry("TextSize", 100));
+    return clampPercent(m_globals->group(QStringLiteral("Slate")).readEntry("TextSize", 100));
 }
 
 QString TextSizeSettings::family() const
@@ -158,8 +158,8 @@ void TextSizeSettings::apply(int requested)
             continue;
         g.writeEntry(key, scaledFont(font, from, to), KConfig::Notify);
     }
-    KConfigGroup raye = m_globals->group(QStringLiteral("Raye"));
-    raye.writeEntry("TextSize", to, KConfig::Notify);
+    KConfigGroup slate = m_globals->group(QStringLiteral("Slate"));
+    slate.writeEntry("TextSize", to, KConfig::Notify);
     m_globals->sync();
     Q_EMIT changed();
 }
@@ -172,7 +172,7 @@ VisualEffectsSettings::VisualEffectsSettings(QObject *parent)
     : QObject(parent)
     , m_globals(KSharedConfig::openConfig(QStringLiteral("kdeglobals")))
     , m_kwin(KSharedConfig::openConfig(QStringLiteral("kwinrc")))
-    , m_shell(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
+    , m_shell(KSharedConfig::openConfig(QStringLiteral("slateshellrc")))
 {
 }
 
@@ -186,7 +186,7 @@ void VisualEffectsSettings::reload()
 
 bool VisualEffectsSettings::transparency() const
 {
-    return m_globals->group(QStringLiteral("Raye")).readEntry("TransparencyEffects", true);
+    return m_globals->group(QStringLiteral("Slate")).readEntry("TransparencyEffects", true);
 }
 
 void VisualEffectsSettings::setTransparency(bool on)
@@ -226,7 +226,7 @@ void VisualEffectsSettings::setToastSeconds(int seconds)
 
 bool VisualEffectsSettings::toastAvailable() const
 {
-    return MultitaskingSettings::systemDefines(QStringLiteral("rayeshellrc"), QStringLiteral("Notifications"),
+    return MultitaskingSettings::systemDefines(QStringLiteral("slateshellrc"), QStringLiteral("Notifications"),
                                                QStringLiteral("ToastSeconds"));
 }
 
@@ -298,10 +298,10 @@ QList<PointerSettings::Theme> PointerSettings::findThemes()
     QCollator collator;
     collator.setCaseSensitivity(Qt::CaseInsensitive);
     std::sort(list.begin(), list.end(), [&collator](const Theme &a, const Theme &b) {
-        const bool rayeA = a.id.startsWith(QLatin1String("Raye"));
-        const bool rayeB = b.id.startsWith(QLatin1String("Raye"));
-        if (rayeA != rayeB)
-            return rayeA;
+        const bool slateA = a.id.startsWith(QLatin1String("Slate"));
+        const bool slateB = b.id.startsWith(QLatin1String("Slate"));
+        if (slateA != slateB)
+            return slateA;
         return collator.compare(a.name, b.name) < 0;
     });
     return list;
@@ -677,7 +677,7 @@ void AccessSettings::setVisibleBell(bool on)
         write(QStringLiteral("Bell"), QStringLiteral("VisibleBell"), on);
 }
 
-#define RAYE_KEYBOARD_BOOL(getter, setter, key, fallback)                         \
+#define SLATE_KEYBOARD_BOOL(getter, setter, key, fallback)                         \
     bool AccessSettings::getter() const                                           \
     {                                                                             \
         return readBool(QStringLiteral("Keyboard"), QStringLiteral(key), fallback); \
@@ -688,22 +688,22 @@ void AccessSettings::setVisibleBell(bool on)
             write(QStringLiteral("Keyboard"), QStringLiteral(key), on);           \
     }
 
-RAYE_KEYBOARD_BOOL(stickyKeys, setStickyKeys, "StickyKeys", false)
-RAYE_KEYBOARD_BOOL(stickyKeysLatch, setStickyKeysLatch, "StickyKeysLatch", true)
-RAYE_KEYBOARD_BOOL(stickyKeysAutoOff, setStickyKeysAutoOff, "StickyKeysAutoOff", false)
-RAYE_KEYBOARD_BOOL(stickyKeysBeep, setStickyKeysBeep, "StickyKeysBeep", false)
-RAYE_KEYBOARD_BOOL(gestures, setGestures, "Gestures", false)
-RAYE_KEYBOARD_BOOL(gestureConfirmation, setGestureConfirmation, "GestureConfirmation", false)
-RAYE_KEYBOARD_BOOL(gestureBeep, setGestureBeep, "AccessXBeep", true)
-RAYE_KEYBOARD_BOOL(slowKeys, setSlowKeys, "SlowKeys", false)
-RAYE_KEYBOARD_BOOL(bounceKeys, setBounceKeys, "BounceKeys", false)
-RAYE_KEYBOARD_BOOL(toggleKeys, setToggleKeys, "ToggleKeysBeep", false)
+SLATE_KEYBOARD_BOOL(stickyKeys, setStickyKeys, "StickyKeys", false)
+SLATE_KEYBOARD_BOOL(stickyKeysLatch, setStickyKeysLatch, "StickyKeysLatch", true)
+SLATE_KEYBOARD_BOOL(stickyKeysAutoOff, setStickyKeysAutoOff, "StickyKeysAutoOff", false)
+SLATE_KEYBOARD_BOOL(stickyKeysBeep, setStickyKeysBeep, "StickyKeysBeep", false)
+SLATE_KEYBOARD_BOOL(gestures, setGestures, "Gestures", false)
+SLATE_KEYBOARD_BOOL(gestureConfirmation, setGestureConfirmation, "GestureConfirmation", false)
+SLATE_KEYBOARD_BOOL(gestureBeep, setGestureBeep, "AccessXBeep", true)
+SLATE_KEYBOARD_BOOL(slowKeys, setSlowKeys, "SlowKeys", false)
+SLATE_KEYBOARD_BOOL(bounceKeys, setBounceKeys, "BounceKeys", false)
+SLATE_KEYBOARD_BOOL(toggleKeys, setToggleKeys, "ToggleKeysBeep", false)
 
-#undef RAYE_KEYBOARD_BOOL
+#undef SLATE_KEYBOARD_BOOL
 
 bool AccessSettings::underlineAccessKeys() const
 {
-    return KSharedConfig::openConfig(QStringLiteral("rayerc"))->group(QStringLiteral("Style")).readEntry("MnemonicsMode", QString())
+    return KSharedConfig::openConfig(QStringLiteral("slaterc"))->group(QStringLiteral("Style")).readEntry("MnemonicsMode", QString())
         == QLatin1String("MN_ALWAYS");
 }
 
@@ -711,10 +711,10 @@ void AccessSettings::setUnderlineAccessKeys(bool on)
 {
     if (on == underlineAccessKeys())
         return;
-    writeNotify(KSharedConfig::openConfig(QStringLiteral("rayerc")), QStringLiteral("Style"), QStringLiteral("MnemonicsMode"),
+    writeNotify(KSharedConfig::openConfig(QStringLiteral("slaterc")), QStringLiteral("Style"), QStringLiteral("MnemonicsMode"),
                 on ? QStringLiteral("MN_ALWAYS") : QStringLiteral("MN_AUTO"));
-    // every app with the Raye style reads it again on this signal
-    QDBusConnection::sessionBus().send(QDBusMessage::createSignal(QStringLiteral("/RayeStyle"), QStringLiteral("org.raye.Style"),
+    // every app with the Slate style reads it again on this signal
+    QDBusConnection::sessionBus().send(QDBusMessage::createSignal(QStringLiteral("/SlateStyle"), QStringLiteral("org.slate.Style"),
                                                                   QStringLiteral("reparseConfiguration")));
     Q_EMIT changed();
 }

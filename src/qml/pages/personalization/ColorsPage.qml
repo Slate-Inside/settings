@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Colours: the preview, "Choose your mode" (Dark is
-// Raye Night, Light is Raye Day), transparency effects, the accent
-// colour (from the wallpaper, or one of 24 colours tuned for Raye, or
+// Slate Night, Light is Slate Day), transparency effects, the accent
+// colour (from the wallpaper, or one of 24 colours tuned for Slate, or
 // any colour) and the accent on window borders. Every change shows at
 // once, everywhere.
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -18,11 +18,11 @@ PageScaffold {
     AppearanceSettings { id: appearance }
     BackgroundSettings { id: background }
 
-    readonly property url rayeWallpaper: background.wallpapers.length > 0 ? background.wallpapers[0].preview : ""
+    readonly property url slateWallpaper: background.wallpapers.length > 0 ? background.wallpapers[0].preview : ""
 
     PersonalizationPreview {
         Layout.bottomMargin: Theme.s7
-        image: background.mode === "picture" ? (background.previewImage.toString() !== "" ? background.previewImage : page.rayeWallpaper) : ""
+        image: background.mode === "picture" ? (background.previewImage.toString() !== "" ? background.previewImage : page.slateWallpaper) : ""
         color: background.mode === "color" ? background.color : Theme.backdropSolid
         accent: appearance.accentColor
         mode: appearance.mode === "light" ? "day" : "night"
@@ -30,10 +30,10 @@ PageScaffold {
 
     ComboCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-colors"
+        iconName: "org.slate.settings-colors"
         iconFallback: "preferences-desktop-color"
         title: i18nc("@label:listbox", "Choose your mode")
-        description: i18nc("@info", "Change the colors that appear in Raye and your apps")
+        description: i18nc("@info", "Change the colors that appear in Slate and your apps")
         searchId: "mode"
         enabled: !appearance.applying
         textRole: "text"
@@ -49,7 +49,7 @@ PageScaffold {
 
     ToggleCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-transparency"
+        iconName: "org.slate.settings-transparency"
         iconFallback: "preferences-desktop-effects"
         title: i18nc("@label", "Transparency effects")
         description: i18nc("@info", "Windows and surfaces appear translucent")
@@ -61,7 +61,7 @@ PageScaffold {
     Expander {
         id: accentExpander
         Layout.fillWidth: true
-        iconName: "org.raye.settings-accent"
+        iconName: "org.slate.settings-accent"
         iconFallback: "color-management"
         title: i18nc("@label", "Accent color")
         searchId: "accent"
@@ -95,7 +95,7 @@ PageScaffold {
                 spacing: Theme.s4
                 Text {
                     text: appearance.accentFromWallpaper ? i18nc("@info", "The accent color follows your background picture.")
-                                                         : i18nc("@label", "Raye colors")
+                                                         : i18nc("@label", "Slate colors")
                     font: Theme.body
                     color: Theme.text
                 }
@@ -130,7 +130,7 @@ PageScaffold {
 
     ToggleCard {
         Layout.fillWidth: true
-        visible: appearance.rayeBorders
+        visible: appearance.slateBorders
         title: i18nc("@label", "Show accent color on title bars and window borders")
         searchId: "accent-borders"
         checked: appearance.accentOnBorders
@@ -140,7 +140,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-color-filters"
+        iconName: "org.slate.settings-color-filters"
         iconFallback: "preferences-desktop-color"
         title: i18nc("@title settings page", "Color filters")
         description: i18nc("@info", "Color filters and high contrast for low vision and light sensitivity")

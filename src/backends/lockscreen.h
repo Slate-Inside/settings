@@ -24,7 +24,7 @@ class LockScreenSettings : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
-    // the picture chosen; empty: the Raye picture
+    // the picture chosen; empty: the Slate picture
     Q_PROPERTY(QUrl image READ image NOTIFY changed)
     // [url], newest first, at most five
     Q_PROPERTY(QVariantList recentImages READ recentImages NOTIFY changed)
@@ -51,7 +51,7 @@ public:
     bool busy() const { return m_helper != nullptr; }
 
     Q_INVOKABLE void setPicture(const QUrl &image);
-    Q_INVOKABLE void useRayePicture();
+    Q_INVOKABLE void useSlatePicture();
     Q_INVOKABLE void setOnSignIn(bool on);
 
     // the words of the theme file, public for the tests

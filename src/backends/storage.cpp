@@ -36,14 +36,14 @@ namespace
 {
 const QStringList kCleanupItems{QStringLiteral("trash"), QStringLiteral("thumbnails"), QStringLiteral("apt"),
                                 QStringLiteral("logs"), QStringLiteral("snapshots")};
-const QString kTimer = QStringLiteral("raye-storage-sense.timer");
-const QString kService = QStringLiteral("raye-storage-sense.service");
+const QString kTimer = QStringLiteral("slate-storage-sense.timer");
+const QString kService = QStringLiteral("slate-storage-sense.service");
 constexpr int kCacheVersion = 1;
 constexpr int kHelperTimeout = 120000;
 
 QString defaultHelper()
 {
-    return QStringLiteral(RAYE_LIBEXECDIR "/storage-clean");
+    return QStringLiteral(SLATE_LIBEXECDIR "/storage-clean");
 }
 
 // "/home/" is under "/", "/homework" is not under "/home"
@@ -215,7 +215,7 @@ void nameDisk(Disk &disk, const QString &label, const QString &sysRoot)
 {
     if (disk.mountPoints.contains(QStringLiteral("/"))) {
         disk.kind = QStringLiteral("system");
-        disk.name = QStringLiteral("Raye");
+        disk.name = QStringLiteral("Slate");
         return;
     }
     const QString main = disk.mountPoints.value(0);
@@ -417,9 +417,9 @@ Storage::Storage(QObject *parent)
     , m_helper(defaultHelper())
 {
     m_cacheFile = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation)
-                + QStringLiteral("/raye-settings/storage.json");
+                + QStringLiteral("/slate-settings/storage.json");
     m_configFile = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
-                 + QStringLiteral("/raye-settingsrc");
+                 + QStringLiteral("/slate-settingsrc");
     m_unitDir = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/systemd/user");
     readSense();
     // asked once the page has set everything up
@@ -494,12 +494,12 @@ Sources Storage::currentSources() const
 }
 
 // Pictures of the page (the reference renders) need drives that look
-// like a real PC's: RAYE_STORAGE_PREVIEW names a JSON file with
+// like a real PC's: SLATE_STORAGE_PREVIEW names a JSON file with
 // { "disks": [...], "cleanup": [...] } in the shape of the properties.
 // Nothing is counted and nothing can be cleaned then.
 QJsonObject Storage::preview()
 {
-    const QString path = qEnvironmentVariable("RAYE_STORAGE_PREVIEW");
+    const QString path = qEnvironmentVariable("SLATE_STORAGE_PREVIEW");
     if (path.isEmpty())
         return {};
     QFile file(path);
@@ -930,8 +930,8 @@ void Storage::setSenseFrequency(const QString &frequency)
     Q_EMIT senseChanged();
 
     // the empty OnCalendar= drops the weekly one of the shipped timer
-    QDir().mkpath(m_unitDir + QStringLiteral("/raye-storage-sense.timer.d"));
-    QSaveFile file(m_unitDir + QStringLiteral("/raye-storage-sense.timer.d/frequency.conf"));
+    QDir().mkpath(m_unitDir + QStringLiteral("/slate-storage-sense.timer.d"));
+    QSaveFile file(m_unitDir + QStringLiteral("/slate-storage-sense.timer.d/frequency.conf"));
     if (file.open(QIODevice::WriteOnly)) {
         file.write("# Settings > System > Storage > Storage Sense: Run Storage Sense\n[Timer]\nOnCalendar=\nOnCalendar=");
         file.write(calendar.toLatin1() + "\n");

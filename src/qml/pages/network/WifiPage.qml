@@ -4,7 +4,7 @@
 // properties, known networks, random addresses and the adapter.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "networktext.js" as Net
 
 PageScaffold {
@@ -50,16 +50,16 @@ PageScaffold {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s8
         visible: !wifi.available
-        iconName: "org.raye.settings-wifi"
+        iconName: "org.slate.settings-wifi"
         title: i18nc("@info", "No Wi-Fi adapter")
-        message: i18nc("@info", "This PC has no Wi-Fi adapter, or its driver is missing. Check Settings › Raye Update › Drivers.")
+        message: i18nc("@info", "This PC has no Wi-Fi adapter, or its driver is missing. Check Settings › Slate Update › Drivers.")
     }
 
     ToggleCard {
         Layout.fillWidth: true
         visible: wifi.available
         searchId: "wifi"
-        iconName: "org.raye.settings-wifi"
+        iconName: "org.slate.settings-wifi"
         iconFallback: "network-wireless"
         title: i18nc("@title settings page", "Wi-Fi")
         checked: wifi.enabled
@@ -74,7 +74,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: wifi.available && wifi.enabled
         searchId: "available-networks"
-        iconName: "org.raye.settings-wifi"
+        iconName: "org.slate.settings-wifi"
         iconFallback: "network-wireless"
         title: i18nc("@label", "Show available networks")
         description: wifi.count === 0 ? i18nc("@info", "Looking for networks…")
@@ -104,7 +104,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: page.connectedUuid !== ""
         searchId: "connection-properties"
-        iconName: "org.raye.settings-known-networks"
+        iconName: "org.slate.settings-known-networks"
         iconFallback: "network-wireless"
         title: Net.title(i18nc("@label, %1 is a network name", "%1 properties", netStatus.primaryName))
         description: i18nc("@info", "Metered connection, IP and DNS settings")
@@ -118,7 +118,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: wifi.available
         searchId: "known-networks"
-        iconName: "org.raye.settings-known-networks"
+        iconName: "org.slate.settings-known-networks"
         iconFallback: "network-wireless-connected-100"
         title: i18nc("@title settings page", "Manage known networks")
         description: i18np("1 saved network", "%1 saved networks", known.count)
@@ -129,7 +129,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: wifi.available
         searchId: "hardware-properties"
-        iconName: "org.raye.settings-hardware"
+        iconName: "org.slate.settings-hardware"
         iconFallback: "network-wireless"
         title: i18nc("@label", "Hardware properties")
         description: i18nc("@info", "View and copy the details of this Wi-Fi adapter")
@@ -150,7 +150,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: wifi.available
         searchId: "random-addresses"
-        iconName: "org.raye.settings-privacy"
+        iconName: "org.slate.settings-privacy"
         iconFallback: "security-high"
         title: i18nc("@label", "Random hardware addresses")
         description: i18nc("@info", "Make it harder for people to track where you go when you connect to Wi-Fi networks. Applies to networks saved on this PC.")

@@ -2,7 +2,7 @@
 // "Edit network info" of the mobile hotspot: name, password, band.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

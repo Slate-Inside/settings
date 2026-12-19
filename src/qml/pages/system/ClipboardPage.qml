@@ -2,7 +2,7 @@
 // System > Clipboard: the history Win+V opens, and clearing it.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -28,7 +28,7 @@ PageScaffold {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-clipboard"
+        iconName: "org.slate.settings-clipboard"
         iconFallback: "edit-paste"
         title: i18n("Clipboard history")
         description: i18n("Save several items to the clipboard to use later. Press the Windows key + V to see your history and paste from it.")
@@ -38,7 +38,7 @@ PageScaffold {
     }
 
     Card {
-        iconName: "org.raye.settings-clipboard"
+        iconName: "org.slate.settings-clipboard"
         iconFallback: "edit-clear-history"
         title: i18n("Clear clipboard data")
         description: page.clearResult === "failed"
@@ -68,7 +68,7 @@ PageScaffold {
     SectionHeader { text: i18n("Related settings") }
 
     NavCard {
-        iconName: "org.raye.settings-phone"
+        iconName: "org.slate.settings-phone"
         iconFallback: "smartphone"
         title: i18n("Your phone")
         description: i18n("Share what you copy with your phone")

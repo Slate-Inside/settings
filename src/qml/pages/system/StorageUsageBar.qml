@@ -5,7 +5,7 @@
 // each count. Drawn with plain rectangles: no masks, so software
 // rendering draws it the same.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: bar

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Turning disk encryption on or off with the PC on (Windows' device
-// encryption), through /usr/libexec/raye-encryption from raye-system.
+// encryption), through /usr/libexec/slate-encryption from slate-system.
 //
-// The state comes from `raye-encryption status --json`, run without a
+// The state comes from `slate-encryption status --json`, run without a
 // password. Turning on or off runs the helper through pkexec and hands
 // it the disk password on its standard input, through a pipe of our own.
 // The recovery key the helper prints is kept here until the page has

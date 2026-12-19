@@ -4,7 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
-import org.raye.settings
+import org.slate.settings
 
 Rectangle {
     id: banner

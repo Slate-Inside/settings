@@ -4,7 +4,7 @@
 // screen's number on the screen itself for three seconds.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: arrangement

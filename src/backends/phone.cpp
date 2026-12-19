@@ -55,7 +55,7 @@ void PhoneLink::refresh()
     if (m_available) {
         m_starting = false;
     } else if (!m_daemon.isEmpty() && !m_startAsked) {
-        // Raye starts the service at sign-in only once a phone is linked,
+        // Slate starts the service at sign-in only once a phone is linked,
         // and it has no D-Bus activation: start it here, once.
         m_startAsked = true;
         m_starting = QProcess::startDetached(m_daemon, {});

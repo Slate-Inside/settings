@@ -25,7 +25,7 @@ namespace {
 const QString imagePlugin = QStringLiteral("org.kde.image");
 const QString colorPlugin = QStringLiteral("org.kde.color");
 const QString slideshowPlugin = QStringLiteral("org.kde.slideshow");
-const QString animatedPlugin = QStringLiteral("org.raye.animated");
+const QString animatedPlugin = QStringLiteral("org.slate.animated");
 const QStringList animationSuffixes{QStringLiteral("webm"), QStringLiteral("mp4"), QStringLiteral("gif")};
 // what a wallpaper video is cut down to
 constexpr double lightFps = 30;
@@ -272,7 +272,7 @@ QVariantList BackgroundSettings::scanWallpapers(const QStringList &folders)
 {
     struct Item {
         QString url, name, preview;
-        bool raye;
+        bool slate;
         bool first = false;
     };
     QList<Item> items;
@@ -295,10 +295,10 @@ QVariantList BackgroundSettings::scanWallpapers(const QStringList &folders)
                 if (name.isEmpty())
                     name = info.fileName();
                 items << Item{QUrl::fromLocalFile(info.filePath()).toString(), name, preview,
-                              info.fileName().startsWith(QLatin1String("Raye")), info.fileName() == QLatin1String("Raye")};
+                              info.fileName().startsWith(QLatin1String("Slate")), info.fileName() == QLatin1String("Slate")};
             } else if (pictureSuffixes.contains(info.suffix().toLower())) {
                 items << Item{QUrl::fromLocalFile(info.filePath()).toString(), info.completeBaseName(), info.filePath(),
-                              info.fileName().startsWith(QLatin1String("raye"), Qt::CaseInsensitive)};
+                              info.fileName().startsWith(QLatin1String("slate"), Qt::CaseInsensitive)};
             } else {
                 continue;
             }
@@ -311,8 +311,8 @@ QVariantList BackgroundSettings::scanWallpapers(const QStringList &folders)
         // the default one leads: the other pages draw their previews on it
         if (a.first != b.first)
             return a.first;
-        if (a.raye != b.raye)
-            return a.raye;
+        if (a.slate != b.slate)
+            return a.slate;
         return collator.compare(a.name, b.name) < 0;
     });
     QVariantList list;
@@ -370,7 +370,7 @@ void BackgroundSettings::reload()
     m_wallpapers = scanWallpapers(folders);
     QStringList motion;
     for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation))
-        motion << dir + QLatin1String("/raye/wallpapers/motion");
+        motion << dir + QLatin1String("/slate/wallpapers/motion");
     m_animations = scanAnimations(motion);
     m_animation = c.animation;
     m_pauseCovered = c.pauseCovered;
@@ -381,7 +381,7 @@ void BackgroundSettings::reload()
 
 QVariantList BackgroundSettings::recentImages() const
 {
-    const KConfigGroup g = KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"))->group(QStringLiteral("Background"));
+    const KConfigGroup g = KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"))->group(QStringLiteral("Background"));
     QVariantList list;
     for (const QString &path : g.readEntry("Recent", QStringList())) {
         if (QFileInfo::exists(path))
@@ -394,7 +394,7 @@ void BackgroundSettings::remember(const QUrl &image)
 {
     if (!image.isLocalFile() || !QFileInfo(image.toLocalFile()).isFile())
         return;
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"));
     KConfigGroup g = config->group(QStringLiteral("Background"));
     g.writeEntry("Recent", pushRecent(g.readEntry("Recent", QStringList()), image.toLocalFile()));
     config->sync();
@@ -487,7 +487,7 @@ void BackgroundSettings::setAnimation(const QUrl &file)
     if (!file.isLocalFile() || !info.isFile() || !animationSuffixes.contains(info.suffix().toLower()))
         return;
     choose();
-    // Raye's own are already light, and a GIF is held to its cap by the wallpaper
+    // Slate's own are already light, and a GIF is held to its cap by the wallpaper
     const QString jpg = info.path() + QLatin1Char('/') + info.completeBaseName() + QLatin1String(".jpg");
     if (QFileInfo::exists(jpg)) {
         applyAnimation(file, QUrl::fromLocalFile(jpg));
@@ -525,7 +525,7 @@ void BackgroundSettings::prepareVideo(const QString &path)
     const QFileInfo info(path);
     const QString key = QString::fromLatin1(QCryptographicHash::hash((path + info.lastModified().toString(Qt::ISODate)).toUtf8(),
                                                                      QCryptographicHash::Sha1).toHex().left(10));
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QLatin1String("/raye/wallpapers");
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QLatin1String("/slate/wallpapers");
     QDir().mkpath(dir);
     const QString light = dir + QLatin1Char('/') + info.completeBaseName() + QLatin1Char('-') + key + QLatin1String(".mp4");
     const QString still = dir + QLatin1Char('/') + info.completeBaseName() + QLatin1Char('-') + key + QLatin1String(".jpg");

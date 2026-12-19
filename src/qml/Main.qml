@@ -4,11 +4,11 @@
 // the layer card beside it. Below 1008 px the pane shows its icons only,
 // below 641 px it hides behind a menu button and opens over the page.
 // The window itself is drawn over the blurred wallpaper when the
-// compositor can blur, on the plain Raye background otherwise.
+// compositor can blur, on the plain Slate background otherwise.
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 QQC2.ApplicationWindow {
     id: root
@@ -26,7 +26,7 @@ QQC2.ApplicationWindow {
     readonly property string paneMode: width >= 1008 ? "expanded" : width >= 641 ? "compact" : "minimal"
     property bool overlayOpen: false
 
-    // Called with what a second raye-settings asked for. The router has
+    // Called with what a second slate-settings asked for. The router has
     // already moved for a page it knows; a module it does not know goes
     // to KDE's own window, as kcmshell6 would have shown it.
     function openModule(target) {

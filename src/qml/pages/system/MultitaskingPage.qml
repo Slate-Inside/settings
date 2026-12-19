@@ -3,7 +3,7 @@
 // order Windows shows them. Every change applies at once.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -29,7 +29,7 @@ PageScaffold {
     Expander {
         enabled: !Router.onHyprland
         id: snap
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.slate.settings-multitasking"
         iconFallback: "preferences-system-windows-effect-presentwindows"
         title: i18n("Snap windows")
         description: i18n("Put windows side by side by dragging them to an edge or a corner of the screen")
@@ -90,7 +90,7 @@ PageScaffold {
     Expander {
         enabled: !Router.onHyprland
         id: desktops
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.slate.settings-multitasking"
         iconFallback: "preferences-desktop-virtual"
         title: i18n("Desktops")
         description: i18n("Choose what the taskbar and Alt+Tab show when you use more than one desktop")
@@ -131,7 +131,7 @@ PageScaffold {
 
     ComboCard {
         enabled: !Router.onHyprland
-        iconName: "org.raye.settings-multitasking"
+        iconName: "org.slate.settings-multitasking"
         iconFallback: "preferences-system-windows-effect-presentwindows"
         title: i18n("Alt+Tab")
         description: i18n("Choose what you see when you press Alt+Tab")

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// What Raye Update is doing, as the page shows it, and the update
+// What Slate Update is doing, as the page shows it, and the update
 // history sorted the way the history page lists it. The words are in
 // the QML files; this only decides which ones.
 .pragma library
@@ -63,7 +63,7 @@ function holdsRestart(prev, next) {
 }
 
 // One pending update installs only when the PC restarts. Written by
-// raye-update since 0.3; before that every update did.
+// slate-update since 0.3; before that every update did.
 function needsRestart(p) {
     return !p || p.restart !== false
 }
@@ -91,15 +91,15 @@ function waitingCount(u) {
     return (u.pending ? u.pending.length : u.count) + (u.firmware ? u.firmware.length : 0)
 }
 
-// Raye's own archive, however apt reaches it: the words for a repository
+// Slate's own archive, however apt reaches it: the words for a repository
 // belong to the reader, the file only names its address.
-function isRayeSource(uri) {
-    return /\/mirrors\/raye\.list$/.test(uri)
-        || /^[a-z+]+:\/\/([^\/]*\.)?(rayelinux\.com|raye-linux\.github\.io)(\/|$)/.test(uri)
+function isSlateSource(uri) {
+    return /\/mirrors\/slate\.list$/.test(uri)
+        || /^[a-z+]+:\/\/([^\/]*\.)?(slateos\.invalid|slateos\.github\.io)(\/|$)/.test(uri)
 }
 
 // What to add next to the status when a place updates come from could not
-// be read: "raye", or the problem of another one ("offline", "missing",
+// be read: "slate", or the problem of another one ("offline", "missing",
 // "unsigned", "invalid", "unknown"), or "" when there is nothing to say.
 // Not during a check, whose answer replaces it, nor with an error, which
 // says it in its own words.
@@ -110,8 +110,8 @@ function sourceNotice(u) {
     if (phase === "checking" || phase === "error")
         return ""
     const broken = u.brokenSources || []
-    if (broken.some(s => isRayeSource(s.uri)))
-        return "raye"
+    if (broken.some(s => isSlateSource(s.uri)))
+        return "slate"
     if (broken.length > 0) {
         const known = ["offline", "missing", "unsigned", "invalid"]
         return known.indexOf(broken[0].problem) >= 0 ? broken[0].problem : "unknown"
@@ -119,7 +119,7 @@ function sourceNotice(u) {
     return u.checkedEverything === false ? "unknown" : ""
 }
 
-// Why "Install now" has to wait: "battery" when Raye Update holds the
+// Why "Install now" has to wait: "battery" when Slate Update holds the
 // install back because the PC runs on a low battery, else "".
 function installWait(u) {
     return u && u.reason === "battery" ? "battery" : ""
@@ -140,7 +140,7 @@ function checkProgress(u) {
 }
 
 // Minutes left, rounded up; 0 for under a minute, -1 when it cannot be
-// told (raye-update writes 0 then, which never means done)
+// told (slate-update writes 0 then, which never means done)
 function minutesLeft(seconds) {
     if (!(seconds > 0))
         return -1
@@ -195,17 +195,17 @@ function shownRows(u, memory) {
     return done.concat(pending)
 }
 
-// Raye's own packages, then the rest
+// Slate's own packages, then the rest
 function groupRows(rows) {
-    const raye = [], other = []
+    const slate = [], other = []
     for (const p of rows || [])
-        (/^Raye(:|$)/.test(p.origin || "") ? raye : other).push(p)
-    return { raye: raye, other: other }
+        (/^Slate(:|$)/.test(p.origin || "") ? slate : other).push(p)
+    return { slate: slate, other: other }
 }
 
-// "0.5.17" for raye-system 1:0.5.17~beta1-2 in the set, else ""
-function rayeRelease(rows) {
-    const system = (rows || []).filter(p => p.name === "raye-system")[0]
+// "0.5.17" for slate-system 1:0.5.17~beta1-2 in the set, else ""
+function slateRelease(rows) {
+    const system = (rows || []).filter(p => p.name === "slate-system")[0]
     if (!system || !system.to)
         return ""
     return String(system.to).replace(/^\d+:/, "").replace(/-[^-]*$/, "").replace(/~.*$/, "")
@@ -259,7 +259,7 @@ function validActiveHours(start, end) {
 
 // What the firmware page offers for one device update: "armed" (it
 // installs at the next restart), "restart" (downloaded, waiting),
-// "working" (Raye Update is checking or downloading), else "download".
+// "working" (Slate Update is checking or downloading), else "download".
 function firmwareAction(u, deviceId, now) {
     const state = pageState(u, now)
     const fetched = !!u && (u.firmware || []).some(f => f.deviceId === deviceId)
@@ -272,7 +272,7 @@ function firmwareAction(u, deviceId, now) {
     return "download"
 }
 
-// Raye Insider. Stable and Public Beta are for everyone; Beta needs a Raye
+// Slate Insider. Stable and Public Beta are for everyone; Beta needs a Slate
 // account accepted as a Beta tester (badge "beta-tester") and Dev one
 // accepted as a developer ("developer", who may also take Beta). The badges
 // come from the account server; an account that does not say has none.
@@ -285,8 +285,8 @@ function insiderAllowed(channel, signedIn, badges) {
     const has = (b) => !!signedIn && list.indexOf(b) >= 0
     if (channel === "stable" || channel === "public-beta")
         return true
-    // the Raye team tests every channel
-    if (has("raye-team") && (channel === "beta" || channel === "dev"))
+    // the Slate team tests every channel
+    if (has("slate-team") && (channel === "beta" || channel === "dev"))
         return true
     if (channel === "beta")
         return has("beta-tester") || has("developer")

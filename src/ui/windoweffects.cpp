@@ -29,7 +29,7 @@ WindowEffects::WindowEffects(QObject *parent)
     , m_watcher(KConfigWatcher::create(m_globals))
 {
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group, const QByteArrayList &names) {
-        if (group.name() == QLatin1String("Raye") && names.contains("TransparencyEffects"))
+        if (group.name() == QLatin1String("Slate") && names.contains("TransparencyEffects"))
             settingChanged();
     });
 }
@@ -91,7 +91,7 @@ void WindowEffects::refresh()
 
 bool WindowEffects::transparencyEffects() const
 {
-    return m_globals->group(QStringLiteral("Raye")).readEntry("TransparencyEffects", true);
+    return m_globals->group(QStringLiteral("Slate")).readEntry("TransparencyEffects", true);
 }
 
 // The compositor loads or drops its blur a moment after the switch, and

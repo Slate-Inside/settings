@@ -1,48 +1,48 @@
 #!/bin/sh
 # Plasma's "Configure..." links, and the settings KRunner finds, start
-# KDE System Settings on a module. In Raye they open the Raye page for
-# that module, and KDE's window never shows: a module with no Raye page
+# KDE System Settings on a module. In Slate they open the Slate page for
+# that module, and KDE's window never shows: a module with no Slate page
 # opens on its own, the way kcmshell6 shows it, so the link still does
 # what it says.
-# RAYE_SETTINGS_SYSTEMSETTINGS_REAL and RAYE_SETTINGS_KCMSHELL_REAL let
+# SLATE_SETTINGS_SYSTEMSETTINGS_REAL and SLATE_SETTINGS_KCMSHELL_REAL let
 # the relay be tried before it is installed (tests/test_router.cpp).
-real=${RAYE_SETTINGS_SYSTEMSETTINGS_REAL:-/usr/bin/systemsettings.kde}
-single=${RAYE_SETTINGS_KCMSHELL_REAL:-/usr/bin/kcmshell6.kde}
+real=${SLATE_SETTINGS_SYSTEMSETTINGS_REAL:-/usr/bin/systemsettings.kde}
+single=${SLATE_SETTINGS_KCMSHELL_REAL:-/usr/bin/kcmshell6.kde}
 
-if [ "$RAYE_SETTINGS_KCMSHELL" = pass-through ]; then
+if [ "$SLATE_SETTINGS_KCMSHELL" = pass-through ]; then
     [ -x "$real" ] && exec "$real" "$@"
     exit 1
 fi
 
 # KDE Plasma (standard) is KDE's own: its settings window is KDE's too,
 # under the name it was called by (kinfocenter or systemsettings)
-if [ "${RAYE_PROFILE:-}" = standard ] && [ -x "$real" ]; then
-    RAYE_SETTINGS_KCMSHELL=pass-through exec python3 -c \
+if [ "${SLATE_PROFILE:-}" = standard ] && [ -x "$real" ]; then
+    SLATE_SETTINGS_KCMSHELL=pass-through exec python3 -c \
         'import os, sys; os.execv(sys.argv[1], [sys.argv[2]] + sys.argv[3:])' "$real" "${0##*/}" "$@"
 fi
 
 # kinfocenter is a link to systemsettings, and KDE's program becomes Info
-# Center by that name. Info Center with no page is Raye's About page, and
-# its System Monitor is Raye's Task Manager: KDE's Info Center, with its
-# own monitor and look, only opens for a page Raye has no answer for.
-if [ "${0##*/}" = kinfocenter ] || [ "$RAYE_SETTINGS_AS" = kinfocenter ]; then
+# Center by that name. Info Center with no page is Slate's About page, and
+# its System Monitor is Slate's Task Manager: KDE's Info Center, with its
+# own monitor and look, only opens for a page Slate has no answer for.
+if [ "${0##*/}" = kinfocenter ] || [ "$SLATE_SETTINGS_AS" = kinfocenter ]; then
     for arg in "$@"; do
         case $arg in
         -*) ;;
         *)
             case $arg in
-            *ksysguard*|*systemmonitor*|*sysmon*) exec raye-taskmanager ;;
+            *ksysguard*|*systemmonitor*|*sysmon*) exec slate-taskmanager ;;
             esac
-            if ! raye-settings --knows "$arg"; then
+            if ! slate-settings --knows "$arg"; then
                 if [ -x "$real" ]; then
-                    RAYE_SETTINGS_KCMSHELL=pass-through exec python3 -c \
+                    SLATE_SETTINGS_KCMSHELL=pass-through exec python3 -c \
                         'import os, sys; os.execv(sys.argv[1], ["kinfocenter"] + sys.argv[2:])' "$real" "$@"
                 fi
             fi
-            exec raye-settings --page "$arg" ;;
+            exec slate-settings --page "$arg" ;;
         esac
     done
-    exec raye-settings --page system/about
+    exec slate-settings --page system/about
 fi
 
 payload=
@@ -72,18 +72,18 @@ if [ -n "$own" ]; then
 fi
 
 # no module at all: the window the user asked for is ours
-[ -z "$module" ] && exec raye-settings
+[ -z "$module" ] && exec slate-settings
 
-if raye-settings --knows "$module"; then
+if slate-settings --knows "$module"; then
     [ -n "$payload" ] && module="$module#$payload"
-    exec raye-settings --page "$module"
+    exec slate-settings --page "$module"
 fi
 
 if [ -x "$single" ]; then
     if [ -n "$payload" ]; then
-        RAYE_SETTINGS_KCMSHELL=pass-through exec "$single" --args "$payload" "$module"
+        SLATE_SETTINGS_KCMSHELL=pass-through exec "$single" --args "$payload" "$module"
     fi
-    RAYE_SETTINGS_KCMSHELL=pass-through exec "$single" "$module"
+    SLATE_SETTINGS_KCMSHELL=pass-through exec "$single" "$module"
 fi
 [ -x "$real" ] && exec "$real" "$@"
-exec raye-settings
+exec slate-settings

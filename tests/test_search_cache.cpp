@@ -90,7 +90,7 @@ private Q_SLOTS:
     void roundTrip()
     {
         QTemporaryDir dir;
-        const QString file = dir.filePath(QStringLiteral("raye-settings/module-keywords"));
+        const QString file = dir.filePath(QStringLiteral("slate-settings/module-keywords"));
         QVERIFY(writeModuleKeywords(file, QStringLiteral("abc"), sample()));
         const auto read = readModuleKeywords(file, QStringLiteral("abc"));
         QVERIFY(read);

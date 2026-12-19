@@ -284,7 +284,7 @@ bool SearchIndex::load(const Sources &sources, QString *error)
     home.label[Fr] = homeLabel(m_local);
     home.keywords[En] = {QStringLiteral("start page")};
     home.keywords[Fr] = {homeKeyword(m_local)};
-    home.icon = QStringLiteral("org.raye.settings-home");
+    home.icon = QStringLiteral("org.slate.settings-home");
     home.iconFallback = QStringLiteral("go-home");
     addEntry(home);
     m_pageNames[En].insert(home.id, home.label[En]);
@@ -306,7 +306,7 @@ bool SearchIndex::load(const Sources &sources, QString *error)
         entry.icon = category.icon;
         entry.iconFallback = category.iconFallback;
         // A category whose landing page is also one of its pages, under the
-        // same name, would show twice ("Raye Update" twice): the page stays.
+        // same name, would show twice ("Slate Update" twice): the page stays.
         bool landingIsAPage = false;
         for (const Page &page : category.pages) {
             if (!category.landing.isEmpty() && page.component == category.landing && page.name == category.name)
@@ -382,7 +382,7 @@ bool SearchIndex::load(const Sources &sources, QString *error)
             if (atHome) {
                 row.context[En] = m_pageNames[En].value(QStringLiteral("home"));
                 row.context[Fr] = m_pageNames[Fr].value(QStringLiteral("home"));
-                row.icon = QStringLiteral("org.raye.settings-home");
+                row.icon = QStringLiteral("org.slate.settings-home");
                 row.iconFallback = QStringLiteral("go-home");
             } else if (landing) {
                 row.categoryId = row.pageId;
@@ -697,12 +697,12 @@ ModuleKeywords SearchIndex::installedModuleKeywords(const QString &moduleId)
 
 QStringList SearchIndex::installedSourcePaths()
 {
-    QString layout = qEnvironmentVariable("RAYE_SETTINGS_LAYOUT");
-    QStringList searchDirs = qEnvironmentVariable("RAYE_SETTINGS_SEARCH_DIR").split(QLatin1Char(':'), Qt::SkipEmptyParts);
+    QString layout = qEnvironmentVariable("SLATE_SETTINGS_LAYOUT");
+    QStringList searchDirs = qEnvironmentVariable("SLATE_SETTINGS_SEARCH_DIR").split(QLatin1Char(':'), Qt::SkipEmptyParts);
     const QStringList dataDirs = systemDataDirs();
     if (layout.isEmpty()) {
         for (const QString &dir : dataDirs) {
-            const QString path = dir + QStringLiteral("/raye-settings/layout.json");
+            const QString path = dir + QStringLiteral("/slate-settings/layout.json");
             if (QFile::exists(path)) {
                 layout = path;
                 break;
@@ -711,7 +711,7 @@ QStringList SearchIndex::installedSourcePaths()
     }
     if (searchDirs.isEmpty()) {
         for (const QString &dir : dataDirs)
-            searchDirs.append(dir + QStringLiteral("/raye-settings/search"));
+            searchDirs.append(dir + QStringLiteral("/slate-settings/search"));
     }
     return QStringList{layout} + searchDirs;
 }
@@ -760,9 +760,9 @@ SearchIndex *SearchIndex::shared()
             sources.moduleKeywords = s_moduleKeywordSource;
         QString error;
         if (!index->load(sources, &error))
-            qWarning("raye-settings: search has no index: %s", qPrintable(error));
+            qWarning("slate-settings: search has no index: %s", qPrintable(error));
         for (const QString &warning : index->warnings())
-            qWarning("raye-settings: search: %s", qPrintable(warning));
+            qWarning("slate-settings: search: %s", qPrintable(warning));
         // the window's router knows when a Wi-Fi key is plugged in;
         // the KRunner plugin has none and reads the computer itself
         index->setAvailability([](const QString &requirement) {

@@ -109,7 +109,7 @@ QSet<QString> fingerprintReaderIds(const QString &root)
 // Where the QML module puts the page files once they are built.
 bool builtIn(const QString &component)
 {
-    return QFile::exists(QStringLiteral(":/qt/qml/org/raye/settings/") + component);
+    return QFile::exists(QStringLiteral(":/qt/qml/org/slate/settings/") + component);
 }
 
 } // namespace
@@ -240,16 +240,16 @@ bool Requirements::probe(const QString &name) const
         return false;
     }
 
-    if (name == QLatin1String("raye-account")) {
+    if (name == QLatin1String("slate-account")) {
         // the account preview switch, and the QML module the pages need
-        const bool preview = qEnvironmentVariable("RAYE_ACCOUNT_PREVIEW") == QLatin1String("1")
-            || QFileInfo::exists(m_root + QStringLiteral("/etc/raye/account-preview"));
+        const bool preview = qEnvironmentVariable("SLATE_ACCOUNT_PREVIEW") == QLatin1String("1")
+            || QFileInfo::exists(m_root + QStringLiteral("/etc/slate/account-preview"));
         if (!preview)
             return false;
         QStringList imports = qEnvironmentVariable("QML_IMPORT_PATH").split(QLatin1Char(':'), Qt::SkipEmptyParts);
         imports << QLibraryInfo::path(QLibraryInfo::QmlImportsPath);
         for (const QString &dir : std::as_const(imports)) {
-            if (QFileInfo::exists(dir + QStringLiteral("/org/raye/account/qmldir")))
+            if (QFileInfo::exists(dir + QStringLiteral("/org/slate/account/qmldir")))
                 return true;
         }
         return false;
@@ -371,9 +371,9 @@ QString Router::resolve(const QString &target) const
         return id;
     if (const Page *page = m_layout.pageForModule(id))
         return page->id;
-    // the first Raye pages were opened as raye:<page>
-    if (id.startsWith(QLatin1String("raye:"))) {
-        const QString rest = id.mid(5);
+    // the first Slate pages were opened as slate:<page>
+    if (id.startsWith(QLatin1String("slate:"))) {
+        const QString rest = id.mid(6);
         if (m_layout.page(rest) || m_layout.category(rest))
             return rest;
     }
@@ -400,9 +400,9 @@ QString Router::moduleFor(const QString &target) const
         return route.section(QLatin1Char('/'), 0, 0);
     }
     // a category: the window shows its list, unless the category opens
-    // straight on a Raye page (Raye Update)
+    // straight on a Slate page (Slate Update)
     const Category *category = m_layout.category(route);
-    if (category && !category->pages.isEmpty() && category->pages.first().kcm.startsWith(QLatin1String("raye:")))
+    if (category && !category->pages.isEmpty() && category->pages.first().kcm.startsWith(QLatin1String("slate:")))
         return category->pages.first().target();
     return route;
 }

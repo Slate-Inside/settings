@@ -1,25 +1,25 @@
-raye-settings (2.0.2) resolute; urgency=high
+slate-settings (2.0.2) resolute; urgency=high
 
-  * Raye Update: an update cut short shows "Repairing an interrupted
+  * Slate Update: an update cut short shows "Repairing an interrupted
     update" while it is finished, and a failure names the package that
     failed instead of "Something went wrong".
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Tue, 15 Dec 2026 02:31:07 +0000
 
-raye-settings (2.0.0) resolute; urgency=medium
+slate-settings (2.0.0) resolute; urgency=medium
 
-  * Raye Linux 2.0: Settings takes the release's number.
+  * SlateOS 2.0: Settings takes the release's number.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 11 Dec 2026 13:33:39 +0000
 
-raye-settings (1.0.18) resolute; urgency=medium
+slate-settings (1.0.18) resolute; urgency=medium
 
   * Turning the on-screen keyboard on also turns it back on in KWin when
     it was turned off elsewhere, and the page says how to open it.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 11 Dec 2026 03:52:19 +0000
 
-raye-settings (1.0.17) resolute; urgency=medium
+slate-settings (1.0.17) resolute; urgency=medium
 
   * Settings opens at the size its home page needs, centred and inside the
     screen's work area, maximized on a small screen. A size the person
@@ -27,7 +27,7 @@ raye-settings (1.0.17) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 15:37:24 +0000
 
-raye-settings (1.0.16) resolute; urgency=medium
+slate-settings (1.0.16) resolute; urgency=medium
 
   * Personalization > Desktop environment installs, picks and removes KDE
     Plasma (standard).
@@ -35,7 +35,7 @@ raye-settings (1.0.16) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 18:31:34 +0000
 
-raye-settings (1.0.15) resolute; urgency=medium
+slate-settings (1.0.15) resolute; urgency=medium
 
   * When Plasma on Wayland stops right after sign-in (a graphics driver it
     cannot use), the next sign-in opens Plasma on X11 and says why, once.
@@ -45,28 +45,28 @@ raye-settings (1.0.15) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 09:03:30 +0000
 
-raye-settings (1.0.14) resolute; urgency=medium
+slate-settings (1.0.14) resolute; urgency=medium
 
   * Add DankMaterialShell setup option for Hyprland in Settings.
-  * Add Ukrainian localization for Raye Settings.
+  * Add Ukrainian localization for Slate Settings.
   * Bluetooth: show the reason when a device fails to connect.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 06 Dec 2026 21:40:00 +0000
 
-raye-settings (1.0.13) resolute; urgency=medium
+slate-settings (1.0.13) resolute; urgency=medium
 
   * Accessibility: the on-screen keyboard switch follows the installed keyboard.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 04 Dec 2026 15:29:40 +0000
 
-raye-settings (1.0.12) resolute; urgency=medium
+slate-settings (1.0.12) resolute; urgency=medium
 
-  * Raye Insider: the channel is read from the first suite, so Dev and Beta still
+  * Slate Insider: the channel is read from the first suite, so Dev and Beta still
     show their channel now that they also list the higher channels.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 04 Dec 2026 12:48:54 +0000
 
-raye-settings (1.0.11) resolute; urgency=medium
+slate-settings (1.0.11) resolute; urgency=medium
 
   * Device Portal: it now actually starts once turned on (its service failed to start
     in the user session, so nothing answered on port 50443). Settings shows when the
@@ -74,22 +74,22 @@ raye-settings (1.0.11) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 12:42:16 +0000
 
-raye-settings (1.0.10) resolute; urgency=medium
+slate-settings (1.0.10) resolute; urgency=medium
 
   * Time & language: Display language now lists every language the desktop can show,
     not only the ones whose system locale was already installed. Picking one installs
-    its locale; Raye's own words stay English where Raye is not translated yet.
+    its locale; Slate's own words stay English where Slate is not translated yet.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 06:31:08 +0000
 
-raye-settings (1.0.9) resolute; urgency=medium
+slate-settings (1.0.9) resolute; urgency=medium
 
   * Gaming > Windows programs: Remove now really removes the program, its
     Start entry and its icon. Programs that share a space get their own rows.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 04:06:56 -0000
 
-raye-settings (1.0.8) resolute; urgency=medium
+slate-settings (1.0.8) resolute; urgency=medium
 
   * Personalization > Start: choose the size of the Start menu's icons.
   * Personalization > Lock screen: choose whether it shows the clock, the
@@ -97,28 +97,28 @@ raye-settings (1.0.8) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 01:53:22 +0000
 
-raye-settings (1.0.7) resolute; urgency=medium
+slate-settings (1.0.7) resolute; urgency=medium
 
-  * Device security: turning on Secure Boot is two guided steps. Raye's key is
+  * Device security: turning on Secure Boot is two guided steps. Slate's key is
     added first (code shown big, with the blue-screen steps), then the firmware
     steps, so the PC always starts again.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 01:33:04 +0000
 
-raye-settings (1.0.6) resolute; urgency=medium
+slate-settings (1.0.6) resolute; urgency=medium
 
-  * The Raye team badge opens the Beta and Dev channels in Raye Insider.
+  * The Slate team badge opens the Beta and Dev channels in Slate Insider.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 19:32:56 +0000
 
-raye-settings (1.0.5) resolute; urgency=medium
+slate-settings (1.0.5) resolute; urgency=medium
 
-  * Drivers: the NVIDIA driver is offered and installs on the Raye kernel,
+  * Drivers: the NVIDIA driver is offered and installs on the Slate kernel,
     with the kernel modules built for it.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 16:02:32 +0000
 
-raye-settings (1.0.4) resolute; urgency=medium
+slate-settings (1.0.4) resolute; urgency=medium
 
   * Saved passwords follow a new sign-in password: the wallet no longer
     asks for the old one after the password is changed.
@@ -127,16 +127,16 @@ raye-settings (1.0.4) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 10:12:37 +0000
 
-raye-settings (1.0.1) resolute; urgency=high
+slate-settings (1.0.1) resolute; urgency=high
 
-  * Raye Insider unlocks Beta or Dev as soon as the Raye Team accepts you,
+  * Slate Insider unlocks Beta or Dev as soon as the Slate Team accepts you,
     without a sync or signing out.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 27 Nov 2026 01:36:43 +0000
 
-raye-settings (1.0~rc3) resolute; urgency=medium
+slate-settings (1.0~rc3) resolute; urgency=medium
 
-  * Raye backup: a new "Sync my settings" switch above the categories.
+  * Slate backup: a new "Sync my settings" switch above the categories.
   * Printers & scanners finds printers on your network, and USB printers
     that speak IPP, when you press Add: pick one and it is set up. Printers
     already set up are not offered again.
@@ -145,10 +145,10 @@ raye-settings (1.0~rc3) resolute; urgency=medium
   * On a laptop, Energy saver now turns on by itself when you unplug the
     charger, and your usual mode comes back when you plug it in. Power &
     battery says so in one line.
-  * Raye Update > Raye Insider: pick your update channel. Public Beta is
-    open to everyone; Beta and Dev open for Raye accounts accepted by the
-    Raye Team.
-  * The Raye Update page shows which channel you're on.
+  * Slate Update > Slate Insider: pick your update channel. Public Beta is
+    open to everyone; Beta and Dev open for Slate accounts accepted by the
+    Slate Team.
+  * The Slate Update page shows which channel you're on.
   * Restart now pressed while updates install in use: the page says the PC
     restarts once they are installed.
   * Settings > Personalization > Taskbar: new "Taskbar location on screen"
@@ -156,7 +156,7 @@ raye-settings (1.0~rc3) resolute; urgency=medium
     Hyprland. The bottom stays the default.
   * Settings > System > For developers shows tools to install in one
     click, opens the system logs, and shows whether Secure Boot is on,
-    whether the Raye signing key is enrolled, and whether a driver without a
+    whether the Slate signing key is enrolled, and whether a driver without a
     valid signature is loaded.
   * Device Portal turns itself off after 1, 2, 4 or 8 hours without a visit
     (4 by default), only answers devices on a private network, and its
@@ -166,11 +166,11 @@ raye-settings (1.0~rc3) resolute; urgency=medium
   * The display language list shows Brazilian Portuguese once.
   * Administrator prompts are now available in Spanish, German, Brazilian
     Portuguese and Italian.
-  * Raye Insider opens Beta and Dev to accounts with the matching badge.
+  * Slate Insider opens Beta and Dev to accounts with the matching badge.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
 
-raye-settings (1.0~rc2) resolute; urgency=medium
+slate-settings (1.0~rc2) resolute; urgency=medium
 
   * Double-clicking a WireGuard .conf file opens the Add VPN window with the
     file already chosen.
@@ -181,12 +181,12 @@ raye-settings (1.0~rc2) resolute; urgency=medium
   * Wobbly windows is grayed out, with the reason, when your PC's graphics
     can't show the effect.
   * The PC picture in About and the Start icon in Personalization show the
-    new Raye logo.
-  * Drivers says that Raye uses its own kernel, signed for Secure Boot.
+    new Slate logo.
+  * Drivers says that Slate uses its own kernel, signed for Secure Boot.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 19:30:00 +0000
 
-raye-settings (1.0~rc1) resolute; urgency=medium
+slate-settings (1.0~rc1) resolute; urgency=medium
 
   * Gaming > Windows programs lists every Windows space, Store programs
     included, with name, icon and size.
@@ -195,7 +195,7 @@ raye-settings (1.0~rc1) resolute; urgency=medium
     the options work on Hyprland too.
   * Double-clicking a WireGuard .conf file now opens Settings with the Add
     VPN window ready; just press Save.
-  * Info Center now opens Raye's About page, and its System Monitor opens
+  * Info Center now opens Slate's About page, and its System Monitor opens
     Task Manager.
   * Updated logo and account picture.
   * Added a "Wobbly windows" switch to Performance options. It is off by
@@ -208,7 +208,7 @@ raye-settings (1.0~rc1) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
 
-raye-settings (1.0~beta2.1) resolute; urgency=medium
+slate-settings (1.0~beta2.1) resolute; urgency=medium
 
   * Gaming > Game Mode lists only what is installed: Windows programs whose
     space really holds one (never the "default" space), Steam games whose
@@ -223,7 +223,7 @@ raye-settings (1.0~beta2.1) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 21 Nov 2026 12:00:00 +0000
 
-raye-settings (1.0~beta2) resolute; urgency=medium
+slate-settings (1.0~beta2) resolute; urgency=medium
 
   * New page, Accounts > Files from Windows: copy Documents, Pictures, Music,
     Videos, Downloads and the Desktop of each Windows account (or from a USB
@@ -242,7 +242,7 @@ raye-settings (1.0~beta2) resolute; urgency=medium
     chosen desktop.
   * Personalization offers a Windows 10 desktop style; Taskbar alignment
     stays on the left in it. The "Windows open and close" switch now
-    follows Raye's own window effect.
+    follows Slate's own window effect.
   * Gaming > Game Mode: a switch for Game Mode, what it does while you
     play, and every game it found, each of which can be turned off (or on,
     for a Windows program).
@@ -262,12 +262,12 @@ raye-settings (1.0~beta2) resolute; urgency=medium
   * Network profile type, random hardware addresses and encrypted DNS
     (Cloudflare, Quad9, Google) in network properties; turning the
     firewall off is remembered.
-  * System > Power says when Raye turned sleep off because this PC did not
+  * System > Power says when Slate turned sleep off because this PC did not
     wake up from it, and has a "Turn sleep back on" button; while sleep is
     off, the lid turns the screen off and Sleep is not offered.
   * Optional updates: an NVIDIA card shows only its recommended driver (open
     and NVIDIA kernel module), one NVIDIA driver at a time, with its Control
-    Panel and graphics switching; not offered on the Raye kernel.
+    Panel and graphics switching; not offered on the Slate kernel.
   * Check for updates shows Checking at once and always ends with an
     answer, also right after the install, when the update folder did not
     exist yet and the page missed the check it had started; a check that
@@ -277,39 +277,39 @@ raye-settings (1.0~beta2) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 10:00:00 +0000
 
-raye-settings (1.0~beta1.1) resolute; urgency=high
+slate-settings (1.0~beta1.1) resolute; urgency=high
 
   * Optional updates: an NVIDIA card shows only its recommended driver (open
     and NVIDIA kernel module), one NVIDIA driver at a time, with its Control
-    Panel and graphics switching; not offered on the Raye kernel.
+    Panel and graphics switching; not offered on the Slate kernel.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 20 Nov 2026 01:15:00 +0000
 
-raye-settings (1.0~beta1) resolute; urgency=medium
+slate-settings (1.0~beta1) resolute; urgency=medium
 
   * New page, System > Performance options: one choice turns animations,
     transparency and shadows off for a slow PC, or set each effect on its
     own. The Settings window follows Transparency effects.
-  * Raye Update shows how far the check got, the size of what it found, the
+  * Slate Update shows how far the check got, the size of what it found, the
     download speed and time left, where each update is while they install,
-    says when a restart is still needed, and folds Raye's own updates under
+    says when a restart is still needed, and folds Slate's own updates under
     one row.
   * The mouse wheel scrolls every page by a Windows-sized step.
-  * The Raye kernel is not offered on PCs with NVIDIA's driver, and says why.
+  * The Slate kernel is not offered on PCs with NVIDIA's driver, and says why.
   * Lists with a saved choice (Colors mode and others) show it again.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 06:00:00 +0000
 
-raye-settings (0.5.8~beta1) resolute; urgency=medium
+slate-settings (0.5.8~beta1) resolute; urgency=medium
 
-  * Raye Update: "Restart now" shows 2.5 seconds after the updates finish,
+  * Slate Update: "Restart now" shows 2.5 seconds after the updates finish,
     not on the same frame.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 15:56:05 +0000
 
-raye-settings (0.5.7~beta1) resolute; urgency=medium
+slate-settings (0.5.7~beta1) resolute; urgency=medium
 
-  * Raye Update goes straight from downloading to installing: no "Install
+  * Slate Update goes straight from downloading to installing: no "Install
     now" in between unless the install waits (charger, metered network,
     game); "Restart now" comes only at the very end.
   * Back from a font's details (mouse, Alt+Left, Backspace) goes to the
@@ -317,39 +317,39 @@ raye-settings (0.5.7~beta1) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 14:36:39 +0000
 
-raye-settings (0.5.6~beta1) resolute; urgency=medium
+slate-settings (0.5.6~beta1) resolute; urgency=medium
 
-  * Raye Update shows "Restart now" only once the updates that need no
+  * Slate Update shows "Restart now" only once the updates that need no
     restart are installed, so a restart never cuts them off.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 13:24:45 +0000
 
-raye-settings (0.5.5~beta1) resolute; urgency=medium
+slate-settings (0.5.5~beta1) resolute; urgency=medium
 
-  * Raye Update: a direct link to Optional updates (drivers, Raye kernel).
-  * Search: Raye Update shows once, and the Raye kernel result says it is
+  * Slate Update: a direct link to Optional updates (drivers, Slate kernel).
+  * Search: Slate Update shows once, and the Slate kernel result says it is
     an optional update.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 19:02:45 +0000
 
-raye-settings (0.5.4~beta1) resolute; urgency=medium
+slate-settings (0.5.4~beta1) resolute; urgency=medium
 
-  * Your info shows your Raye account like Windows shows a Microsoft
+  * Your info shows your Slate account like Windows shows a Microsoft
     account, with a way to sign in to one instead of a local account.
     The header shows the account's name, email and picture.
     The phone page starts phone linking when it isn't running.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 21:00:00 +0000
 
-raye-settings (0.5.3~beta1) resolute; urgency=medium
+slate-settings (0.5.3~beta1) resolute; urgency=medium
 
-  * Raye backup has a fifth switch, Other settings: sound, notifications,
+  * Slate backup has a fifth switch, Other settings: sound, notifications,
     power, privacy, default apps, multitasking and the rest now follow
     your account too.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 15:00:00 +0000
 
-raye-settings (0.5~beta1) resolute; urgency=medium
+slate-settings (0.5~beta1) resolute; urgency=medium
 
   * New For developers section in System > Advanced: Developer Mode,
     Device Portal (a web page to manage this PC from the local network,
@@ -371,10 +371,10 @@ raye-settings (0.5~beta1) resolute; urgency=medium
   * A newer background choice is kept when a video finishes converting.
   * American spelling in page names, summaries and messages.
   * A Windows program's page says which profile it runs with: Optimized
-    for Raye, or Default.
+    for Slate, or Default.
   * Restart, Shut down and End task in Device Portal take the sudo
     password typed in the page; no prompt shows up on the PC instead.
-  * Sounds and Controllers are Raye pages now: pick and hear the sound
+  * Sounds and Controllers are Slate pages now: pick and hear the sound
     scheme, turn event sounds off, see each controller and try its
     buttons and sticks.
   * Virus & threat protection shows the firewall, security updates, Store
@@ -382,7 +382,7 @@ raye-settings (0.5~beta1) resolute; urgency=medium
     placeholder.
   * New switch in For developers: debug messages of Windows programs.
   * On a PC without Wi-Fi the Network tile says "Ethernet, VPN, proxy".
-  * Rows for features Raye doesn't have (dynamic lighting, widgets,
+  * Rows for features Slate doesn't have (dynamic lighting, widgets,
     casting, mono audio, voice typing) and the More accessibility options
     module are gone; Email & accounts only shows when an account service
     is installed.
@@ -401,16 +401,16 @@ raye-settings (0.5~beta1) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:42:05 +0000
 
-raye-settings (0.3~beta1) resolute; urgency=medium
+slate-settings (0.3~beta1) resolute; urgency=medium
 
-  * Raye Update marks each update that needs a restart, offers Install
+  * Slate Update marks each update that needs a restart, offers Install
     now when none does, and shows the install progress.
   * Firmware that is already up to date is listed as up to date, and
-    raye-kernel no longer counts as a second kernel.
+    slate-kernel no longer counts as a second kernel.
   * Recovery: restore points are named after what made them, Create a
     restore point is one click away, and Go back shows on a real
     install.
-  * Personalization > Background can show an animation, Raye's or your
+  * Personalization > Background can show an animation, Slate's or your
     own GIF, MP4 or WebM. A video is trimmed once to 30 frames a second
     and 1080 lines.
   * The background type no longer says "Picture" when a slideshow is on.
@@ -419,17 +419,17 @@ raye-settings (0.3~beta1) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 11 Nov 2026 13:00:18 +0000
 
-raye-settings (0.2~beta2.1) resolute; urgency=medium
+slate-settings (0.2~beta2.1) resolute; urgency=medium
 
-  * Raye Update: the status icon stays upright after a check.
+  * Slate Update: the status icon stays upright after a check.
   * Battery: hide estimates longer than a day ("full in 978 h").
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 09 Nov 2026 03:30:00 +0000
 
-raye-settings (0.2~beta1) resolute; urgency=medium
+slate-settings (0.2~beta1) resolute; urgency=medium
 
   * New pages: Start, Lock screen, Text input, Gaming, Mouse, Touchpad and
-    Pen, Printers, Phone, Cameras, Drivers, Firmware, AutoPlay, Raye Update
+    Pen, Printers, Phone, Cameras, Drivers, Firmware, AutoPlay, Slate Update
     and Taskbar.
   * Account pages: your info, sign-in options and other users. Automatic
     sign-in follows what the sign-in screen really reads.
@@ -438,57 +438,57 @@ raye-settings (0.2~beta1) resolute; urgency=medium
   * Every new page is in English and French.
   * A system wallpaper can be chosen for the lock screen, and the Recovery
     key card shows again.
-  * Settings no longer says you are up to date when the Raye archive could
+  * Settings no longer says you are up to date when the Slate archive could
     not be read.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 08 Nov 2026 11:07:43 +0000
 
-raye-settings (0.1~dev6) resolute; urgency=medium
+slate-settings (0.1~dev6) resolute; urgency=medium
 
   * Layout v2 with every page of the new Settings, a router with back and
     forward, settings: links and --page, one window only.
-  * kcmshell6 now opens Raye pages too; a link to a settings module opens
+  * kcmshell6 now opens Slate pages too; a link to a settings module opens
     that module.
   * Meta+I opens Settings.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 30 Oct 2026 08:20:00 +0000
 
-raye-settings (0.1~dev5) resolute; urgency=medium
+slate-settings (0.1~dev5) resolute; urgency=medium
 
-  * Raye Update page: pause updates for one to five weeks, and resume.
-  * Opening a page directly (raye-settings raye:update) selects its
+  * Slate Update page: pause updates for one to five weeks, and resume.
+  * Opening a page directly (slate-settings slate:update) selects its
     category in the side bar.
-  * Raye Settings answers for KDE System Settings: Plasma's "Configure..."
+  * Slate Settings answers for KDE System Settings: Plasma's "Configure..."
     links and the settings KRunner finds open it on the same module; KDE's
     window leaves the menu and stays one click away as "Advanced settings".
-  * Drivers page: a Raye kernel card to switch to it or back, with the
+  * Drivers page: a Slate kernel card to switch to it or back, with the
     one-time code to type at the key enrollment screen.
-  * The Raye kernel card follows the trial boot: it says when a restart
+  * The Slate kernel card follows the trial boot: it says when a restart
     tries the kernel (and that an encrypted disk asks for its password
     that one time), and offers to try again if it did not start.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 29 Oct 2026 02:20:00 -0400
 
-raye-settings (0.1~dev4) resolute; urgency=medium
+slate-settings (0.1~dev4) resolute; urgency=medium
 
   * The window opens again: QML module moved where Qt looks for it.
   * Build test that loads the interface, so this cannot come back.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 29 Oct 2026 00:16:00 -0400
 
-raye-settings (0.1~dev3) resolute; urgency=medium
+slate-settings (0.1~dev3) resolute; urgency=medium
 
   * Device security, Drivers and Gaming pages.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 21:18:25 -0400
 
-raye-settings (0.1~dev2) resolute; urgency=medium
+slate-settings (0.1~dev2) resolute; urgency=medium
 
-  * Raye Update page: what is waiting, check now, restart to install.
+  * Slate Update page: what is waiting, check now, restart to install.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 21:04:30 -0400
 
-raye-settings (0.1~dev1) resolute; urgency=medium
+slate-settings (0.1~dev1) resolute; urgency=medium
 
   * First version: the window, the categories and the cards, opening
     Plasma's settings modules inside the window.

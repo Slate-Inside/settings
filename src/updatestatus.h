@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// What Raye Update is doing, read from the state file it keeps, plus the
+// What Slate Update is doing, read from the state file it keeps, plus the
 // things the page can ask for: check now, restart and install, pause and
 // resume.
 #pragma once
@@ -26,13 +26,13 @@ class UpdateStatus : public QObject
     Q_PROPERTY(qint64 checked READ checked NOTIFY changed)
     Q_PROPERTY(qint64 pausedUntil READ pausedUntil NOTIFY changed)
     // downloaded updates wait for a restart, or something installed
-    // outside Raye Update (a kernel from unattended-upgrades) asks for one
+    // outside Slate Update (a kernel from unattended-upgrades) asks for one
     Q_PROPERTY(bool restartNeeded READ restartNeeded NOTIFY changed)
     // updates that need no restart are installing now, installPercent done
     Q_PROPERTY(bool installingNow READ installingNow NOTIFY changed)
     Q_PROPERTY(int installPercent READ installPercent NOTIFY changed)
     Q_PROPERTY(bool restarting READ restarting NOTIFY restartingChanged)
-    // version 2 of the state file (raye-update docs/state.md)
+    // version 2 of the state file (slate-update docs/state.md)
     Q_PROPERTY(QString phase READ phase NOTIFY changed)
     Q_PROPERTY(qint64 downloadedBytes READ downloadedBytes NOTIFY changed)
     Q_PROPERTY(qint64 totalBytes READ totalBytes NOTIFY changed)
@@ -52,7 +52,7 @@ class UpdateStatus : public QObject
     // { time, count, firmware, ok, packages }, empty before the first install
     Q_PROPERTY(QVariantMap lastInstall READ lastInstall NOTIFY changed)
     Q_PROPERTY(QString errorCode READ errorCode NOTIFY changed)
-    // the package an install or a repair stopped on, when Raye Update names one
+    // the package an install or a repair stopped on, when Slate Update names one
     Q_PROPERTY(QString errorDetail READ errorDetail NOTIFY changed)
     // the last check read every place updates come from; a file from before
     // this key was written by a client that only knew the all-clear case
@@ -62,7 +62,7 @@ class UpdateStatus : public QObject
     // "restart" or "shutdown" once someone picked "Update and restart", else empty
     Q_PROPERTY(QString armedThen READ armedThen NOTIFY changed)
     // "Restart now" pressed while updates install in use: the PC restarts
-    // once they are in (raye-update writes armed.afterInstall)
+    // once they are in (slate-update writes armed.afterInstall)
     Q_PROPERTY(bool armedAfterInstall READ armedAfterInstall NOTIFY changed)
     Q_PROPERTY(int activeHoursStart READ activeHoursStart NOTIFY changed)
     Q_PROPERTY(int activeHoursEnd READ activeHoursEnd NOTIFY changed)
@@ -71,14 +71,14 @@ class UpdateStatus : public QObject
     // page says "Checking" at once, whatever the state file says so far
     Q_PROPERTY(bool checkRequested READ checkRequested NOTIFY changed)
     // why the last press brought no answer: "no-start" (the check never
-    // began), "failed" (raye-update refused), "cancelled" (no password);
+    // began), "failed" (slate-update refused), "cancelled" (no password);
     // empty after an answer
     Q_PROPERTY(QString checkProblem READ checkProblem NOTIFY changed)
     // updates installed so far, newest first: [{ time, packages: [{ name, from, to, kind }] }]
     Q_PROPERTY(QVariantList history READ history NOTIFY historyChanged)
-    // Raye Insider: "stable", "public-beta", "beta" or "dev", read from the
-    // apt source raye-update writes ("unknown" when that file names a suite
-    // that is not one of Raye's); busy while a change runs
+    // Slate Insider: "stable", "public-beta", "beta" or "dev", read from the
+    // apt source slate-update writes ("unknown" when that file names a suite
+    // that is not one of Slate's); busy while a change runs
     Q_PROPERTY(QString channel READ channel NOTIFY channelChanged)
     Q_PROPERTY(bool channelBusy READ channelBusy NOTIFY channelChanged)
 
@@ -95,7 +95,7 @@ public:
     QString waitReason() const { return m_waitReason; }
     qint64 checked() const { return m_checked; } // seconds since 1970, 0 = never
     qint64 pausedUntil() const { return m_pausedUntil; } // 0 = not paused
-    // the set that is downloaded needs one (raye-update says so in
+    // the set that is downloaded needs one (slate-update says so in
     // needsRestart), not just "something is downloaded"
     bool restartNeeded() const { return (m_phase == QLatin1String("ready") && m_needsRestart) || m_rebootRequired; }
     bool installingNow() const { return m_phase == QLatin1String("installing") && m_armedThen.isEmpty(); }
@@ -124,7 +124,7 @@ public:
     QString checkProblem() const { return m_checkProblem; }
     QString channel() const { return m_channel; }
     bool channelBusy() const { return m_channelBusy; }
-    // the channel a raye-insider.sources text names
+    // the channel a slate-insider.sources text names
     static QString channelOfSource(const QByteArray &text);
     // read from apt's log the first time someone asks (the history page)
     QVariantList history();
@@ -137,16 +137,16 @@ public:
     Q_INVOKABLE void resume();
     // undo "Update and restart": the updates stay downloaded
     Q_INVOKABLE void cancelInstall();
-    // hours 0-23, end excluded, 18 hours at most (raye-update checks it too)
+    // hours 0-23, end excluded, 18 hours at most (slate-update checks it too)
     Q_INVOKABLE void setActiveHours(int start, int end);
     Q_INVOKABLE void setAutoRestart(bool on);
     Q_INVOKABLE void reloadHistory();
-    // raye-update channel set <channel>, which then checks for updates
+    // slate-update channel set <channel>, which then checks for updates
     Q_INVOKABLE void setChannel(const QString &channel);
     Q_INVOKABLE void reloadChannel();
 
     static bool validActiveHours(int start, int end);
-    // "kernel", "driver" or "system", as raye-update sorts a package
+    // "kernel", "driver" or "system", as slate-update sorts a package
     static QString kindOf(const QString &package);
     // The updates in apt's history log: blocks with an Upgrade line, newest
     // first, at most `limit` of them. Programs installed by hand are left out.
@@ -154,7 +154,7 @@ public:
 
     // public so the tests can feed it a file
     void reload();
-    // for the tests: the raye-update program, the file a package drops to
+    // for the tests: the slate-update program, the file a package drops to
     // ask for a restart, and the restart itself
     void setToolPath(const QString &path) { m_toolPath = path; }
     void setRebootRequiredPath(const QString &path);
@@ -190,10 +190,10 @@ private:
     void endCheck(const QString &problem);
 
     QString m_path;
-    QString m_toolPath = QStringLiteral("/usr/bin/raye-update");
+    QString m_toolPath = QStringLiteral("/usr/bin/slate-update");
     QString m_rebootRequiredPath = QStringLiteral("/run/reboot-required");
     QString m_historyPath = QStringLiteral("/var/log/apt/history.log");
-    QString m_insiderPath = QStringLiteral("/etc/apt/sources.list.d/raye-insider.sources");
+    QString m_insiderPath = QStringLiteral("/etc/apt/sources.list.d/slate-insider.sources");
     QString m_channel = QStringLiteral("stable");
     bool m_channelBusy = false;
     QFileSystemWatcher m_watcher;
@@ -232,7 +232,7 @@ private:
     bool m_restarting = false;
     RestartRequest m_restart;
     // the folder of the state file, or the nearest one that exists while it
-    // does not (a fresh install had no /var/lib/raye-update)
+    // does not (a fresh install had no /var/lib/slate-update)
     QString m_watchedFolder;
     bool m_checkRequested = false;
     bool m_sawChecking = false;

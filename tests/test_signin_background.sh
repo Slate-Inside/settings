@@ -16,10 +16,10 @@ bad() { checks=$((checks + 1)); failures=$((failures + 1)); echo "FAIL: $*"; }
 check() { if eval "$1"; then ok; else bad "$2"; fi; }
 
 R=$tmp/r
-theme=$R/usr/share/sddm/themes/raye
+theme=$R/usr/share/sddm/themes/slate
 conf=$theme/theme.conf.user
-store=$R/var/lib/raye-settings/signin
-run() { env -u PKEXEC_UID RAYE_ROOT="$R" sh "$helper" "$@"; }
+store=$R/var/lib/slate-settings/signin
+run() { env -u PKEXEC_UID SLATE_ROOT="$R" sh "$helper" "$@"; }
 
 # a few bytes that start the way each kind of picture starts
 printf '\211PNG\r\n\032\n0000' > "$tmp/a.png"
@@ -44,7 +44,7 @@ for kind in png jpg webp; do
     check '[ "$(stat -c %a "$store")" = 755 ]' "$kind: folder readable by everyone"
     check '[ "$(stat -c %a "$conf")" = 644 ]' "$kind: theme file readable by everyone"
     # the path as it will be on the computer, without the test's folder
-    check 'grep -qx "background=/var/lib/raye-settings/signin/picture.$kind" "$conf"' "$kind: named in the theme file"
+    check 'grep -qx "background=/var/lib/slate-settings/signin/picture.$kind" "$conf"' "$kind: named in the theme file"
     check 'grep -qx "\[General\]" "$conf"' "$kind: under [General]"
     others=$(ls "$store" | grep -vc "^picture.$kind\$")
     check '[ "$others" = 0 ]' "$kind: nothing else left behind ($others)"
@@ -55,7 +55,7 @@ for bad_input in secret empty; do
     run --set < "$tmp/$bad_input" 2>/dev/null; code=$?
     check '[ "$code" = 3 ]' "$bad_input: exit 3, got $code"
     check '[ "$(md5sum < "$store/picture.webp")" = "$before" ]' "$bad_input: the picture stays"
-    check 'grep -qx "background=/var/lib/raye-settings/signin/picture.webp" "$conf"' "$bad_input: the theme file stays"
+    check 'grep -qx "background=/var/lib/slate-settings/signin/picture.webp" "$conf"' "$bad_input: the theme file stays"
     check '[ -z "$(ls -A "$store" | grep "^\.new")" ]' "$bad_input: no temporary file left"
 done
 
@@ -75,14 +75,14 @@ check '[ "$code" = 2 ]' "no option: exit 2, got $code"
 
 # under pkexec the test's folder means nothing
 mkdir -p "$tmp/fake"
-out=$(PKEXEC_UID=1000 RAYE_ROOT=$tmp/fake sh -c '
+out=$(PKEXEC_UID=1000 SLATE_ROOT=$tmp/fake sh -c '
     # never reaches the real theme: asks for usage first
     sh "$0" --nonsense' "$helper" 2>&1); code=$?
 check '[ "$code" = 2 ] || [ "$code" = 4 ]' "under pkexec, exit 2 or 4, got $code"
-check 'grep -q "RAYE_ROOT" "$helper" && grep -q "PKEXEC_UID" "$helper"' "the helper ignores RAYE_ROOT under pkexec"
+check 'grep -q "SLATE_ROOT" "$helper" && grep -q "PKEXEC_UID" "$helper"' "the helper ignores SLATE_ROOT under pkexec"
 case $(sed -n '/PKEXEC_UID/p' "$helper") in
 *'-z "${PKEXEC_UID:-}"'*) ok ;;
-*) bad "RAYE_ROOT is only read without PKEXEC_UID" ;;
+*) bad "SLATE_ROOT is only read without PKEXEC_UID" ;;
 esac
 
 run --clear; code=$?
@@ -93,8 +93,8 @@ run --clear; code=$?
 check '[ "$code" = 0 ]' "clear twice: exit 0, got $code"
 
 # the action names this very helper, and Settings installs it where it says
-policy=$SOURCE_DIR/data/polkit/org.raye.settings.signin.policy
-check 'grep -q "exec.path\">/usr/libexec/raye-settings/signin-background<" "$policy"' "polkit action names the helper"
+policy=$SOURCE_DIR/data/polkit/org.slate.settings.signin.policy
+check 'grep -q "exec.path\">/usr/libexec/slate-settings/signin-background<" "$policy"' "polkit action names the helper"
 check 'grep -q "<allow_active>auth_admin_keep</allow_active>" "$policy"' "polkit asks for an administrator"
 check '[ -x "$helper" ]' "the helper is executable"
 

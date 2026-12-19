@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Devices > AutoPlay: the choices land in rayeshellrc the way the
+// Devices > AutoPlay: the choices land in slateshellrc the way the
 // taskbar's devices applet reads them.
 #include "autoplay.h"
 
@@ -17,7 +17,7 @@ private Q_SLOTS:
     void defaults()
     {
         QTemporaryDir dir;
-        AutoPlaySettings s(dir.filePath(QStringLiteral("rayeshellrc")));
+        AutoPlaySettings s(dir.filePath(QStringLiteral("slateshellrc")));
         QVERIFY(s.enabled());
         QCOMPARE(s.removableDrive(), QStringLiteral("ask"));
         QCOMPARE(s.memoryCard(), QStringLiteral("ask"));
@@ -26,7 +26,7 @@ private Q_SLOTS:
     void choicesAreWritten()
     {
         QTemporaryDir dir;
-        const QString file = dir.filePath(QStringLiteral("rayeshellrc"));
+        const QString file = dir.filePath(QStringLiteral("slateshellrc"));
         AutoPlaySettings s(file);
         QSignalSpy changed(&s, &AutoPlaySettings::changed);
         s.setRemovableDrive(QStringLiteral("open"));

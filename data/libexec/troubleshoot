@@ -6,7 +6,7 @@
 #       runs the checks of one troubleshooter, as the user
 #   troubleshoot fix REMEDY...
 #       runs fixes; the ones for the user's session as the user, the
-#       ones for the system as root only (pkexec, org.raye.settings.troubleshoot)
+#       ones for the system as root only (pkexec, org.slate.settings.troubleshoot)
 #
 # One line each, read by Settings (src/backends/troubleshoot.h):
 #   begin CHECK
@@ -15,8 +15,8 @@
 #   fixed REMEDY | failed REMEDY
 # Exit status: 0 done, 2 wrong use.
 #
-# The tests set RAYE_TROUBLESHOOT_TEST, and then RAYE_TROUBLESHOOT_UID
-# (who to act as) and RAYE_TROUBLESHOOT_ROOT (a folder standing for /).
+# The tests set SLATE_TROUBLESHOOT_TEST, and then SLATE_TROUBLESHOOT_UID
+# (who to act as) and SLATE_TROUBLESHOOT_ROOT (a folder standing for /).
 # pkexec never passes them on.
 set -u
 LC_ALL=C
@@ -24,9 +24,9 @@ export LC_ALL
 
 uid=$(id -u)
 root=
-if [ -n "${RAYE_TROUBLESHOOT_TEST:-}" ]; then
-    uid=${RAYE_TROUBLESHOOT_UID:-$uid}
-    root=${RAYE_TROUBLESHOOT_ROOT:-}
+if [ -n "${SLATE_TROUBLESHOOT_TEST:-}" ]; then
+    uid=${SLATE_TROUBLESHOOT_UID:-$uid}
+    root=${SLATE_TROUBLESHOOT_ROOT:-}
 elif [ "$uid" -eq 0 ]; then
     PATH=/usr/sbin:/usr/bin:/sbin:/bin
     export PATH
@@ -226,19 +226,19 @@ print("ok" if connected and len(lit) == len(connected) else "problem")
     esac
 }
 
-# --- Raye Update -----------------------------------------------------
+# --- Slate Update -----------------------------------------------------
 check_update() {
     begin update-service
     if ! have systemctl; then
         result update-service unknown
-    elif run systemctl is-enabled --quiet raye-update.timer && run systemctl is-active --quiet raye-update.timer; then
+    elif run systemctl is-enabled --quiet slate-update.timer && run systemctl is-active --quiet slate-update.timer; then
         result update-service ok
     else
         problem update-service repair-updates admin
     fi
 
     begin update-state
-    state_file="$root/var/lib/raye-update/state.json"
+    state_file="$root/var/lib/slate-update/state.json"
     if [ -r "$state_file" ] && grep -q '"phase": *"error"' "$state_file"; then
         problem update-state repair-updates admin
     else
@@ -327,10 +327,10 @@ fix_repair_updates() {
     # finish what an interrupted install left half done
     DEBIAN_FRONTEND=noninteractive timeout 900 dpkg --configure -a --force-confdef --force-confold \
         </dev/null >/dev/null 2>&1 || return 1
-    run systemctl reset-failed raye-update.service raye-update-install.service >/dev/null 2>&1
-    run systemctl enable --now raye-update.timer >/dev/null 2>&1 || return 1
+    run systemctl reset-failed slate-update.service slate-update-install.service >/dev/null 2>&1
+    run systemctl enable --now slate-update.timer >/dev/null 2>&1 || return 1
     # and look for updates again, in the background
-    run systemctl start --no-block raye-update.service >/dev/null 2>&1
+    run systemctl start --no-block slate-update.service >/dev/null 2>&1
     return 0
 }
 

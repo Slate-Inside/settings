@@ -6,7 +6,7 @@
 // Boot (read only).
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ColumnLayout {
     id: section
@@ -51,17 +51,17 @@ ColumnLayout {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "applications-development"
         title: i18nc("@title", "Developer Mode")
-        description: i18nc("@info", "Use Device Portal, and get detailed logs from Raye apps from your next sign-in")
+        description: i18nc("@info", "Use Device Portal, and get detailed logs from Slate apps from your next sign-in")
         searchId: "developer-mode"
         checked: dev.developerMode
         onToggled: dev.developerMode = checked
     }
 
     Expander {
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "applications-development"
         title: i18nc("@title", "Developer tools")
         description: i18nc("@info", "Install the tools most projects need, in one click")
@@ -101,7 +101,7 @@ ColumnLayout {
     }
 
     ButtonCard {
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "utilities-log-viewer"
         title: i18nc("@title", "System logs")
         description: tools.logViewerInstalled ? i18nc("@info", "See what the system and its services wrote, in the log viewer")
@@ -114,7 +114,7 @@ ColumnLayout {
     }
 
     Expander {
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "security-high"
         title: i18nc("@title", "Secure Boot and signatures")
         description: tools.secureBoot === 1 ? i18nc("@info", "Secure Boot is on")
@@ -125,10 +125,10 @@ ColumnLayout {
         onExpandedChanged: if (expanded) tools.refresh()
 
         ExpanderRow {
-            title: i18nc("@label", "Raye signing key")
+            title: i18nc("@label", "Slate signing key")
             description: !tools.mokRead ? i18nc("@info", "The list of enrolled keys can't be read on this PC")
-                       : tools.rayeKeyEnrolled ? i18nc("@info", "Enrolled: the Raye kernel and drivers start with Secure Boot on")
-                       : i18nc("@info", "Not enrolled: with Secure Boot on, the Raye kernel and drivers can't start until it is")
+                       : tools.slateKeyEnrolled ? i18nc("@info", "Enrolled: the Slate kernel and drivers start with Secure Boot on")
+                       : i18nc("@info", "Not enrolled: with Secure Boot on, the Slate kernel and drivers can't start until it is")
         }
         ExpanderRow {
             title: i18nc("@label", "Loaded drivers")
@@ -144,7 +144,7 @@ ColumnLayout {
     Expander {
         id: portal
         readonly property bool running: dev.portalListening && !dev.portalFailed
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "internet-web-browser"
         title: i18nc("@title", "Device Portal")
         description: !dev.developerMode ? i18nc("@info", "Turn on Developer Mode to use it")
@@ -271,7 +271,7 @@ ColumnLayout {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "network-workgroup"
         title: i18nc("@title", "Device discovery")
         description: dev.discoveryAvailable ? i18nc("@info", "Let devices on the network find Device Portal by this PC's name")
@@ -283,7 +283,7 @@ ColumnLayout {
     }
 
     ToggleCard {
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "run-build"
         title: i18nc("@title", "Debug messages from Windows programs")
         description: i18nc("@info", "Show what Windows programs report when you run them from a terminal. Takes effect the next time a program opens.")
@@ -296,7 +296,7 @@ ColumnLayout {
     }
 
     Expander {
-        iconName: "org.raye.settings-advanced"
+        iconName: "org.slate.settings-advanced"
         iconFallback: "utilities-terminal"
         title: i18nc("@title", "OpenSSH server")
         description: !dev.sshInstalled ? i18nc("@info", "Sign in to this PC from another computer with ssh. Not installed.")

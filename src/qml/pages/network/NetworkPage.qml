@@ -3,7 +3,7 @@
 // with the Wi-Fi, hotspot and airplane mode switches on their cards.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -36,7 +36,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: netStatus.hasWifi
         searchId: "wifi"
-        iconName: "org.raye.settings-wifi"
+        iconName: "org.slate.settings-wifi"
         iconFallback: "network-wireless"
         title: i18nc("@title settings page", "Wi-Fi")
         description: netStatus.wifiSummary
@@ -65,7 +65,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         visible: netStatus.hasEthernet
-        iconName: "org.raye.settings-ethernet"
+        iconName: "org.slate.settings-ethernet"
         iconFallback: "network-wired"
         title: i18nc("@title settings page", "Ethernet")
         description: netStatus.primaryType === "ethernet" ? i18nc("@info", "Authentication, IP and DNS settings, metered network")
@@ -75,7 +75,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-vpn"
+        iconName: "org.slate.settings-vpn"
         iconFallback: "network-vpn"
         title: i18nc("@title settings page", "VPN")
         description: i18nc("@info", "Add, connect, manage")
@@ -86,7 +86,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: share.available || netStatus.hasWifi
         searchId: "hotspot"
-        iconName: "org.raye.settings-hotspot"
+        iconName: "org.slate.settings-hotspot"
         iconFallback: "network-wireless-hotspot"
         title: i18nc("@title settings page", "Mobile hotspot")
         description: i18nc("@info", "Share your internet connection")
@@ -116,7 +116,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: netStatus.hasWifi || netStatus.hasBluetooth
         searchId: "airplane-mode"
-        iconName: "org.raye.settings-airplane-mode"
+        iconName: "org.slate.settings-airplane-mode"
         iconFallback: "airplane-mode"
         title: i18nc("@title settings page", "Airplane mode")
         description: i18nc("@info", "Stop all wireless communication")
@@ -143,7 +143,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-proxy"
+        iconName: "org.slate.settings-proxy"
         iconFallback: "preferences-system-network-proxy"
         title: i18nc("@title settings page", "Proxy")
         description: netStatus.wording.proxy
@@ -152,7 +152,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-network-advanced"
+        iconName: "org.slate.settings-network-advanced"
         iconFallback: "preferences-system-network"
         title: i18nc("@title settings page", "Advanced network settings")
         description: i18nc("@info", "View all network adapters, network reset")

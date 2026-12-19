@@ -4,7 +4,7 @@
 // any the page is not in the list (layout: requires online-accounts).
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -26,7 +26,7 @@ PageScaffold {
 
     ButtonCard {
         searchId: "online-accounts"
-        iconName: "org.raye.settings-email"
+        iconName: "org.slate.settings-email"
         iconFallback: "preferences-system-users"
         title: i18nc("@title", "Online accounts")
         description: i18nc("@info", "Accounts your apps can use, like cloud storage")
@@ -42,7 +42,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-other-users"
+        iconName: "org.slate.settings-other-users"
         iconFallback: "system-users"
         title: i18nc("@title settings page", "Other users")
         description: i18nc("@info", "Add and remove people on this PC")

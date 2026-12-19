@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Recovery › Repair Raye: a question first, then the progress as the
+// Recovery › Repair Slate: a question first, then the progress as the
 // repair helper reports it. The progress window can be hidden; the
 // repair goes on and the card shows how far it is.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: root
@@ -27,8 +27,8 @@ Item {
 
     ContentDialog {
         id: ask
-        title: i18nc("@title:window", "Repair Raye?")
-        text: i18nc("@info", "Raye checks its system files and puts back a fresh copy of any that are damaged. Your files, apps and settings stay. It can take a while, and it needs an internet connection.")
+        title: i18nc("@title:window", "Repair Slate?")
+        text: i18nc("@info", "Slate checks its system files and puts back a fresh copy of any that are damaged. Your files, apps and settings stay. It can take a while, and it needs an internet connection.")
         primaryText: i18nc("@action:button", "Repair now")
         onAccepted: {
             root.recovery.startRepair()
@@ -45,10 +45,10 @@ Item {
         title: root.state_ === "update" ? i18nc("@title:window", "Getting ready…")
              : root.state_ === "check" ? i18nc("@title:window", "Checking system files…")
              : root.state_ === "download" ? i18nc("@title:window", "Downloading…")
-             : root.state_ === "install" ? i18nc("@title:window", "Repairing Raye…")
-             : root.state_ === "done" ? (found > 0 ? i18nc("@title:window", "Raye is repaired")
+             : root.state_ === "install" ? i18nc("@title:window", "Repairing Slate…")
+             : root.state_ === "done" ? (found > 0 ? i18nc("@title:window", "Slate is repaired")
                                                   : i18nc("@title:window", "No problems found"))
-             : root.state_ === "error" ? i18nc("@title:window", "Raye couldn't be repaired")
+             : root.state_ === "error" ? i18nc("@title:window", "Slate couldn't be repaired")
              : ""
         primaryText: root.state_ === "error" && error !== "denied" ? i18nc("@action:button", "Try again")
                    : root.state_ === "done" && found > 0 ? i18nc("@action:button", "Restart now")
@@ -85,10 +85,10 @@ Item {
                 : root.state_ === "done" ? (progress.found > 0
                                             ? i18ncp("@info", "1 part of the system was put back as it came. Restart your PC to finish.",
                                                      "%1 parts of the system were put back as they came. Restart your PC to finish.", progress.found)
-                                            : i18nc("@info", "Raye's system files are as they should be. Nothing was changed."))
-                : progress.error === "network" ? i18nc("@info", "Raye couldn't download what it needs. Check your internet connection, then try again.")
+                                            : i18nc("@info", "Slate's system files are as they should be. Nothing was changed."))
+                : progress.error === "network" ? i18nc("@info", "Slate couldn't download what it needs. Check your internet connection, then try again.")
                 : progress.error === "locked" ? i18nc("@info", "An update is being installed. Try again when it's done.")
-                : progress.error === "denied" ? i18nc("@info", "Repairing Raye needs root access.")
+                : progress.error === "denied" ? i18nc("@info", "Repairing Slate needs root access.")
                 : i18nc("@info", "Something went wrong, and nothing was removed. Try again later.")
         }
 

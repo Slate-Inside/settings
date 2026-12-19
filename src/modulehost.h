@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The window around the pages.
 //
-// ModuleHost opens a Plasma settings module inside a Raye page. Modules
+// ModuleHost opens a Plasma settings module inside a Slate page. Modules
 // written in QML are loaded into our own window. The older ones, still
 // made of widgets in Plasma 6.6, open in their own window through KDE's
 // own kcmshell6 (kcmshell6.kde once the package has put ours in its
@@ -9,7 +9,7 @@
 //
 // FrameSettings is what the frame keeps between two runs (the size of
 // the window, the cards hidden from the launch screen, in
-// raye-settingsrc) and the few facts the launch screen shows.
+// slate-settingsrc) and the few facts the launch screen shows.
 #pragma once
 
 #include <QObject>
@@ -102,7 +102,7 @@ public:
 
     QVariantMap device();
     QVariantList looks() const;
-    // Applies a look of the list above (Raye Night, Raye Day).
+    // Applies a look of the list above (Slate Night, Slate Day).
     Q_INVOKABLE bool applyLook(const QString &id);
 
     // Is this QML file of the module built in? ("pages/system/SystemPage.qml")

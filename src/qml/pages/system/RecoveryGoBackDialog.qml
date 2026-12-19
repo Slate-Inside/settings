@@ -6,7 +6,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: root
@@ -69,9 +69,9 @@ Item {
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.bodyLineHeight
             text: choose.state_ === "loading" ? i18nc("@info", "Looking for restore points…")
-                : choose.state_ === "error" ? i18nc("@info", "Raye couldn't read the restore points. Try again later.")
-                : root.recovery.snapshots.length === 0 ? i18nc("@info", "There are no restore points yet. Raye makes one each time it installs updates or apps.")
-                : i18nc("@info", "Choose the moment to go back to. Raye makes a restore point each time it installs updates or apps.")
+                : choose.state_ === "error" ? i18nc("@info", "Slate couldn't read the restore points. Try again later.")
+                : root.recovery.snapshots.length === 0 ? i18nc("@info", "There are no restore points yet. Slate makes one each time it installs updates or apps.")
+                : i18nc("@info", "Choose the moment to go back to. Slate makes a restore point each time it installs updates or apps.")
         }
 
         ProgressBar {
@@ -186,7 +186,7 @@ Item {
     ContentDialog {
         id: making
         readonly property bool failed: root.recovery.createState === "error"
-        title: failed ? i18nc("@title:window", "Raye couldn't create the restore point") : i18nc("@title:window", "Creating a restore point…")
+        title: failed ? i18nc("@title:window", "Slate couldn't create the restore point") : i18nc("@title:window", "Creating a restore point…")
         closeText: failed ? i18nc("@action:button", "Close") : ""
         closePolicy: failed ? T.Popup.CloseOnEscape : T.Popup.NoAutoClose
         onClosed: if (failed) root.recovery.resetCreate()
@@ -253,7 +253,7 @@ Item {
         id: working
         objectName: "goBackWorking"
         readonly property bool failed: root.recovery.goBackState === "error"
-        title: failed ? i18nc("@title:window", "Raye couldn't go back") : i18nc("@title:window", "Going back…")
+        title: failed ? i18nc("@title:window", "Slate couldn't go back") : i18nc("@title:window", "Going back…")
         closeText: failed ? i18nc("@action:button", "Close") : ""
         closePolicy: failed ? T.Popup.CloseOnEscape : T.Popup.NoAutoClose
         onClosed: if (failed) root.recovery.resetGoBack()
@@ -266,7 +266,7 @@ Item {
             wrapMode: Text.Wrap
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.bodyLineHeight
-            text: working.failed ? i18nc("@info", "Nothing was changed. Try another restore point, or repair Raye.")
+            text: working.failed ? i18nc("@info", "Nothing was changed. Try another restore point, or repair Slate.")
                                  : i18nc("@info", "Don't turn off your PC. It restarts by itself.")
         }
         ProgressBar {

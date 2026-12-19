@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Personalization > Sounds: which sound theme the desktop uses, a button
-// to hear it, and one switch for all the event sounds of apps and Raye.
+// to hear it, and one switch for all the event sounds of apps and Slate.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -16,7 +16,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "event-sounds"
-        iconName: "org.raye.settings-sounds"
+        iconName: "org.slate.settings-sounds"
         iconFallback: "preferences-desktop-notification"
         title: i18nc("@label", "Play sounds for events")
         description: i18nc("@info", "Notifications, alerts and the sounds apps play when something happens")
@@ -31,7 +31,7 @@ PageScaffold {
         id: scheme
         Layout.fillWidth: true
         searchId: "sound-scheme"
-        iconName: "org.raye.settings-sounds"
+        iconName: "org.slate.settings-sounds"
         iconFallback: "audio-x-generic"
         title: i18nc("@label", "Sound scheme")
         description: {
@@ -63,7 +63,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         searchId: "test-sound"
-        iconName: "org.raye.settings-sound"
+        iconName: "org.slate.settings-sound"
         iconFallback: "audio-volume-high"
         title: i18nc("@label", "Hear the sound scheme")
         description: i18nc("@info", "Plays a short sound from the scheme you picked")
@@ -76,7 +76,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-sound"
+        iconName: "org.slate.settings-sound"
         iconFallback: "audio-volume-high"
         title: i18nc("@title settings page", "Sound")
         description: i18nc("@info", "Volume, output and input devices")
@@ -84,7 +84,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-notifications"
+        iconName: "org.slate.settings-notifications"
         iconFallback: "preferences-desktop-notification"
         title: i18nc("@title settings page", "Notifications")
         description: i18nc("@info", "Which apps can show notifications and play sounds")

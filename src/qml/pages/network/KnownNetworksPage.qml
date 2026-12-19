@@ -3,7 +3,7 @@
 // its settings (connect automatically, metered, IP, DNS) inside.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "networktext.js" as Net
 
 PageScaffold {
@@ -39,7 +39,7 @@ PageScaffold {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s7
         visible: known.count === 0
-        iconName: "org.raye.settings-known-networks"
+        iconName: "org.slate.settings-known-networks"
         title: i18nc("@info", "No known networks")
         message: i18nc("@info", "Networks you connect to are saved here, so you connect again on your own.")
         Button {
@@ -57,7 +57,7 @@ PageScaffold {
             required property bool autoconnect
             required property string security
             Layout.fillWidth: true
-            iconName: "org.raye.settings-wifi"
+            iconName: "org.slate.settings-wifi"
             iconFallback: "network-wireless"
             title: Net.title(name)
             description: page.securityName(security)
@@ -85,7 +85,7 @@ PageScaffold {
     ContentDialog {
         id: forgetDialog
         title: i18nc("@title:window", "Forget this network?")
-        text: i18nc("@info, %1 is a network name", "Raye won't connect to %1 on its own, and you'll need its password to connect again.",
+        text: i18nc("@info, %1 is a network name", "Slate won't connect to %1 on its own, and you'll need its password to connect again.",
                     Net.styled(page.forgetName))
         primaryText: i18nc("@action:button", "Forget")
         onAccepted: known.forget(page.forgetUuid)

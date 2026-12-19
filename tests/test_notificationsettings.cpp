@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // System > Notifications and Focus: what the switches read and write in
 // the notification server's file (plasmanotifyrc) and in the shell's
-// (rayeshellrc), on folders of their own, with the defaults the
+// (slateshellrc), on folders of their own, with the defaults the
 // desktop installs under /etc/xdg.
 #include "notificationsettings.h"
 
@@ -34,7 +34,7 @@ class TestNotificationSettings : public QObject
 
     void reset()
     {
-        for (const QString &f : {QStringLiteral("plasmanotifyrc"), QStringLiteral("rayeshellrc"), QStringLiteral("raye-settingsrc")}) {
+        for (const QString &f : {QStringLiteral("plasmanotifyrc"), QStringLiteral("slateshellrc"), QStringLiteral("slate-settingsrc")}) {
             QFile::remove(home(f));
             KSharedConfig::openConfig(f)->reparseConfiguration();
         }
@@ -60,7 +60,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         QVERIFY(m_dir.isValid());
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         qputenv("XDG_CONFIG_HOME", m_dir.filePath(QStringLiteral("config")).toUtf8());
         qputenv("XDG_CONFIG_DIRS", m_dir.filePath(QStringLiteral("xdg")).toUtf8());
         qputenv("XDG_DATA_HOME", m_dir.filePath(QStringLiteral("data")).toUtf8());
@@ -71,19 +71,19 @@ private Q_SLOTS:
               "[Applications][org.kde.spectacle]\nShowPopupsInDndMode=true\n\n"
               "[Applications][vlc]\nShowInHistory=false\n\n"
               "[Applications][@other]\nShowInHistory=false\nShowBadges=false\n");
-        write(xdg(QStringLiteral("rayeshellrc")), "[Focus]\nUntil=\n\n[Notifications]\nToastSeconds=5\nLockBadges=true\n");
+        write(xdg(QStringLiteral("slateshellrc")), "[Focus]\nUntil=\n\n[Notifications]\nToastSeconds=5\nLockBadges=true\n");
         const QString apps = m_dir.filePath(QStringLiteral("share/applications/"));
         write(apps + QStringLiteral("org.kde.spectacle.desktop"),
               "[Desktop Entry]\nType=Application\nName=Screenshot tool\nName[fr]=Capture\nIcon=spectacle\nExec=spectacle\n");
         write(apps + QStringLiteral("vlc.desktop"), "[Desktop Entry]\nType=Application\nName=VLC\nIcon=vlc\nExec=vlc\n");
-        write(apps + QStringLiteral("org.raye.store.desktop"),
-              "[Desktop Entry]\nType=Application\nName=Raye Store\nIcon=raye-store\nExec=raye-store\nX-GNOME-UsesNotifications=true\n");
+        write(apps + QStringLiteral("org.slate.store.desktop"),
+              "[Desktop Entry]\nType=Application\nName=Slate Store\nIcon=slate-store\nExec=slate-store\nX-GNOME-UsesNotifications=true\n");
         write(apps + QStringLiteral("hidden.desktop"),
               "[Desktop Entry]\nType=Application\nName=Hidden helper\nNoDisplay=true\nExec=x\nX-GNOME-UsesNotifications=true\n");
         write(apps + QStringLiteral("plain.desktop"), "[Desktop Entry]\nType=Application\nName=Calculator\nExec=x\n");
         write(m_dir.filePath(QStringLiteral("share/knotifications6/files.notifyrc")),
-              "[Global]\nIconName=folder\nComment=Files\nDesktopEntry=org.raye.files\n");
-        write(apps + QStringLiteral("org.raye.files.desktop"), "[Desktop Entry]\nType=Application\nName=Files\nIcon=folder\nExec=x\n");
+              "[Global]\nIconName=folder\nComment=Files\nDesktopEntry=org.slate.files\n");
+        write(apps + QStringLiteral("org.slate.files.desktop"), "[Desktop Entry]\nType=Application\nName=Files\nIcon=folder\nExec=x\n");
     }
 
     void init() { reset(); }
@@ -181,7 +181,7 @@ private Q_SLOTS:
     {
         auto s = make();
         s->setLockScreen(false);
-        QCOMPARE(entry(QStringLiteral("rayeshellrc"), {QStringLiteral("Notifications")}, QStringLiteral("LockBadges")),
+        QCOMPARE(entry(QStringLiteral("slateshellrc"), {QStringLiteral("Notifications")}, QStringLiteral("LockBadges")),
                  QStringLiteral("false"));
         QVERIFY(!make()->lockScreen());
     }
@@ -197,7 +197,7 @@ private Q_SLOTS:
         }
         // known through the server's file, a desktop entry or a notifyrc;
         // not @other, not a hidden entry, not an app that never notifies
-        QCOMPARE(names, (QStringList{QStringLiteral("Files"), QStringLiteral("Raye Store"),
+        QCOMPARE(names, (QStringList{QStringLiteral("Files"), QStringLiteral("Slate Store"),
                                      QStringLiteral("Screenshot tool"), QStringLiteral("VLC")}));
         QVERIFY(!ids.contains(QStringLiteral("@other")));
         QVERIFY(!ids.contains(QStringLiteral("hidden")));
@@ -257,17 +257,17 @@ private Q_SLOTS:
         const QDateTime end = m_now.addSecs(45 * 60);
         QCOMPARE(s->focusUntil(), end);
         // the shell reads the end in ISO form
-        QCOMPARE(entry(QStringLiteral("rayeshellrc"), {QStringLiteral("Focus")}, QStringLiteral("Until")),
+        QCOMPARE(entry(QStringLiteral("slateshellrc"), {QStringLiteral("Focus")}, QStringLiteral("Until")),
                  end.toString(Qt::ISODate));
         // and do not disturb runs until the same time
         QVERIFY(s->doNotDisturb());
         QCOMPARE(s->doNotDisturbUntil(), end);
-        QCOMPARE(entry(QStringLiteral("raye-settingsrc"), {QStringLiteral("Focus")}, QStringLiteral("Minutes")), QStringLiteral("45"));
+        QCOMPARE(entry(QStringLiteral("slate-settingsrc"), {QStringLiteral("Focus")}, QStringLiteral("Minutes")), QStringLiteral("45"));
 
         s->stopFocus();
         QVERIFY(!s->focusActive());
         QVERIFY(!s->doNotDisturb());
-        QCOMPARE(entry(QStringLiteral("rayeshellrc"), {QStringLiteral("Focus")}, QStringLiteral("Until")), QString());
+        QCOMPARE(entry(QStringLiteral("slateshellrc"), {QStringLiteral("Focus")}, QStringLiteral("Until")), QString());
     }
 
     void focusWithoutDoNotDisturb()
@@ -301,11 +301,11 @@ private Q_SLOTS:
 
     void focusEnds()
     {
-        write(home(QStringLiteral("rayeshellrc")), "[Focus]\nUntil=2026-10-31T13:00:00\n");
+        write(home(QStringLiteral("slateshellrc")), "[Focus]\nUntil=2026-10-31T13:00:00\n");
         auto s = make();
         QVERIFY(!s->focusActive()); // ended an hour ago
-        write(home(QStringLiteral("rayeshellrc")), "[Focus]\nUntil=garbage\n");
-        KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->reparseConfiguration();
+        write(home(QStringLiteral("slateshellrc")), "[Focus]\nUntil=garbage\n");
+        KSharedConfig::openConfig(QStringLiteral("slateshellrc"))->reparseConfiguration();
         s->reload();
         QVERIFY(!s->focusActive());
     }

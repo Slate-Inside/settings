@@ -5,7 +5,7 @@
 // categories".
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ColumnLayout {
     id: section
@@ -46,8 +46,8 @@ ColumnLayout {
 
     function iconOf(id) {
         switch (id) {
-        case "apps": return "org.raye.settings-installed-apps"
-        case "system": return "org.raye.settings-hardware"
+        case "apps": return "org.slate.settings-installed-apps"
+        case "system": return "org.slate.settings-hardware"
         case "temporary": return "user-trash"
         case "documents": return "folder-documents"
         case "pictures": return "folder-pictures"
@@ -62,17 +62,17 @@ ColumnLayout {
     // the colours of the bar, one family of hues around the accent
     function colorOf(id) {
         switch (id) {
-        case "system": return Theme.night ? "#8d7fa8" : "#7d6f98"
+        case "system": return Theme.night ? "#84868a" : "#747679"
         case "apps": return Theme.accent
         case "temporary": return Theme.caution
         case "documents": return Theme.night ? "#6f9bff" : "#2f5fc9"
         case "pictures": return Theme.success
         case "music": return Theme.brandMagenta
-        case "videos": return Theme.night ? "#ff6fae" : "#c72c74"
+        case "videos": return Theme.night ? "#9da1ab" : "#686d79"
         case "downloads": return Theme.night ? "#4fd1e0" : "#0f7f8c"
-        case "desktop": return Theme.night ? "#b48cff" : "#8a5cf0"
+        case "desktop": return Theme.night ? "#9da1ab" : "#747a87"
         }
-        return Theme.night ? "#5f5476" : "#b9b0c8"
+        return Theme.night ? "#58595c" : "#b3b4b6"
     }
 
     SectionHeader {

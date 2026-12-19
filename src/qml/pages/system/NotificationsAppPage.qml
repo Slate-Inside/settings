@@ -4,7 +4,7 @@
 // on its taskbar button; its sounds in the desktop's own window.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -82,7 +82,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title", "Related settings") }
 
     Card {
-        iconName: "org.raye.settings-sounds"
+        iconName: "org.slate.settings-sounds"
         iconFallback: "preferences-desktop-sound"
         title: i18nc("@title", "Sounds and more options")
         description: i18nc("@info", "The sound of each kind of notification from this app")

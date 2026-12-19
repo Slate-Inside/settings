@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Accounts › Your devices: every PC signed in to the Raye account, with
-// its model, Raye version, when it was last seen and how many apps it
+// Accounts › Your devices: every PC signed in to the Slate account, with
+// its model, Slate version, when it was last seen and how many apps it
 // has. Removing a PC signs it out of the account.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
-import org.raye.account
+import org.slate.settings
+import org.slate.account
 
 PageScaffold {
     id: page
@@ -14,13 +14,13 @@ PageScaffold {
     property var pending: null
 
     crumbs: [{ text: i18nc("@title settings category", "Accounts"), target: "accounts" },
-             { text: i18nc("@title settings page", "Raye account"), target: "accounts/raye-account" },
+             { text: i18nc("@title settings page", "Slate account"), target: "accounts/slate-account" },
              { text: i18nc("@title settings page", "Your devices") }]
 
-    Component.onCompleted: RayeAccount.loadDevices()
+    Component.onCompleted: SlateAccount.loadDevices()
 
     Connections {
-        target: RayeAccount
+        target: SlateAccount
         function onActionFailed(action, code) { page.failure = code }
     }
 
@@ -36,7 +36,7 @@ PageScaffold {
     }
 
     function details(d) {
-        const parts = [d.model, i18nc("@info %1 is a version", "Raye %1", d.raye_version), seenText(d.last_seen_at)]
+        const parts = [d.model, i18nc("@info %1 is a version", "Slate %1", d.slate_version), seenText(d.last_seen_at)]
         if (d.app_count > 0)
             parts.push(i18ncp("@info", "%1 app", "%1 apps", d.app_count))
         return parts.join(" · ")
@@ -51,7 +51,7 @@ PageScaffold {
 
     Repeater {
         // this PC first, then the most recently seen
-        model: RayeAccount.devices.slice().sort((a, b) => (b.this_device - a.this_device)
+        model: SlateAccount.devices.slice().sort((a, b) => (b.this_device - a.this_device)
                                                 || b.last_seen_at.localeCompare(a.last_seen_at))
         delegate: Card {
             required property var modelData
@@ -73,7 +73,7 @@ PageScaffold {
 
     EmptyState {
         Layout.fillWidth: true
-        visible: !RayeAccount.devicesLoading && RayeAccount.devices.length === 0 && page.failure === ""
+        visible: !SlateAccount.devicesLoading && SlateAccount.devices.length === 0 && page.failure === ""
         iconName: "computer"
         title: i18nc("@info", "No devices")
         message: i18nc("@info", "Sign in on a PC and it shows up here.")
@@ -82,7 +82,7 @@ PageScaffold {
     Text {
         Layout.fillWidth: true
         Layout.topMargin: Theme.s4
-        visible: RayeAccount.devices.length > 0
+        visible: SlateAccount.devices.length > 0
         text: i18nc("@info", "A PC you remove is signed out the next time it goes online. Its settings stay on it.")
         font: Theme.caption
         color: Theme.textSecondary
@@ -95,9 +95,9 @@ PageScaffold {
             ? i18nc("@title:window", "Sign out this PC?")
             : i18nc("@title:window %1 is a PC's name", "Remove %1?", page.pending ? page.pending.name : "")
         text: page.pending && page.pending.this_device
-            ? i18nc("@info", "This PC stops syncing with your Raye account. Its settings stay here.")
-            : i18nc("@info", "It's signed out of your Raye account and stops syncing.")
+            ? i18nc("@info", "This PC stops syncing with your Slate account. Its settings stay here.")
+            : i18nc("@info", "It's signed out of your Slate account and stops syncing.")
         primaryText: i18nc("@action:button", "Remove")
-        onAccepted: if (page.pending) RayeAccount.removeDevice(page.pending.id)
+        onAccepted: if (page.pending) SlateAccount.removeDevice(page.pending.id)
     }
 }

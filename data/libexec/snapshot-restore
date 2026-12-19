@@ -1,39 +1,39 @@
 #!/bin/sh
 # Recovery › Go back to an earlier state. Run through pkexec
-# (org.raye.settings.snapshot).
+# (org.slate.settings.snapshot).
 #
 #   snapshot-restore --check       can the system go back here? (exit 0/3)
 #   snapshot-restore list          the snapshots, as snapper prints them (JSON)
 #   snapshot-restore go-back <n>   make snapshot <n> the system at the next start
 #   snapshot-restore create <name> a restore point now, kept like the update ones
 #
-# Raye's system is the btrfs subvolume @, named in /etc/fstab and on the
+# Slate's system is the btrfs subvolume @, named in /etc/fstab and on the
 # kernel line. snapper's own rollback changes the default subvolume,
 # which a system mounted by name never looks at, so going back is done
 # here: a writable copy of the snapshot takes the name @, and the system
-# of today stays next to it as @.raye-before-<date> until the next go
+# of today stays next to it as @.slate-before-<date> until the next go
 # back. The home folder (@home), logs and caches are other subvolumes:
 # they do not move. Settings restarts the computer after.
 #
 # Lines printed: "done", or "error <reason>" (not-supported, no-snapshot,
-# failed). The tests stand in for the computer with RAYE_GO_BACK_ROOT
-# (where / is) and RAYE_GO_BACK_TOP (the whole btrfs volume, mounted);
+# failed). The tests stand in for the computer with SLATE_GO_BACK_ROOT
+# (where / is) and SLATE_GO_BACK_TOP (the whole btrfs volume, mounted);
 # both are ignored under pkexec.
 set -u
 
 root=
 top=
 if [ -z "${PKEXEC_UID:-}" ]; then
-    root=${RAYE_GO_BACK_ROOT:-}
-    top=${RAYE_GO_BACK_TOP:-}
+    root=${SLATE_GO_BACK_ROOT:-}
+    top=${SLATE_GO_BACK_TOP:-}
 fi
-log=${root:-}/var/log/raye/go-back.log
+log=${root:-}/var/log/slate/go-back.log
 
 say() { printf '%s\n' "$*"; }
 note() { printf '%s %s\n' "$(date '+%F %T')" "$*" >> "$log" 2>/dev/null; }
 fail() { say "error $1"; note "error $1: ${2:-}"; exit "${3:-1}"; }
 
-# The system's volume, and the subvolume / is: "@" on a Raye install.
+# The system's volume, and the subvolume / is: "@" on a Slate install.
 layout() {
     [ "$(findmnt -no FSTYPE /)" = btrfs ] || return 1
     fsroot=$(findmnt -no FSROOT /)
@@ -75,7 +75,7 @@ create)
     layout || { say "error not-supported"; exit 3; }
     mkdir -p "$(dirname "$log")" 2>/dev/null
     made=$(snapper --no-dbus -c root create -c number -p -d "$name" \
-        -u important=yes,raye=manual) || fail failed "snapper could not make the restore point"
+        -u important=yes,slate=manual) || fail failed "snapper could not make the restore point"
     note "restore point $made made by hand"
     say "done $made"
     exit 0
@@ -99,7 +99,7 @@ layout || fail not-supported "the system is not on a btrfs subvolume named in fs
 
 mounted=
 if [ -z "$top" ]; then
-    top=$(mktemp -d /run/raye-go-back.XXXXXX) || fail failed "no temporary folder"
+    top=$(mktemp -d /run/slate-go-back.XXXXXX) || fail failed "no temporary folder"
     mount -o subvolid=5 "$device" "$top" || { rmdir -- "${top:?}"; fail failed "cannot mount the volume"; }
     mounted=yes
 fi
@@ -114,8 +114,8 @@ system=$top/$sub
 snapshot=$system/.snapshots/$number/snapshot
 [ -d "$snapshot" ] || fail no-snapshot "snapshot $number not found"
 stamp=$(date +%Y%m%d-%H%M%S)
-new=$top/$sub.raye-new
-before=$top/$sub.raye-before-$stamp
+new=$top/$sub.slate-new
+before=$top/$sub.slate-before-$stamp
 note "going back to snapshot $number"
 
 # a copy left by an attempt that stopped half way
@@ -124,15 +124,15 @@ if [ -e "$new" ]; then
 fi
 btrfs subvolume snapshot "$snapshot" "$new" >/dev/null || fail failed "cannot copy snapshot $number"
 
-# Raye Update takes its "before" point with the install already armed:
+# Slate Update takes its "before" point with the install already armed:
 # copied as is, the next start would install the same updates again.
 # A link that another tool owns stays.
-if [ -L "$new/system-update" ] && [ "$(readlink "$new/system-update")" = /var/lib/raye-update/offline ]; then
+if [ -L "$new/system-update" ] && [ "$(readlink "$new/system-update")" = /var/lib/slate-update/offline ]; then
     rm -f -- "$new/system-update"
     note "snapshot $number had updates waiting for a restart; they will not install"
 fi
-rm -f -- "$new/var/lib/raye-update/offline" "$new/var/lib/raye-update/restore-point"
-state=$new/var/lib/raye-update/state.json
+rm -f -- "$new/var/lib/slate-update/offline" "$new/var/lib/slate-update/restore-point"
+state=$new/var/lib/slate-update/state.json
 if [ -f "$state" ] && [ ! -L "$state" ]; then
     python3 -I - "$state" <<'EOF' || note "could not reset the update state of snapshot $number"
 import json, os, sys
@@ -222,7 +222,7 @@ if ! mv -- "$new" "$system"; then
 fi
 
 # only the last system before a go back is kept
-for old in "$top/$sub".raye-before-*; do
+for old in "$top/$sub".slate-before-*; do
     [ -d "$old" ] || continue
     [ "$old" = "$before" ] && continue
     btrfs subvolume delete "$old" >/dev/null 2>&1 || note "could not remove $old"

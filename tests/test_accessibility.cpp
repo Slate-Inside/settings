@@ -58,8 +58,8 @@ qreal pointSize(const QString &font)
     return f.pointSizeF();
 }
 
-// what Raye ships in /etc/xdg/kdeglobals
-const QByteArray rayeFonts =
+// what Slate ships in /etc/xdg/kdeglobals
+const QByteArray slateFonts =
     "[General]\n"
     "font=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\n"
     "menuFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\n"
@@ -85,7 +85,7 @@ class TestAccessibility : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         m_home = m_dir.filePath(QStringLiteral("config"));
         m_system = m_dir.filePath(QStringLiteral("xdg"));
@@ -105,7 +105,7 @@ private Q_SLOTS:
             QDir(dir).removeRecursively();
             QDir().mkpath(dir);
         }
-        for (const char *name : {"kdeglobals", "kwinrc", "rayeshellrc", "kcminputrc", "kaccessrc", "rayerc"})
+        for (const char *name : {"kdeglobals", "kwinrc", "slateshellrc", "kcminputrc", "kaccessrc", "slaterc"})
             KSharedConfig::openConfig(QString::fromLatin1(name))->reparseConfiguration();
     }
 
@@ -145,7 +145,7 @@ private Q_SLOTS:
 
     void textSizeApply()
     {
-        writeFile(m_system + QStringLiteral("/kdeglobals"), rayeFonts);
+        writeFile(m_system + QStringLiteral("/kdeglobals"), slateFonts);
         TextSizeSettings t;
         QCOMPARE(t.percent(), 100);
         QCOMPARE(t.basePointSize(), 10.0);
@@ -155,7 +155,7 @@ private Q_SLOTS:
         t.apply(150);
         QCOMPARE(changed.count(), 1);
         const QString globals = user(QStringLiteral("kdeglobals"));
-        QCOMPARE(entry(globals, QStringLiteral("Raye"), QStringLiteral("TextSize")), QStringLiteral("150"));
+        QCOMPARE(entry(globals, QStringLiteral("Slate"), QStringLiteral("TextSize")), QStringLiteral("150"));
         QCOMPARE(pointSize(entry(globals, QStringLiteral("General"), QStringLiteral("font"))), 15.0);
         QCOMPARE(pointSize(entry(globals, QStringLiteral("General"), QStringLiteral("menuFont"))), 15.0);
         QCOMPARE(pointSize(entry(globals, QStringLiteral("General"), QStringLiteral("toolBarFont"))), 13.5);
@@ -173,7 +173,7 @@ private Q_SLOTS:
         t.apply(100);
         QCOMPARE(pointSize(entry(globals, QStringLiteral("General"), QStringLiteral("font"))), 10.0);
         QCOMPARE(pointSize(entry(globals, QStringLiteral("WM"), QStringLiteral("activeFont"))), 9.0);
-        QCOMPARE(entry(globals, QStringLiteral("Raye"), QStringLiteral("TextSize")), QStringLiteral("100"));
+        QCOMPARE(entry(globals, QStringLiteral("Slate"), QStringLiteral("TextSize")), QStringLiteral("100"));
     }
 
     // a font nobody set stays the toolkit's
@@ -196,11 +196,11 @@ private Q_SLOTS:
         QVERIFY(!v.toastAvailable());
 
         v.setTransparency(false);
-        QCOMPARE(entry(user(QStringLiteral("kdeglobals")), QStringLiteral("Raye"), QStringLiteral("TransparencyEffects")), QStringLiteral("false"));
+        QCOMPARE(entry(user(QStringLiteral("kdeglobals")), QStringLiteral("Slate"), QStringLiteral("TransparencyEffects")), QStringLiteral("false"));
         QCOMPARE(entry(user(QStringLiteral("kwinrc")), QStringLiteral("Plugins"), QStringLiteral("blurEnabled")), QStringLiteral("false"));
         QCOMPARE(entry(user(QStringLiteral("kwinrc")), QStringLiteral("Plugins"), QStringLiteral("contrastEnabled")), QStringLiteral("false"));
         v.setTransparency(true);
-        QCOMPARE(entry(user(QStringLiteral("kdeglobals")), QStringLiteral("Raye"), QStringLiteral("TransparencyEffects")), QStringLiteral("true"));
+        QCOMPARE(entry(user(QStringLiteral("kdeglobals")), QStringLiteral("Slate"), QStringLiteral("TransparencyEffects")), QStringLiteral("true"));
         // back to the window manager's own default
         QCOMPARE(entry(user(QStringLiteral("kwinrc")), QStringLiteral("Plugins"), QStringLiteral("blurEnabled")), QStringLiteral("<unset>"));
 
@@ -210,11 +210,11 @@ private Q_SLOTS:
         v.setAnimations(true);
         QCOMPARE(entry(user(QStringLiteral("kdeglobals")), QStringLiteral("KDE"), QStringLiteral("AnimationDurationFactor")), QStringLiteral("1"));
 
-        writeFile(m_system + QStringLiteral("/rayeshellrc"), "[Notifications]\nToastSeconds=5\n");
+        writeFile(m_system + QStringLiteral("/slateshellrc"), "[Notifications]\nToastSeconds=5\n");
         v.reload();
         QVERIFY(v.toastAvailable());
         v.setToastSeconds(30);
-        QCOMPARE(entry(user(QStringLiteral("rayeshellrc")), QStringLiteral("Notifications"), QStringLiteral("ToastSeconds")), QStringLiteral("30"));
+        QCOMPARE(entry(user(QStringLiteral("slateshellrc")), QStringLiteral("Notifications"), QStringLiteral("ToastSeconds")), QStringLiteral("30"));
         QCOMPARE(v.toastSeconds(), 30);
         // only the times offered
         v.setToastSeconds(31);
@@ -229,12 +229,12 @@ private Q_SLOTS:
     {
         writeFile(m_data + QStringLiteral("/icons/breeze_cursors/cursors/left_ptr"), "x");
         writeFile(m_data + QStringLiteral("/icons/breeze_cursors/index.theme"), "[Icon Theme]\nName=Breeze\n");
-        writeFile(m_data + QStringLiteral("/icons/Raye/cursors/left_ptr"), "x");
-        writeFile(m_data + QStringLiteral("/icons/Raye/cursors_scalable/default/default.svg"), "<svg/>");
-        writeFile(m_data + QStringLiteral("/icons/Raye/index.theme"), "[Icon Theme]\nName=Raye\n");
-        writeFile(m_data + QStringLiteral("/icons/Raye-Dark/cursors/left_ptr"), "x");
+        writeFile(m_data + QStringLiteral("/icons/Slate/cursors/left_ptr"), "x");
+        writeFile(m_data + QStringLiteral("/icons/Slate/cursors_scalable/default/default.svg"), "<svg/>");
+        writeFile(m_data + QStringLiteral("/icons/Slate/index.theme"), "[Icon Theme]\nName=Slate\n");
+        writeFile(m_data + QStringLiteral("/icons/Slate-Dark/cursors/left_ptr"), "x");
         // an icon theme without cursors is not a pointer
-        writeFile(m_data + QStringLiteral("/icons/Raye-Icons/index.theme"), "[Icon Theme]\nName=Raye icons\n");
+        writeFile(m_data + QStringLiteral("/icons/Slate-Icons/index.theme"), "[Icon Theme]\nName=Slate icons\n");
         // a folder named like an option is never offered
         writeFile(m_data + QStringLiteral("/icons/--help/cursors/left_ptr"), "x");
 
@@ -242,7 +242,7 @@ private Q_SLOTS:
         QStringList ids;
         for (const auto &t : themes)
             ids << t.id;
-        QCOMPARE(ids, (QStringList{QStringLiteral("Raye"), QStringLiteral("Raye-Dark"), QStringLiteral("breeze_cursors")}));
+        QCOMPARE(ids, (QStringList{QStringLiteral("Slate"), QStringLiteral("Slate-Dark"), QStringLiteral("breeze_cursors")}));
         QVERIFY(themes.first().preview.endsWith(QLatin1String("default/default.svg")));
         QCOMPARE(themes.last().name, QStringLiteral("Breeze"));
         QVERIFY(themes.at(1).preview.isEmpty());
@@ -250,8 +250,8 @@ private Q_SLOTS:
         PointerSettings p;
         QCOMPARE(p.theme(), QStringLiteral("breeze_cursors"));
         QCOMPARE(p.size(), 24);
-        p.setTheme(QStringLiteral("Raye"));
-        QCOMPARE(entry(user(QStringLiteral("kcminputrc")), QStringLiteral("Mouse"), QStringLiteral("cursorTheme")), QStringLiteral("Raye"));
+        p.setTheme(QStringLiteral("Slate"));
+        QCOMPARE(entry(user(QStringLiteral("kcminputrc")), QStringLiteral("Mouse"), QStringLiteral("cursorTheme")), QStringLiteral("Slate"));
         QCOMPARE(entry(user(QStringLiteral("kcminputrc")), QStringLiteral("Mouse"), QStringLiteral("cursorSize")), QStringLiteral("24"));
         p.setSize(48);
         QCOMPARE(entry(user(QStringLiteral("kcminputrc")), QStringLiteral("Mouse"), QStringLiteral("cursorSize")), QStringLiteral("48"));
@@ -259,7 +259,7 @@ private Q_SLOTS:
         QCOMPARE(p.size(), PointerSettings::maxSize);
         // only an installed theme
         p.setTheme(QStringLiteral("../evil"));
-        QCOMPARE(p.theme(), QStringLiteral("Raye"));
+        QCOMPARE(p.theme(), QStringLiteral("Slate"));
 
         QVERIFY(p.shakeToFind());
         p.setShakeToFind(false);
@@ -410,13 +410,13 @@ private Q_SLOTS:
         QCOMPARE(entry(file, QStringLiteral("Keyboard"), QStringLiteral("GestureConfirmation")), QStringLiteral("true"));
         QCOMPARE(entry(file, QStringLiteral("Keyboard"), QStringLiteral("AccessXBeep")), QStringLiteral("false"));
 
-        // underlined access keys: the Raye widget style's mnemonics mode
+        // underlined access keys: the Slate widget style's mnemonics mode
         QVERIFY(!a.underlineAccessKeys());
         a.setUnderlineAccessKeys(true);
-        QCOMPARE(entry(user(QStringLiteral("rayerc")), QStringLiteral("Style"), QStringLiteral("MnemonicsMode")), QStringLiteral("MN_ALWAYS"));
+        QCOMPARE(entry(user(QStringLiteral("slaterc")), QStringLiteral("Style"), QStringLiteral("MnemonicsMode")), QStringLiteral("MN_ALWAYS"));
         QVERIFY(a.underlineAccessKeys());
         a.setUnderlineAccessKeys(false);
-        QCOMPARE(entry(user(QStringLiteral("rayerc")), QStringLiteral("Style"), QStringLiteral("MnemonicsMode")), QStringLiteral("MN_AUTO"));
+        QCOMPARE(entry(user(QStringLiteral("slaterc")), QStringLiteral("Style"), QStringLiteral("MnemonicsMode")), QStringLiteral("MN_AUTO"));
 
         AccessSettings again;
         QVERIFY(again.screenReader());
@@ -460,8 +460,8 @@ private Q_SLOTS:
         QFETCH(QString, file);
         QFETCH(QString, page);
         // every row present
-        writeFile(m_system + QStringLiteral("/rayeshellrc"), "[Notifications]\nToastSeconds=5\n");
-        writeFile(m_system + QStringLiteral("/kdeglobals"), rayeFonts);
+        writeFile(m_system + QStringLiteral("/slateshellrc"), "[Notifications]\nToastSeconds=5\n");
+        writeFile(m_system + QStringLiteral("/kdeglobals"), slateFonts);
 
         QFile fragment(QStringLiteral(SOURCE_DIR "/data/search/accessibility.json"));
         QVERIFY(fragment.open(QIODevice::ReadOnly));
@@ -484,7 +484,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + file));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + file));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));

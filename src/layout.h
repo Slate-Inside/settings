@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Reads the layout of Raye Settings: the categories of the launch
+// Reads the layout of Slate Settings: the categories of the launch
 // screen, the pages inside each one, and how a page is drawn (our own
-// QML, or a settings module hosted in a Raye page).
+// QML, or a settings module hosted in a Slate page).
 #pragma once
 
 #include <QList>
@@ -10,13 +10,13 @@
 
 struct Page {
     QString id;           // path, "system/display"
-    QString icon;         // Raye glyph, "org.raye.settings-display"
-    QString iconFallback; // icon to use until the Raye one is installed
+    QString icon;         // Slate glyph, "org.slate.settings-display"
+    QString iconFallback; // icon to use until the Slate one is installed
     QString name;         // in the language asked for
     QString summary;      // one line under the name
     QString type;         // "qml", "kcm" or "action"
     QString component;    // QML file of the page, relative to src/qml
-    QString kcm;          // module the page hosts, or a Raye page id
+    QString kcm;          // module the page hosts, or a Slate page id
     QStringList aliases;  // module ids that land on this page
     QString requirement;  // hardware the page needs; empty: always shown
 
@@ -26,7 +26,7 @@ struct Page {
     // window never picks one to show for the page.
     QString target() const;
     // Does the window of today have something to open for this page (a
-    // module, or a Raye page it already knows)? False for the pages
+    // module, or a Slate page it already knows)? False for the pages
     // that are only a placeholder until the new window lands.
     bool opensInWindow() const;
 };

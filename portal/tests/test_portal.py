@@ -21,7 +21,7 @@ import urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from rayeportal import cli, config, elevate, files, security, web  # noqa: E402
+from slateportal import cli, config, elevate, files, security, web  # noqa: E402
 
 
 class Base(unittest.TestCase):
@@ -65,14 +65,14 @@ class FakeSystemctl(Base):
                     f'  disable) rm -f {self.state} ;;\n'
                     "esac\n")
         os.chmod(script, os.stat(script).st_mode | stat.S_IXUSR)
-        self.old = os.environ.get("RAYE_PORTAL_SYSTEMCTL")
-        os.environ["RAYE_PORTAL_SYSTEMCTL"] = script
+        self.old = os.environ.get("SLATE_PORTAL_SYSTEMCTL")
+        os.environ["SLATE_PORTAL_SYSTEMCTL"] = script
 
     def tearDown(self):
         if self.old is None:
-            os.environ.pop("RAYE_PORTAL_SYSTEMCTL", None)
+            os.environ.pop("SLATE_PORTAL_SYSTEMCTL", None)
         else:
-            os.environ["RAYE_PORTAL_SYSTEMCTL"] = self.old
+            os.environ["SLATE_PORTAL_SYSTEMCTL"] = self.old
         super().tearDown()
 
     def asked(self):
@@ -96,8 +96,8 @@ class PortalUnitState(FakeSystemctl):
     def test_enable_resets_failures_before_starting(self):
         self.assertEqual(cli.enable(), 0)
         calls = self.asked().splitlines()
-        reset = "--user reset-failed raye-device-portal.socket raye-device-portal.service"
-        start = "--user enable --now raye-device-portal.socket raye-device-portal-expire.timer"
+        reset = "--user reset-failed slate-device-portal.socket slate-device-portal.service"
+        start = "--user enable --now slate-device-portal.socket slate-device-portal-expire.timer"
         self.assertIn(reset, calls)
         self.assertLess(calls.index(reset), calls.index(start))
 
@@ -342,7 +342,7 @@ class Paths(Base):
 
     def test_hidden_places_refused_for_upload(self):
         os.makedirs(os.path.join(self.home, ".config", "autostart"))
-        for folder in (".config/autostart", ".config", ".local/share/raye-device-portal"):
+        for folder in (".config/autostart", ".config", ".local/share/slate-device-portal"):
             with self.assertRaises(files.OutsideHome, msg=folder):
                 files.upload_folder(self.home, folder)
         self.assertEqual(files.upload_folder(self.home, "Documents"),
@@ -352,13 +352,13 @@ class Paths(Base):
                 files.upload_name(bad)
 
     def test_portal_folders_closed(self):
-        private = os.path.join(self.home, ".local", "share", "raye-device-portal")
+        private = os.path.join(self.home, ".local", "share", "slate-device-portal")
         os.makedirs(private)
         open(os.path.join(private, "key.pem"), "w").write("key")
         with self.assertRaises(files.OutsideHome):
-            files.resolve(self.home, ".local/share/raye-device-portal/key.pem", closed=[private])
+            files.resolve(self.home, ".local/share/slate-device-portal/key.pem", closed=[private])
         with self.assertRaises(files.OutsideHome):
-            files.resolve(self.home, ".local/share/raye-device-portal", closed=[private])
+            files.resolve(self.home, ".local/share/slate-device-portal", closed=[private])
 
     def test_never_overwrites(self):
         folder = os.path.join(self.home, "Documents")
@@ -445,7 +445,7 @@ class Elevation(unittest.TestCase):
                     '[ "$p" = "sudo pass" ] || { echo "sudo: 1 incorrect password attempt" >&2; exit 1; }\n'
                     f'shift 5; echo "$@" > "{bin_dir}/args"\n')
         os.chmod(os.path.join(bin_dir, "sudo"), 0o755)
-        env = dict(os.environ, PATH=bin_dir + ":" + os.environ["PATH"], RAYE_PORTAL_LIBEXEC="/lx")
+        env = dict(os.environ, PATH=bin_dir + ":" + os.environ["PATH"], SLATE_PORTAL_LIBEXEC="/lx")
         script = os.path.join(os.path.dirname(HERE), "device-portal")
         done = subprocess.run([sys.executable, script, "elevate", "kill", "77"], input="sudo pass\n",
                               capture_output=True, text=True, env=env, timeout=30)
@@ -460,13 +460,13 @@ class Elevation(unittest.TestCase):
 
 class Settings(unittest.TestCase):
     def test_installed_portal_ignores_the_environment(self):
-        import rayeportal
-        os.environ["RAYE_PORTAL_PROC"] = "/tmp/elsewhere"
-        self.addCleanup(os.environ.pop, "RAYE_PORTAL_PROC", None)
-        self.assertEqual(rayeportal.setting("RAYE_PORTAL_PROC", "/proc"), "/tmp/elsewhere")
-        rayeportal._INSTALLED = True
-        self.addCleanup(setattr, rayeportal, "_INSTALLED", False)
-        self.assertEqual(rayeportal.setting("RAYE_PORTAL_PROC", "/proc"), "/proc")
+        import slateportal
+        os.environ["SLATE_PORTAL_PROC"] = "/tmp/elsewhere"
+        self.addCleanup(os.environ.pop, "SLATE_PORTAL_PROC", None)
+        self.assertEqual(slateportal.setting("SLATE_PORTAL_PROC", "/proc"), "/tmp/elsewhere")
+        slateportal._INSTALLED = True
+        self.addCleanup(setattr, slateportal, "_INSTALLED", False)
+        self.assertEqual(slateportal.setting("SLATE_PORTAL_PROC", "/proc"), "/proc")
 
 
 class Server(Base):
@@ -537,7 +537,7 @@ class Server(Base):
         self.assertEqual(reply.headers["X-Frame-Options"], "DENY")
         self.assertEqual(reply.headers["X-Content-Type-Options"], "nosniff")
         self.assertEqual(reply.headers["Referrer-Policy"], "same-origin")
-        self.assertEqual(reply.headers["Server"], "Raye")
+        self.assertEqual(reply.headers["Server"], "Slate")
         cookie = reply.headers["Set-Cookie"]
         for part in ("Secure", "HttpOnly", "SameSite=Strict", "Path=/"):
             self.assertIn(part, cookie)
@@ -789,13 +789,13 @@ class Server(Base):
         self.assertEqual(os.listdir(os.path.join(self.home, ".config", "autostart")), [])
 
     def test_no_download_of_portal_key(self):
-        private = os.path.join(self.home, ".local", "share", "raye-device-portal")
+        private = os.path.join(self.home, ".local", "share", "slate-device-portal")
         os.makedirs(private)
         with open(os.path.join(private, "key.pem"), "w") as f:
             f.write("PRIVATE KEY")
         self.portal.closed = [private]
         self.sign_in()
-        reply, data = self.request("GET", "/api/download?path=.local/share/raye-device-portal/key.pem")
+        reply, data = self.request("GET", "/api/download?path=.local/share/slate-device-portal/key.pem")
         self.assertEqual(reply.status, 403)
         self.assertNotIn(b"PRIVATE KEY", data)
 
@@ -883,7 +883,7 @@ class Server(Base):
             self.assertIn(b'lang="fr"', data)
         reply, _ = self.request("GET", "/static/portal.js")
         self.assertEqual(reply.status, 200)
-        reply, _ = self.request("GET", "/static/../rayeportal/web.py")
+        reply, _ = self.request("GET", "/static/../slateportal/web.py")
         self.assertEqual(reply.status, 404)
 
 

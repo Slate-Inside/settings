@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // "Network profile type": public or private. On a public network the PC
 // stays hidden; on a private one the devices of that network may find it
-// and connect (sharing, phones, printers, games). raye-network-profile
+// and connect (sharing, phones, printers, games). slate-network-profile
 // turns the choice into firewall rules.
 //
 //   NetworkProfileChoice { network: netStatus; uuid: "…"; inExpander: true }
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: choice

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// A look to choose with one click (Raye Night, Raye Day): its preview,
+// A look to choose with one click (Slate Night, Slate Day): its preview,
 // its name under it, and an accent ring on the one in use. When the
 // look has no preview picture, a small desktop is drawn in its colours.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: thumb
@@ -41,7 +41,7 @@ T.AbstractButton {
                 anchors.fill: parent
                 radius: Theme.radiusControl
                 clip: true
-                color: thumb.night ? "#141318" : "#f5f4f7"
+                color: thumb.night ? "#131414" : "#f4f4f4"
                 border.width: 1
                 border.color: Theme.cardBorder
 
@@ -64,20 +64,20 @@ T.AbstractButton {
                         anchors.margins: 1
                         radius: Theme.radiusControl - 1
                         gradient: Gradient {
-                            GradientStop { position: 0; color: thumb.night ? "#26252b" : "#e8e7ec" }
-                            GradientStop { position: 1; color: thumb.night ? "#141318" : "#fbfbfc" }
+                            GradientStop { position: 0; color: thumb.night ? "#252626" : "#e7e8e8" }
+                            GradientStop { position: 1; color: thumb.night ? "#131414" : "#fbfbfc" }
                         }
                     }
                     Rectangle {
                         x: parent.width * 0.18; y: parent.height * 0.16
                         width: parent.width * 0.64; height: parent.height * 0.5
                         radius: 3
-                        color: thumb.night ? "#212026" : "#ffffff"
+                        color: thumb.night ? "#202121" : "#ffffff"
                         border.width: 1
-                        border.color: thumb.night ? "#33ffffff" : "#1e17151c"
+                        border.color: thumb.night ? "#33ffffff" : "#1e161617"
                         Rectangle {
                             x: 6; y: 6; width: parent.width * 0.35; height: 4; radius: 2
-                            color: "#7b3cff"
+                            color: "#666b77"
                         }
                     }
                     Rectangle {
@@ -86,7 +86,7 @@ T.AbstractButton {
                         anchors.horizontalCenter: parent.horizontalCenter
                         width: parent.width * 0.5; height: parent.height * 0.1
                         radius: height / 2
-                        color: thumb.night ? "#cc17151c" : "#ccffffff"
+                        color: thumb.night ? "#cc161617" : "#ccffffff"
                     }
                 }
             }

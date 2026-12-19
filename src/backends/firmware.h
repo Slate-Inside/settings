@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update > Firmware updates: the devices fwupd can update and the
+// Slate Update > Firmware updates: the devices fwupd can update and the
 // version each one runs, with the newer version when fwupd knows one.
-// Reading needs no password. Installing is Raye Update's job: it
+// Reading needs no password. Installing is Slate Update's job: it
 // downloads the cabinet with the other updates and installs it at the
-// next start-up (see raye-update docs/state.md).
+// next start-up (see slate-update docs/state.md).
 #pragma once
 
 #include <QObject>

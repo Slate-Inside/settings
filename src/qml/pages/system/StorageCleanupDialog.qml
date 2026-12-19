@@ -5,7 +5,7 @@
 // still want. System files ask for an administrator's password.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

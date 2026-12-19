@@ -68,7 +68,7 @@ private Q_SLOTS:
 
         QQmlEngine engine;
         engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
-        QQmlComponent component(&engine, QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/system/DisplayIdentify.qml")));
+        QQmlComponent component(&engine, QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/pages/system/DisplayIdentify.qml")));
         QVariantMap one{{QStringLiteral("connector"), QStringLiteral("eDP-1")}, {QStringLiteral("number"), 1}};
         QVariantMap two{{QStringLiteral("connector"), QStringLiteral("DP-1")}, {QStringLiteral("number"), 2}};
         std::unique_ptr<QObject> identify(component.createWithInitialProperties(

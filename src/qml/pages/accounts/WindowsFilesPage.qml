@@ -6,7 +6,7 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -292,7 +292,7 @@ PageScaffold {
                 visible: accountColumn.modelData.wallpaper > 0
                 iconName: "preferences-desktop-wallpaper"
                 title: i18nc("@label", "Windows wallpaper")
-                description: i18nc("@info", "Use the picture you had on Windows on Raye too")
+                description: i18nc("@info", "Use the picture you had on Windows on Slate too")
                 clickable: true
                 onClicked: transfer.setWallpaperChecked(accountColumn.index, !accountColumn.modelData.wallpaperChecked)
                 RecoveryCheckBox {
@@ -431,7 +431,7 @@ PageScaffold {
         iconName: "dialog-information"
         title: i18ncp("@info", "%1 item left out", "%1 items left out",
                       (page.report.links || 0) + (page.report.windows || 0) + (page.report.special || 0))
-        description: i18nc("@info", "Windows shortcuts and links to other places (they don't work on Raye), and files Windows keeps for itself, like desktop.ini and Thumbs.db.")
+        description: i18nc("@info", "Windows shortcuts and links to other places (they don't work on Slate), and files Windows keeps for itself, like desktop.ini and Thumbs.db.")
     }
     Card {
         Layout.fillWidth: true

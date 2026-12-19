@@ -16,16 +16,16 @@
 # says why, once. A Wayland session that lives past 10 seconds clears it.
 # Whatever happens, PAM goes on: this always exits 0.
 set -u
-run=${RAYE_GUARD_RUN:-/run/raye-session-guard}
-state=${RAYE_GUARD_STATE:-/var/lib/raye-session-guard}
-helper=${RAYE_DESKTOP_SESSION:-/usr/libexec/raye-settings/desktop-session}
-notify=${RAYE_NOTIFY:-notify-send}
-systemctl=${RAYE_SYSTEMCTL:-systemctl}
+run=${SLATE_GUARD_RUN:-/run/slate-session-guard}
+state=${SLATE_GUARD_STATE:-/var/lib/slate-session-guard}
+helper=${SLATE_DESKTOP_SESSION:-/usr/libexec/slate-settings/desktop-session}
+notify=${SLATE_NOTIFY:-notify-send}
+systemctl=${SLATE_SYSTEMCTL:-systemctl}
 quick=10
-wait=${RAYE_GUARD_WAIT:-15}
-step=${RAYE_GUARD_WAIT_STEP:-0.5}
+wait=${SLATE_GUARD_WAIT:-15}
+step=${SLATE_GUARD_WAIT_STEP:-0.5}
 
-now() { echo "${RAYE_GUARD_NOW:-$(date +%s)}"; }
+now() { echo "${SLATE_GUARD_NOW:-$(date +%s)}"; }
 
 plasma_wayland() {
     [ "${XDG_SESSION_TYPE:-}" = wayland ] || return 1
@@ -33,7 +33,7 @@ plasma_wayland() {
     return 1
 }
 
-# The failed session leaves its units running (seen on Raye: KSMServer
+# The failed session leaves its units running (seen on Slate: KSMServer
 # and graphical-session.target stay active, the portal waits for a
 # compositor that is gone), and Plasma on X11 started then is refused
 # ("Transaction for plasma-workspace-x11.target/start is destructive").
@@ -93,12 +93,12 @@ notice() {
     [ "${XDG_SESSION_TYPE:-}" = x11 ] || return 0
     user=${USER:-$(id -un)}
     failure=$(cat "$state/$user" 2>/dev/null) || return 0
-    seen=${XDG_STATE_HOME:-$HOME/.local/state}/raye/session-fallback
+    seen=${XDG_STATE_HOME:-$HOME/.local/state}/slate/session-fallback
     [ "$(cat "$seen" 2>/dev/null)" = "$failure" ] && return 0
     mkdir -p "${seen%/*}" && echo "$failure" > "$seen"
-    "$notify" --app-name=Raye --icon=dialog-information \
-        "Raye started Plasma on X11" \
-        "Plasma on Wayland stopped right after sign-in on this PC, so Raye opened the X11 session instead. You can go back to Wayland from Settings > Personalization > Desktop environment." \
+    "$notify" --app-name=Slate --icon=dialog-information \
+        "Slate started Plasma on X11" \
+        "Plasma on Wayland stopped right after sign-in on this PC, so Slate opened the X11 session instead. You can go back to Wayland from Settings > Personalization > Desktop environment." \
         >/dev/null 2>&1
     return 0
 }

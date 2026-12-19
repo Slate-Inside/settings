@@ -1,14 +1,14 @@
 #!/bin/sh
-# Recovery › Repair Raye: put Raye's system files back as they came,
-# from the Raye and Ubuntu archives. Files, apps and settings stay; it
+# Recovery › Repair Slate: put Slate's system files back as they came,
+# from the Slate and Ubuntu archives. Files, apps and settings stay; it
 # never removes a package, never upgrades one, and leaves changed
-# configuration files alone. Run through pkexec (org.raye.settings.repair).
+# configuration files alone. Run through pkexec (org.slate.settings.repair).
 #
 #   repair            check, then reinstall what is damaged
 #   repair --check    only say what would be reinstalled
 #
 # What is damaged: every package debsums finds a changed or missing file
-# in; without debsums, Raye's own packages and what they depend on.
+# in; without debsums, Slate's own packages and what they depend on.
 # Each package goes back at the version installed today.
 #
 # Lines printed, for Settings to show:
@@ -18,15 +18,15 @@
 #   found <count>
 #   done <count>
 #   error network|locked|apt
-# The full apt output goes to /var/log/raye/repair.log.
+# The full apt output goes to /var/log/slate/repair.log.
 set -u
 
-log=/var/log/raye/repair.log
+log=/var/log/slate/repair.log
 # the tests keep their log elsewhere; never under pkexec
-if [ -z "${PKEXEC_UID:-}" ] && [ -n "${RAYE_REPAIR_LOG:-}" ]; then
-    log=$RAYE_REPAIR_LOG
+if [ -z "${PKEXEC_UID:-}" ] && [ -n "${SLATE_REPAIR_LOG:-}" ]; then
+    log=$SLATE_REPAIR_LOG
 fi
-metapackages="raye-system raye-desktop"
+metapackages="slate-system slate-desktop"
 
 case ${1:-} in
 ''|--check) ;;
@@ -61,8 +61,8 @@ damaged_by_debsums() {
     done
 }
 
-# Without debsums: Raye's packages and the ones they depend on.
-raye_set() {
+# Without debsums: Slate's packages and the ones they depend on.
+slate_set() {
     for meta in $metapackages; do
         installed "$meta" || continue
         echo "$meta"
@@ -101,8 +101,8 @@ say "progress 10"
 if command -v debsums >/dev/null 2>&1; then
     candidates=$(damaged_by_debsums | sed 's/:[a-z0-9]*$//' | sort -u)
 else
-    echo "debsums is not installed: reinstalling Raye's packages" >> "$log"
-    candidates=$(raye_set | sed 's/:[a-z0-9]*$//' | sort -u)
+    echo "debsums is not installed: reinstalling Slate's packages" >> "$log"
+    candidates=$(slate_set | sed 's/:[a-z0-9]*$//' | sort -u)
 fi
 
 targets=

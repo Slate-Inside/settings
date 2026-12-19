@@ -5,7 +5,7 @@
 // the hardware for.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -63,7 +63,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         visible: bt.available || Router.isAvailable("devices/bluetooth")
-        iconName: "org.raye.settings-bluetooth"
+        iconName: "org.slate.settings-bluetooth"
         iconFallback: "preferences-system-bluetooth"
         title: i18nc("@title settings page", "Bluetooth")
         description: i18nc("@info", "Turn Bluetooth on, add devices, remove them")
@@ -71,7 +71,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-printers"
+        iconName: "org.slate.settings-printers"
         iconFallback: "printer"
         title: i18nc("@title settings page", "Printers & scanners")
         description: i18nc("@info", "Preferences, troubleshoot")
@@ -79,7 +79,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-phone"
+        iconName: "org.slate.settings-phone"
         iconFallback: "smartphone"
         title: i18nc("@title settings page", "Phone")
         description: i18nc("@info", "Link your phone to get notifications and send files")
@@ -87,7 +87,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-cameras"
+        iconName: "org.slate.settings-cameras"
         iconFallback: "camera-web"
         title: i18nc("@title settings page", "Cameras")
         description: i18nc("@info", "Connected cameras, default image settings")
@@ -95,7 +95,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-mouse"
+        iconName: "org.slate.settings-mouse"
         iconFallback: "input-mouse"
         title: i18nc("@title settings page", "Mouse")
         description: i18nc("@info", "Buttons, mouse pointer speed, scrolling")
@@ -104,7 +104,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         visible: Router.isAvailable("devices/touchpad")
-        iconName: "org.raye.settings-touchpad"
+        iconName: "org.slate.settings-touchpad"
         iconFallback: "input-touchpad"
         title: i18nc("@title settings page", "Touchpad")
         description: i18nc("@info", "Taps, gestures, scrolling, zooming")
@@ -113,7 +113,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         visible: Router.isAvailable("devices/pen")
-        iconName: "org.raye.settings-pen"
+        iconName: "org.slate.settings-pen"
         iconFallback: "input-tablet"
         title: i18nc("@title settings page", "Pen & tablet")
         description: i18nc("@info", "Drawing tablets and pens")
@@ -121,7 +121,7 @@ PageScaffold {
     }
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-autoplay"
+        iconName: "org.slate.settings-autoplay"
         iconFallback: "media-removable"
         title: i18nc("@title settings page", "AutoPlay")
         description: i18nc("@info", "Defaults for removable drives and memory cards")

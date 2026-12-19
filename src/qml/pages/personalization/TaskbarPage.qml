@@ -8,7 +8,7 @@
 // When the setting already says the same, nothing is written.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -30,7 +30,7 @@ PageScaffold {
         }
     }
 
-    // On Hyprland there is no Plasma panel to reach: Raye's own taskbar
+    // On Hyprland there is no Plasma panel to reach: Slate's own taskbar
     // there takes the alignment, size, height, auto-hide and display rows,
     // and the rows only Plasma's taskbar has are not shown.
     readonly property bool plasmaRows: !taskbar.hyprland
@@ -46,7 +46,7 @@ PageScaffold {
         visible: taskbar.ready && !taskbar.available && !taskbar.hyprland
         severity: "warning"
         title: i18n("Taskbar")
-        message: i18n("Raye can't reach the taskbar right now. Your changes will apply once it's back.")
+        message: i18n("Slate can't reach the taskbar right now. Your changes will apply once it's back.")
         closable: false
     }
 
@@ -56,7 +56,7 @@ PageScaffold {
         visible: page.plasmaRows
         expanded: true
         searchId: "taskbar-items"
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         iconFallback: "preferences-desktop"
         title: i18n("Taskbar items")
         description: i18n("Show or hide buttons that appear on the taskbar")
@@ -65,10 +65,10 @@ PageScaffold {
             searchId: "search"
             title: i18n("Search")
             enabled: taskbar.available
-            // Raye's Start draws all four styles, the stock one only the icon
+            // Slate's Start draws all four styles, the stock one only the icon
             ComboBox {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-                visible: taskbar.rayeStart
+                visible: taskbar.slateStart
                 readonly property var modes: ["hidden", "icon", "iconlabel", "box"]
                 model: [i18nc("@item search on the taskbar", "Hide"), i18nc("@item search on the taskbar", "Search icon only"),
                         i18nc("@item search on the taskbar", "Search icon and label"), i18nc("@item search on the taskbar", "Search box")]
@@ -78,7 +78,7 @@ PageScaffold {
             }
             ComboBox {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-                visible: !taskbar.rayeStart
+                visible: !taskbar.slateStart
                 readonly property var modes: ["hidden", "icon"]
                 model: [i18nc("@item search on the taskbar", "Hide"), i18nc("@item search on the taskbar", "Search icon only")]
                 currentIndex: Math.max(0, modes.indexOf(taskbar.search))
@@ -111,7 +111,7 @@ PageScaffold {
         objectName: "trayIcons"
         visible: page.plasmaRows
         searchId: "system-tray-icons"
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         iconFallback: "preferences-desktop"
         title: i18n("System tray icons")
         description: i18n("Show or hide system tray icons")
@@ -137,7 +137,7 @@ PageScaffold {
         objectName: "otherTrayIcons"
         visible: page.plasmaRows
         searchId: "other-tray-icons"
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         iconFallback: "preferences-desktop"
         title: i18n("Other system tray icons")
         description: i18n("Show or hide additional system tray icons")
@@ -166,7 +166,7 @@ PageScaffold {
     Expander {
         id: behaviours
         searchId: "taskbar-behaviors"
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         iconFallback: "preferences-desktop"
         title: i18n("Taskbar behaviors")
         description: i18n("Taskbar alignment, badges, automatically hide, and multiple displays")
@@ -206,7 +206,7 @@ PageScaffold {
             searchId: "icon-size"
             title: i18n("Taskbar icon size")
             description: i18nc("@info", "%1 px", taskbar.iconSize)
-            enabled: taskbar.rayeTasks || taskbar.hyprland
+            enabled: taskbar.slateTasks || taskbar.hyprland
             Slider {
                 objectName: "iconSizeSlider"
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -224,7 +224,7 @@ PageScaffold {
             searchId: "bar-height"
             title: i18n("Taskbar height")
             description: i18nc("@info", "%1 px", taskbar.barHeight)
-            enabled: taskbar.rayeTasks || taskbar.hyprland
+            enabled: taskbar.slateTasks || taskbar.hyprland
             Slider {
                 objectName: "barHeightSlider"
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -253,26 +253,26 @@ PageScaffold {
             searchId: "badges"
             visible: page.plasmaRows
             title: i18nc("@option:check", "Show badges on taskbar apps")
-            description: taskbar.rayeTasks ? "" : i18n("Needs the Raye taskbar. Apps that count unread items show the count.")
-            enabled: taskbar.available && taskbar.rayeTasks
+            description: taskbar.slateTasks ? "" : i18n("Needs the Slate taskbar. Apps that count unread items show the count.")
+            enabled: taskbar.available && taskbar.slateTasks
             NotificationsCheckBox {
                 text: i18nc("@option:check", "Show badges on taskbar apps")
                 contentItem: Item {}
-                checked: !taskbar.rayeTasks || taskbar.badges
-                onCheckedChanged: if (taskbar.rayeTasks && checked !== taskbar.badges) taskbar.badges = checked
+                checked: !taskbar.slateTasks || taskbar.badges
+                onCheckedChanged: if (taskbar.slateTasks && checked !== taskbar.badges) taskbar.badges = checked
             }
         }
         ExpanderRow {
             searchId: "flashing"
             visible: page.plasmaRows
             title: i18nc("@option:check", "Show flashing on taskbar apps")
-            description: taskbar.rayeTasks ? "" : i18n("Needs the Raye taskbar. An app that needs you lights up its button.")
-            enabled: taskbar.available && taskbar.rayeTasks
+            description: taskbar.slateTasks ? "" : i18n("Needs the Slate taskbar. An app that needs you lights up its button.")
+            enabled: taskbar.available && taskbar.slateTasks
             NotificationsCheckBox {
                 text: i18nc("@option:check", "Show flashing on taskbar apps")
                 contentItem: Item {}
-                checked: !taskbar.rayeTasks || taskbar.flashing
-                onCheckedChanged: if (taskbar.rayeTasks && checked !== taskbar.flashing) taskbar.flashing = checked
+                checked: !taskbar.slateTasks || taskbar.flashing
+                onCheckedChanged: if (taskbar.slateTasks && checked !== taskbar.flashing) taskbar.flashing = checked
             }
         }
         ExpanderRow {
@@ -334,8 +334,8 @@ PageScaffold {
             searchId: "small-buttons"
             visible: page.plasmaRows
             title: i18n("Show smaller taskbar buttons")
-            description: taskbar.rayeTasks ? "" : i18n("Needs the Raye taskbar.")
-            enabled: taskbar.available && taskbar.rayeTasks
+            description: taskbar.slateTasks ? "" : i18n("Needs the Slate taskbar.")
+            enabled: taskbar.available && taskbar.slateTasks
             ComboBox {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 readonly property var modes: ["always", "full", "never"]
@@ -351,13 +351,13 @@ PageScaffold {
             searchId: "recent-searches"
             visible: page.plasmaRows
             title: i18nc("@option:check", "Show recent searches when I open search")
-            description: taskbar.rayeStart ? "" : i18n("Needs the Raye Start menu.")
-            enabled: taskbar.available && taskbar.rayeStart
+            description: taskbar.slateStart ? "" : i18n("Needs the Slate Start menu.")
+            enabled: taskbar.available && taskbar.slateStart
             NotificationsCheckBox {
                 text: i18nc("@option:check", "Show recent searches when I open search")
                 contentItem: Item {}
-                checked: !taskbar.rayeStart || taskbar.recentSearches
-                onCheckedChanged: if (taskbar.rayeStart && checked !== taskbar.recentSearches) taskbar.recentSearches = checked
+                checked: !taskbar.slateStart || taskbar.recentSearches
+                onCheckedChanged: if (taskbar.slateStart && checked !== taskbar.recentSearches) taskbar.recentSearches = checked
             }
         }
     }

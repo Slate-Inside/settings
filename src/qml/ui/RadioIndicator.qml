@@ -32,7 +32,7 @@ Item {
         height: size
         radius: size / 2
         // Windows' inverted dot: the surface colour inside the accent ring
-        color: mark.checked ? (Theme.night ? "#1b1a1f" : "#ffffff") : Theme.textSecondary
+        color: mark.checked ? (Theme.night ? "#1a1b1b" : "#ffffff") : Theme.textSecondary
         Behavior on size { NumberAnimation { duration: Theme.durationFaster } }
     }
 }

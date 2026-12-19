@@ -4,16 +4,16 @@
 // settings, advanced startup, and how to reinstall.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
 
-    // the handbook page on making a Raye USB stick, in the user's language
+    // the handbook page on making a Slate USB stick, in the user's language
     readonly property bool french: Qt.locale().name.startsWith("fr")
     readonly property string usbStickUrl: french
-        ? "https://github.com/Raye-Linux/handbook/blob/main/fr/01-installer.md"
-        : "https://github.com/Raye-Linux/handbook/blob/main/en/01-installing.md"
+        ? "https://github.com/Slate-Inside/handbook/blob/main/fr/01-installer.md"
+        : "https://github.com/Slate-Inside/handbook/blob/main/en/01-installing.md"
     // what went wrong last, for the bar at the top
     property string problem: ""
     // nothing restarts or goes back while apt is putting files back
@@ -37,7 +37,7 @@ PageScaffold {
              : page.problem === "boot-menu-unavailable" ? i18nc("@info", "The start-up menu can't be opened from here")
              : page.problem === "reset-failed" ? i18nc("@info", "Your settings couldn't be reset")
              : page.problem === "denied" ? i18nc("@info", "This needs root access")
-             : i18nc("@info", "Raye couldn't restart")
+             : i18nc("@info", "Slate couldn't restart")
         message: page.problem === "logout-failed" ? i18nc("@info", "Your settings will change the next time you sign in.")
                : page.problem === "boot-menu-unavailable" ? i18nc("@info", "Restart, then hold Esc while the computer starts.")
                : page.problem === "reset-failed" ? i18nc("@info", "Nothing was changed. Try again.")
@@ -78,10 +78,10 @@ PageScaffold {
         Layout.fillWidth: true
         visible: recovery.windowsAvailable
         searchId: "restart-windows"
-        iconName: "org.raye.settings-windows-programs"
+        iconName: "org.slate.settings-windows-programs"
         iconFallback: "system-reboot"
         title: i18nc("@label", "Restart to Windows")
-        description: i18nc("@info", "Start Windows once, then come back to Raye next time.")
+        description: i18nc("@info", "Start Windows once, then come back to Slate next time.")
         buttonText: i18nc("@action:button", "Restart to Windows")
         enabled: !recovery.busy && !page.repairing
         onButtonClicked: windowsDialog.open()
@@ -90,7 +90,7 @@ PageScaffold {
     NavCard {
         Layout.fillWidth: true
         searchId: "troubleshoot"
-        iconName: "org.raye.settings-troubleshoot"
+        iconName: "org.slate.settings-troubleshoot"
         iconFallback: "tools-wizard"
         title: i18nc("@label", "Fix problems without resetting your PC")
         description: i18nc("@info", "Resetting takes a while. First, try a troubleshooter.")
@@ -102,11 +102,11 @@ PageScaffold {
         Layout.fillWidth: true
         readonly property bool running: ["update", "check", "download", "install"].indexOf(recovery.repairState) >= 0
         searchId: "repair"
-        iconName: "org.raye.settings-recovery"
+        iconName: "org.slate.settings-recovery"
         iconFallback: "run-build-install"
-        title: i18nc("@label", "Repair Raye")
+        title: i18nc("@label", "Repair Slate")
         description: running ? i18nc("@info repair under way, a percentage", "Repairing… %1%", recovery.repairProgress)
-                             : i18nc("@info", "Reinstall Raye's system files. Your files, apps and settings stay.")
+                             : i18nc("@info", "Reinstall Slate's system files. Your files, apps and settings stay.")
         buttonText: running ? i18nc("@action:button", "Show progress") : i18nc("@action:button", "Repair now")
         enabled: !recovery.busy
         onButtonClicked: running || recovery.repairState === "done" || recovery.repairState === "error"
@@ -117,7 +117,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: recovery.goBackAvailable
         searchId: "go-back"
-        iconName: "org.raye.settings-update-history"
+        iconName: "org.slate.settings-update-history"
         iconFallback: "edit-undo"
         title: i18nc("@label", "Go back to an earlier state")
         description: i18nc("@info", "Undo a change to the system, like an update that went wrong. Your files stay.")
@@ -129,10 +129,10 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         searchId: "reset-settings"
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         iconFallback: "edit-reset"
         title: i18nc("@label", "Reset your settings")
-        description: i18nc("@info", "Put the desktop, taskbar and app settings back as they were when Raye was installed. Your files and apps stay.")
+        description: i18nc("@info", "Put the desktop, taskbar and app settings back as they were when Slate was installed. Your files and apps stay.")
         buttonText: i18nc("@action:button", "Reset")
         enabled: !recovery.busy && recovery.resetPending === "none"
         onButtonClicked: resetDialog.openReset()
@@ -142,7 +142,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: recovery.undoAvailable
         searchId: "undo-reset"
-        iconName: "org.raye.settings-taskbar"
+        iconName: "org.slate.settings-taskbar"
         iconFallback: "edit-undo"
         title: i18nc("@label", "Undo the last reset")
         description: i18ncp("@info %2 is a date", "Put back the settings you had before %2. You can do this for 1 more day.",
@@ -157,7 +157,7 @@ PageScaffold {
         Layout.fillWidth: true
         visible: recovery.firmwareAvailable || recovery.bootMenuAvailable
         searchId: "advanced-startup"
-        iconName: "org.raye.settings-firmware"
+        iconName: "org.slate.settings-firmware"
         iconFallback: "system-reboot"
         title: i18nc("@label", "Advanced startup")
         description: i18nc("@info", "Restart to the firmware settings (UEFI) or to the start-up menu.")
@@ -169,12 +169,12 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         searchId: "reinstall"
-        iconName: "org.raye.settings-storage"
+        iconName: "org.slate.settings-storage"
         iconFallback: "drive-removable-media-usb"
         title: i18nc("@label", "Remove everything and reinstall")
-        description: i18nc("@info", "To start over, reinstall Raye from a USB stick. Back up your files first.")
+        description: i18nc("@info", "To start over, reinstall Slate from a USB stick. Back up your files first.")
         HyperlinkButton {
-            text: i18nc("@action:button", "How to make a Raye USB stick")
+            text: i18nc("@action:button", "How to make a Slate USB stick")
             url: page.usbStickUrl
         }
     }
@@ -184,17 +184,17 @@ PageScaffold {
     LinkCard {
         Layout.fillWidth: true
         searchId: "recovery-drive"
-        iconName: "org.raye.settings-autoplay"
+        iconName: "org.slate.settings-autoplay"
         iconFallback: "drive-removable-media-usb"
         title: i18nc("@label", "Create a recovery drive")
-        description: i18nc("@info", "A Raye USB stick can repair or reinstall this PC, even when it doesn't start.")
+        description: i18nc("@info", "A Slate USB stick can repair or reinstall this PC, even when it doesn't start.")
         url: page.usbStickUrl
     }
 
     ContentDialog {
         id: windowsDialog
         title: i18nc("@title:window", "Save your work before you restart")
-        text: i18nc("@info", "Your apps close and the computer restarts into Windows. The time after that, it starts Raye again.")
+        text: i18nc("@info", "Your apps close and the computer restarts into Windows. The time after that, it starts Slate again.")
         primaryText: i18nc("@action:button", "Restart now")
         onAccepted: recovery.restartToWindows()
     }

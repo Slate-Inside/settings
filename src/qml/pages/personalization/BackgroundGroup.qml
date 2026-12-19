@@ -4,7 +4,7 @@
 // both at the rows' text indent, with the divider above like every row.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: group

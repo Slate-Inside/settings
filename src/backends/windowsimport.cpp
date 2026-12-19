@@ -39,12 +39,12 @@ const QStringList kKinds{QStringLiteral("desktop"), QStringLiteral("documents"),
 
 QString libexec(const char *name)
 {
-    return QStringLiteral(RAYE_LIBEXECDIR "/") + QLatin1String(name);
+    return QStringLiteral(SLATE_LIBEXECDIR "/") + QLatin1String(name);
 }
 
 void markOffered()
 {
-    KConfig config(QStringLiteral("raye-settingsrc"), KConfig::SimpleConfig);
+    KConfig config(QStringLiteral("slate-settingsrc"), KConfig::SimpleConfig);
     KConfigGroup group = config.group(QStringLiteral("WindowsImport"));
     group.writeEntry("Offered", true);
     config.sync();
@@ -237,7 +237,7 @@ QString WindowsImport::stateDir() const
         base = qEnvironmentVariable("XDG_STATE_HOME");
     if (base.isEmpty())
         base = QDir::homePath() + QStringLiteral("/.local/state");
-    return base + QStringLiteral("/raye-settings/windows-import");
+    return base + QStringLiteral("/slate-settings/windows-import");
 }
 
 QStringList WindowsImport::helperEnvironment() const
@@ -566,7 +566,7 @@ void WindowsImport::resume()
     };
     const QString device = m_source.value(QStringLiteral("device")).toString();
     const QString root = planMap.value(QStringLiteral("root")).toString();
-    const bool held = root.startsWith(QStringLiteral("/run/raye-windows-import/"));
+    const bool held = root.startsWith(QStringLiteral("/run/slate-windows-import/"));
     if (!device.isEmpty() && (held || !QFileInfo(root).isDir())) {
         // the Windows drive was let go of when the copy stopped: open it again
         hold(device, go);
@@ -735,7 +735,7 @@ int WindowsImport::offerAtSignIn()
     if (cmdline.open(QIODevice::ReadOnly) && cmdline.readAll().contains("boot=casper"))
         return 0;
     {
-        KConfig config(QStringLiteral("raye-settingsrc"), KConfig::SimpleConfig);
+        KConfig config(QStringLiteral("slate-settingsrc"), KConfig::SimpleConfig);
         if (config.group(QStringLiteral("WindowsImport")).readEntry("Offered", false))
             return 0;
     }
@@ -751,11 +751,11 @@ int WindowsImport::offerAtSignIn()
     const QStringList actions{QStringLiteral("default"), QString(), QStringLiteral("open"),
                               i18nc("@action:button", "Bring my files"), QStringLiteral("later"),
                               i18nc("@action:button", "Not now")};
-    const QVariantMap hints{{QStringLiteral("desktop-entry"), QStringLiteral("org.raye.settings")}};
+    const QVariantMap hints{{QStringLiteral("desktop-entry"), QStringLiteral("org.slate.settings")}};
     const QDBusReply<uint> reply = notifications.call(
-        QStringLiteral("Notify"), i18nc("@title", "Settings"), uint(0), QStringLiteral("org.raye.settings"),
+        QStringLiteral("Notify"), i18nc("@title", "Settings"), uint(0), QStringLiteral("org.slate.settings"),
         i18nc("@title notification", "Bring your files from Windows"),
-        i18nc("@info notification", "Windows is on this PC. Copy your documents, pictures and more to Raye. Windows stays as it is."),
+        i18nc("@info notification", "Windows is on this PC. Copy your documents, pictures and more to Slate. Windows stays as it is."),
         actions, hints, int(0));
     if (!reply.isValid())
         return 1;
@@ -774,7 +774,7 @@ int WindowsImport::offerAtSignIn()
     QTimer::singleShot(30 * 60 * 1000, &loop, &QEventLoop::quit);
     loop.exec();
     if (listener->opened)
-        QProcess::startDetached(QStringLiteral("raye-settings"), {QStringLiteral("accounts/windows-files")});
+        QProcess::startDetached(QStringLiteral("slate-settings"), {QStringLiteral("accounts/windows-files")});
     return 0;
 }
 

@@ -33,7 +33,7 @@ QList<const Widget *> all(const Panel &panel, const QString &plugin)
     return list;
 }
 
-// The taskbars the user owns. The ones raye-taskbar-sync made for the
+// The taskbars the user owns. The ones slate-taskbar-sync made for the
 // other screens are left to it: it copies the main taskbar's settings
 // to them, and builds them again when their applets are not its own.
 QList<Panel> ownPanels(const State &state)
@@ -206,7 +206,7 @@ const Panel *mainPanel(const State &state)
             return &p;
     }
     for (const Panel &p : state.panels) {
-        if (!p.secondary && (first(p, kickoff) || first(p, rayeStart)))
+        if (!p.secondary && (first(p, kickoff) || first(p, slateStart)))
             return &p;
     }
     return state.panels.isEmpty() ? nullptr : &state.panels.first();
@@ -519,12 +519,12 @@ QJsonArray otherIconOps(const State &state, const QString &id, bool on)
 QString readScript()
 {
     return QStringLiteral(R"js(
-function rayeState() {
+function slateState() {
     var out = { panels: [] };
     var ps = panels();
     for (var i = 0; i < ps.length; ++i) {
         var p = ps[i];
-        p.currentConfigGroup = ["Raye"];
+        p.currentConfigGroup = ["Slate"];
         var role = p.readConfig("Role", "");
         p.currentConfigGroup = [];
         p.currentConfigGroup = ["General"];
@@ -551,7 +551,7 @@ function rayeState() {
     }
     return JSON.stringify(out);
 }
-print(rayeState());
+print(slateState());
 )js");
 }
 
@@ -559,7 +559,7 @@ QString applyScript(const QJsonArray &ops)
 {
     return QStringLiteral(R"js(
 var ops = %1;
-function rayeWidget(id) {
+function slateWidget(id) {
     var ps = panels();
     for (var i = 0; i < ps.length; ++i) {
         var ws = ps[i].widgets();
@@ -569,14 +569,14 @@ function rayeWidget(id) {
     }
     return null;
 }
-function rayePanel(id) {
+function slatePanel(id) {
     var ps = panels();
     for (var i = 0; i < ps.length; ++i)
         if (ps[i].id == id)
             return ps[i];
     return null;
 }
-function rayeWrite(w, group, values) {
+function slateWrite(w, group, values) {
     if (!w || !values)
         return;
     w.currentConfigGroup = group;
@@ -587,21 +587,21 @@ function rayeWrite(w, group, values) {
 for (var i = 0; i < ops.length; ++i) {
     var op = ops[i];
     if (op.op == "config") {
-        rayeWrite(rayeWidget(op.widget), op.group, op.values);
+        slateWrite(slateWidget(op.widget), op.group, op.values);
     } else if (op.op == "remove") {
-        var gone = rayeWidget(op.widget);
+        var gone = slateWidget(op.widget);
         if (gone)
             gone.remove();
     } else if (op.op == "add") {
-        var p = rayePanel(op.panel);
+        var p = slatePanel(op.panel);
         if (!p)
             continue;
         var added = op.x === undefined ? p.addWidget(op.plugin)
                                        : p.addWidget(op.plugin, op.x, op.y, -1, -1, op.args || []);
-        rayeWrite(added, ["General"], op.values);
+        slateWrite(added, ["General"], op.values);
     } else if (op.op == "replace") {
-        var old = rayeWidget(op.widget);
-        var host = rayePanel(op.panel);
+        var old = slateWidget(op.widget);
+        var host = slatePanel(op.panel);
         if (!old || !host)
             continue;
         var g = old.geometry;
@@ -615,18 +615,18 @@ for (var i = 0; i < ops.length; ++i) {
         for (var d = 0; op.drop && d < op.drop.length; ++d)
             delete values[op.drop[d]];
         var made = host.addWidget(op.plugin, g.x + 1, g.y + g.height / 2);
-        rayeWrite(made, ["General"], values);
+        slateWrite(made, ["General"], values);
         old.remove();
     } else if (op.op == "hiding") {
-        var hp = rayePanel(op.panel);
+        var hp = slatePanel(op.panel);
         if (hp)
             hp.hiding = op.value;
     } else if (op.op == "height") {
-        var sp = rayePanel(op.panel);
+        var sp = slatePanel(op.panel);
         if (sp)
             sp.height = op.value;
     } else if (op.op == "location") {
-        var lp = rayePanel(op.panel);
+        var lp = slatePanel(op.panel);
         if (lp)
             lp.location = op.value;
     }

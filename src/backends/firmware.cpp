@@ -104,7 +104,7 @@ void FirmwareDevices::refresh()
         return;
     m_checking = true;
     Q_EMIT changed();
-    // no metadata refresh here: Raye Update does it as root when it checks
+    // no metadata refresh here: Slate Update does it as root when it checks
     QProcess *devices = run({QStringLiteral("get-devices"), QStringLiteral("--json")});
     connect(devices, &QProcess::finished, this, [this, devices] {
         const QVariantList found = parseDevices(devices->readAllStandardOutput());

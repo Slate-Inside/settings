@@ -62,7 +62,7 @@ QString windowModule(const Page &page)
 QString Page::target() const
 {
     const QString module = windowModule(*this);
-    return module.isEmpty() ? QStringLiteral("raye:") + id : module;
+    return module.isEmpty() ? QStringLiteral("slate:") + id : module;
 }
 
 bool Page::opensInWindow() const

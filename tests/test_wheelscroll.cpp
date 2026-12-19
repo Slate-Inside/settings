@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The mouse wheel in Raye Settings: one notch moves a page by the
+// The mouse wheel in Slate Settings: one notch moves a page by the
 // "lines per notch" setting, about 100 px, like on Windows. Qt Quick's own
 // Flickable turns a notch into a short, uneven flick, which is what made
 // the pages feel slow to scroll.
@@ -35,7 +35,7 @@ private Q_SLOTS:
         QQmlComponent component(&engine);
         component.setData(R"(
             import QtQuick
-            import org.raye.settings
+            import org.slate.settings
             Window {
                 width: 400; height: 300; visible: true
                 Flickable {

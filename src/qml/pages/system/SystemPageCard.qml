@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// A small card at the top of the System page (Raye Update, Storage):
+// A small card at the top of the System page (Slate Update, Storage):
 // glyph, title, one line, an optional bar; the whole card opens its page.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: card

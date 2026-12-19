@@ -4,7 +4,7 @@
 // view of that part; a part whose view is not installed is not listed.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -43,7 +43,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_cpu")
-        iconName: "org.raye.settings-hardware"
+        iconName: "org.slate.settings-hardware"
         iconFallback: "cpu"
         title: i18nc("@title", "Processor")
         description: device.processor !== "" ? device.processor : i18nc("@info", "Model, cores, speed and features")
@@ -55,7 +55,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_memory")
-        iconName: "org.raye.settings-hardware"
+        iconName: "org.slate.settings-hardware"
         iconFallback: "memory"
         title: i18nc("@title", "Memory")
         description: device.memory !== "" ? device.memory : i18nc("@info", "How the memory is used")
@@ -72,7 +72,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_vulkan")
-        iconName: "org.raye.settings-graphics"
+        iconName: "org.slate.settings-graphics"
         iconFallback: "video-display"
         title: i18nc("@title", "Graphics (Vulkan)")
         description: device.graphics.length > 0 ? device.graphics.join(", ") : i18nc("@info", "What the graphics card can do for games")
@@ -84,7 +84,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_egl")
-        iconName: "org.raye.settings-graphics"
+        iconName: "org.slate.settings-graphics"
         iconFallback: "video-display"
         title: i18nc("@title", "Graphics (OpenGL)")
         description: i18nc("@info", "The drivers and versions apps draw with")
@@ -96,7 +96,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_edid")
-        iconName: "org.raye.settings-display"
+        iconName: "org.slate.settings-display"
         iconFallback: "video-display"
         title: i18nc("@title", "Monitors")
         description: i18nc("@info", "What each monitor says about itself")
@@ -113,7 +113,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_disks")
-        iconName: "org.raye.settings-storage"
+        iconName: "org.slate.settings-storage"
         iconFallback: "drive-harddisk"
         title: i18nc("@title", "Drive health")
         description: i18nc("@info", "Warnings from your drives before they fail")
@@ -125,7 +125,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_block_devices")
-        iconName: "org.raye.settings-storage"
+        iconName: "org.slate.settings-storage"
         iconFallback: "drive-harddisk"
         title: i18nc("@title", "Drives and partitions")
         description: device.disks.length > 0 ? device.disks.join(", ") : i18nc("@info", "Every drive and how it is divided")
@@ -142,7 +142,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_usb")
-        iconName: "org.raye.settings-devices"
+        iconName: "org.slate.settings-devices"
         iconFallback: "drive-removable-media-usb"
         title: i18nc("@title", "USB devices")
         description: i18nc("@info", "Everything plugged into a USB port")
@@ -154,7 +154,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_pci")
-        iconName: "org.raye.settings-devices"
+        iconName: "org.slate.settings-devices"
         iconFallback: "preferences-system-hardware"
         title: i18nc("@title", "Internal devices")
         description: i18nc("@info", "Cards and chips inside the PC")
@@ -166,7 +166,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_audio_information")
-        iconName: "org.raye.settings-sound-devices"
+        iconName: "org.slate.settings-sound-devices"
         iconFallback: "audio-card"
         title: i18nc("@title", "Sound devices")
         description: i18nc("@info", "Sound cards, outputs and inputs")
@@ -178,7 +178,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_energyinfo")
-        iconName: "org.raye.settings-power"
+        iconName: "org.slate.settings-power"
         iconFallback: "battery"
         title: i18nc("@title", "Battery")
         description: i18nc("@info", "Charge, health and use of the battery")
@@ -195,7 +195,7 @@ PageScaffold {
 
     Card {
         visible: page.shown("kcm_firmware_security")
-        iconName: "org.raye.settings-device-security"
+        iconName: "org.slate.settings-device-security"
         iconFallback: "security-high"
         title: i18nc("@title", "Firmware security")
         description: i18nc("@info", "How well the firmware of this PC protects it")

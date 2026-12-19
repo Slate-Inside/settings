@@ -6,7 +6,7 @@
 //
 // Until every page package has landed its rows, the anchors that do not
 // meet are listed and the test passes; ST-27 makes it strict
-// (strictAnchors below, or RAYE_SEARCH_STRICT=1 to try it today).
+// (strictAnchors below, or SLATE_SEARCH_STRICT=1 to try it today).
 #include "layout.h"
 #include "searchindex.h"
 
@@ -27,7 +27,7 @@ constexpr bool strictAnchors = false;
 
 bool strict()
 {
-    return strictAnchors || qEnvironmentVariable("RAYE_SEARCH_STRICT") == QLatin1String("1");
+    return strictAnchors || qEnvironmentVariable("SLATE_SEARCH_STRICT") == QLatin1String("1");
 }
 
 QByteArray readFile(const QString &path)

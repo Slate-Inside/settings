@@ -7,6 +7,6 @@
 //       onTriggered: (id) => ...
 //   }
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 ActionMenu {}

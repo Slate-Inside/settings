@@ -32,7 +32,7 @@ namespace ProxyText
 // [Proxy Settings] of kioslaverc <-> the page
 ProxyConfig fromKio(const QMap<QString, QString> &entries);
 QMap<QString, QString> toKio(const ProxyConfig &config);
-// the lines of ~/.config/environment.d/90-raye-proxy.conf, "" when no
+// the lines of ~/.config/environment.d/90-slate-proxy.conf, "" when no
 // address is set (a script or detection cannot be said there)
 QString environment(const ProxyConfig &config);
 // "" or the field that is wrong: "script", "host", "port", "exceptions"

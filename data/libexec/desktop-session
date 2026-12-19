@@ -1,7 +1,7 @@
 #!/bin/sh
 # Personalization > Desktop environment: makes KDE Plasma, Hyprland or KDE
 # Plasma (standard) the desktop this account signs in to next. Run through pkexec
-# (org.raye.settings.desktop), and only ever for the person who asked:
+# (org.slate.settings.desktop), and only ever for the person who asked:
 # the account comes from PKEXEC_UID, never from the command line.
 #
 #   desktop-session set plasma|hyprland|plasma-standard
@@ -22,12 +22,12 @@
 # never for another session than the caller's on the screen, never left on.
 #
 # What the sign-in screen reads, in the order it trusts them:
-#  - Raye's sign-in screen keeps the desktop each account last used in
-#    ~sddm/.config/raye-signin.conf ([sessions] <login>=<file name>);
+#  - Slate's sign-in screen keeps the desktop each account last used in
+#    ~sddm/.config/slate-signin.conf ([sessions] <login>=<file name>);
 #  - SDDM's own last session, ~sddm/state.conf [Last] Session=<path>, one
 #    for the whole PC: changed only when it is this account's;
 #  - automatic sign-in: the Session= of the file that signs this account
-#    in (zz-raye-autologin.conf, or /etc/sddm.conf as Setup writes it);
+#    in (zz-slate-autologin.conf, or /etc/sddm.conf as Setup writes it);
 #  - AccountsService (other display managers), asked over D-Bus.
 # The desktop must be installed: its session file has to be there.
 set -u
@@ -41,32 +41,32 @@ system=/usr/lib/sddm/sddm.conf.d
 sddm_home=$(getent passwd sddm | cut -d: -f6)
 # the tests point them at folders of their own; never under pkexec
 if [ -z "${PKEXEC_UID:-}" ]; then
-    sessions=${RAYE_SESSION_DIR:-$sessions}
-    xsessions=${RAYE_XSESSION_DIR:-$xsessions}
-    conf=${RAYE_SDDM_CONF_DIR:-$conf}
-    main=${RAYE_SDDM_MAIN:-$main}
-    system=${RAYE_SDDM_SYSTEM_DIR:-$system}
-    sddm_home=${RAYE_SDDM_HOME:-$sddm_home}
+    sessions=${SLATE_SESSION_DIR:-$sessions}
+    xsessions=${SLATE_XSESSION_DIR:-$xsessions}
+    conf=${SLATE_SDDM_CONF_DIR:-$conf}
+    main=${SLATE_SDDM_MAIN:-$main}
+    system=${SLATE_SDDM_SYSTEM_DIR:-$system}
+    sddm_home=${SLATE_SDDM_HOME:-$sddm_home}
 fi
-autologin=$conf/zz-raye-autologin.conf
-switchfile=$conf/zz-raye-switch.conf
+autologin=$conf/zz-slate-autologin.conf
+switchfile=$conf/zz-slate-switch.conf
 loginctl=loginctl
 systemd_run=systemd-run
-self=/usr/libexec/raye-settings/desktop-session
+self=/usr/libexec/slate-settings/desktop-session
 if [ -z "${PKEXEC_UID:-}" ]; then
-    loginctl=${RAYE_LOGINCTL:-$loginctl}
-    systemd_run=${RAYE_SYSTEMD_RUN:-$systemd_run}
-    self=${RAYE_SELF:-$self}
+    loginctl=${SLATE_LOGINCTL:-$loginctl}
+    systemd_run=${SLATE_SYSTEMD_RUN:-$systemd_run}
+    self=${SLATE_SELF:-$self}
 fi
 # how long a switch waits for the old session to end and the new one to start
-window=${RAYE_SWITCH_WINDOW:-90}
+window=${SLATE_SWITCH_WINDOW:-90}
 [ -n "${PKEXEC_UID:-}" ] && window=90
 # the terminals of the PC (tests: a folder of plain files)
 vt_dir=/dev
 settle=20
 if [ -z "${PKEXEC_UID:-}" ]; then
-    vt_dir=${RAYE_VT_DIR:-$vt_dir}
-    settle=${RAYE_SWITCH_SETTLE:-$settle}
+    vt_dir=${SLATE_VT_DIR:-$vt_dir}
+    settle=${SLATE_SWITCH_SETTLE:-$settle}
 fi
 
 die() { echo "desktop-session: $2" >&2; exit "$1"; }
@@ -74,8 +74,8 @@ die() { echo "desktop-session: $2" >&2; exit "$1"; }
 file_of() { # desktop key -> session file name
     case $1 in
     plasma) echo plasma.desktop ;;
-    hyprland) echo raye-hyprland.desktop ;;
-    plasma-standard) echo raye-plasma-standard.desktop ;;
+    hyprland) echo slate-hyprland.desktop ;;
+    plasma-standard) echo slate-plasma-standard.desktop ;;
     plasma-x11) echo plasmax11.desktop ;;
     *) return 1 ;;
     esac
@@ -86,8 +86,8 @@ dir_of() { # desktop key -> folder of its session file
 key_of() { # session file name or path -> desktop key, "" for any other
     case ${1##*/} in
     plasma.desktop) echo plasma ;;
-    raye-hyprland.desktop) echo hyprland ;;
-    raye-plasma-standard.desktop) echo plasma-standard ;;
+    slate-hyprland.desktop) echo hyprland ;;
+    slate-plasma-standard.desktop) echo plasma-standard ;;
     plasmax11.desktop) echo plasma-x11 ;;
     esac
 }
@@ -110,7 +110,7 @@ ini_get() {
 ini_set() { # file group key value mode [owner]
     f=$1
     [ -L "$f" ] && die 1 "$f is a link, not touched"
-    tmp=$(mktemp "${f%/*}/.raye-desktop.XXXXXX") || die 1 "cannot write next to $f"
+    tmp=$(mktemp "${f%/*}/.slate-desktop.XXXXXX") || die 1 "cannot write next to $f"
     {
         [ -f "$f" ] && cat "$f"
         :
@@ -229,7 +229,7 @@ remove_switch() { # only a switch file of this login
 # the desktop the next sign-in of this login opens
 next_of() {
     login=$1
-    remembered=$(ini_get "$sddm_home/.config/raye-signin.conf" sessions "$login")
+    remembered=$(ini_get "$sddm_home/.config/slate-signin.conf" sessions "$login")
     key=$(key_of "$remembered")
     if [ -n "$key" ]; then echo "$key"; return; fi
     last_user=$(ini_get "$sddm_home/state.conf" Last User)
@@ -241,7 +241,7 @@ next_of() {
 }
 
 caller() {
-    uid=${PKEXEC_UID:-${RAYE_TEST_UID:-}}
+    uid=${PKEXEC_UID:-${SLATE_TEST_UID:-}}
     case $uid in
     ''|*[!0-9]*) die 2 "run me through pkexec" ;;
     0) die 2 "not for the root account" ;;
@@ -265,7 +265,7 @@ set)
         sddm_owner=$(stat -c %u:%g "$sddm_home") || die 1 "cannot read $sddm_home"
     fi
 
-    # 1. what Raye's sign-in screen remembers for this account (the login
+    # 1. what Slate's sign-in screen remembers for this account (the login
     # is a key there: only the plain ones it writes itself)
     case $login in
     [a-z_]*[!a-z0-9_.-]*) ;;
@@ -276,7 +276,7 @@ set)
             mkdir -m 700 "$dir" || die 1 "cannot make $dir"
             [ -n "$sddm_owner" ] && chown "$sddm_owner" "$dir"
         fi
-        ini_set "$dir/raye-signin.conf" sessions "$login" "$file" 600 "$sddm_owner"
+        ini_set "$dir/slate-signin.conf" sessions "$login" "$file" 600 "$sddm_owner"
         ;;
     esac
 
@@ -322,7 +322,7 @@ switch)
     [ $# -eq 3 ] || die 2 "usage: desktop-session switch plasma|hyprland|plasma-standard SESSION"
     file=$(file_of "$2") || die 2 "no desktop called $2"
     login=$(caller) || exit $?
-    uid=${PKEXEC_UID:-$RAYE_TEST_UID}
+    uid=${PKEXEC_UID:-$SLATE_TEST_UID}
     own_session "$uid" "$3" || die 6 "session $3 is not yours on the screen now"
     # someone else is signed in by themselves: no second automatic sign-in
     other_user=$(effective User)
@@ -331,12 +331,12 @@ switch)
     fi
     # a switch asked before and not used yet gives way to this one (its
     # watcher takes its file away as it stops)
-    unit=raye-desktop-switch-$uid
+    unit=slate-desktop-switch-$uid
     [ -n "${PKEXEC_UID:-}" ] && systemctl stop "$unit.service" >/dev/null 2>&1
     sh "$0" set "$2" || exit $?
     mkdir -p "$conf" || die 1 "cannot make $conf"
     [ -L "$switchfile" ] && die 1 "$switchfile is a link, not touched"
-    tmp=$(mktemp "$conf/.raye-switch.XXXXXX") || die 1 "cannot write in $conf"
+    tmp=$(mktemp "$conf/.slate-switch.XXXXXX") || die 1 "cannot write in $conf"
     {
         printf '# Written by Settings > Personalization > Desktop environment, for one\n'
         printf '# sign-in only: removed as soon as it is used, at the latest after %s s.\n' "$window"
@@ -359,9 +359,9 @@ switch)
     ;;
 cancel)
     login=$(caller) || exit $?
-    uid=${PKEXEC_UID:-$RAYE_TEST_UID}
+    uid=${PKEXEC_UID:-$SLATE_TEST_UID}
     remove_switch "$login"
-    [ -n "${PKEXEC_UID:-}" ] && systemctl stop "raye-desktop-switch-$uid.service" >/dev/null 2>&1
+    [ -n "${PKEXEC_UID:-}" ] && systemctl stop "slate-desktop-switch-$uid.service" >/dev/null 2>&1
     [ ! -f "$switchfile" ] || [ "$(ini_get "$switchfile" Autologin User)" != "$login" ] || die 1 "the switch is still there"
     ;;
 watch)
@@ -373,8 +373,8 @@ watch)
     trap 'remove_switch "$login"; unpaint_vt' EXIT
     trap 'exit 0' TERM INT
     case $(ini_get "$switchfile" Autologin Session) in
-    raye-hyprland*) colour=0e0a17 ;;   # Hyprland's background_color
-    *) colour=100f13 ;;                # Raye's Plasma start screen
+    slate-hyprland*) colour=0e0a17 ;;   # Hyprland's background_color
+    *) colour=100f13 ;;                # Slate's Plasma start screen
     esac
     paint_vt "$old" "$colour"
     # the new session is there: the file goes now, the terminal's colours
@@ -386,7 +386,7 @@ watch)
     }
     # SDDM reads its files again the moment the old session ends: once it
     # is over, the new session gets 15 seconds, then the file goes anyway
-    gone=0; waited=0; after=${RAYE_SWITCH_AFTER:-30}
+    gone=0; waited=0; after=${SLATE_SWITCH_AFTER:-30}
     [ -n "${PKEXEC_UID:-}" ] && after=30
     while [ "$waited" -lt $((window * 2)) ]; do
         if [ $gone = 0 ]; then

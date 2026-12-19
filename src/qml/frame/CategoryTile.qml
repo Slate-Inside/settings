@@ -4,7 +4,7 @@
 // page (Windows programs) shows that page's tile glyph, drawn like the
 // category ones.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 Tile {
     id: tile
@@ -18,7 +18,7 @@ Tile {
     target: entry.target || ""
     title: entry.name || ""
     summary: entry.summary || ""
-    iconName: target.indexOf("/") >= 0 && (entry.icon || "").indexOf("org.raye.settings-") === 0
+    iconName: target.indexOf("/") >= 0 && (entry.icon || "").indexOf("org.slate.settings-") === 0
               ? entry.icon + "-tile" : (entry.icon || "")
     iconFallback: entry.icon || "preferences-system"
 

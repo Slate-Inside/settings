@@ -168,15 +168,15 @@ class TestPower : public QObject
     void resetConfig()
     {
         QFile::remove(home(u"powerdevilrc"_s));
-        QFile::remove(home(u"raye-settingsrc"_s));
+        QFile::remove(home(u"slate-settingsrc"_s));
         KSharedConfig::openConfig(u"powerdevilrc"_s)->reparseConfiguration();
-        KSharedConfig::openConfig(u"raye-settingsrc"_s)->reparseConfiguration();
+        KSharedConfig::openConfig(u"slate-settingsrc"_s)->reparseConfiguration();
     }
 
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         qputenv("XDG_CONFIG_HOME", m_dir.filePath(u"config"_s).toUtf8());
         qputenv("XDG_CONFIG_DIRS", m_dir.filePath(u"xdg"_s).toUtf8());
@@ -354,7 +354,7 @@ private Q_SLOTS:
         QVERIFY(p.energySaverDims());
         p.setEnergySaverAt(30);
         p.setEnergySaverDims(false);
-        KConfig own(home(u"raye-settingsrc"_s), KConfig::SimpleConfig);
+        KConfig own(home(u"slate-settingsrc"_s), KConfig::SimpleConfig);
         QCOMPARE(own.group(u"EnergySaver"_s).readEntry("TurnOnAt", 0), 30);
         QCOMPARE(own.group(u"EnergySaver"_s).readEntry("LowerBrightness", true), false);
         p.setEnergySaverAt(500);
@@ -468,7 +468,7 @@ private Q_SLOTS:
         QVERIFY(PowerSettings::sleepOffReasonOf("not json").isEmpty());
     }
 
-    void sleepTurnedOffByRaye()
+    void sleepTurnedOffBySlate()
     {
         QTemporaryDir root;
         writeGuardState(root.path(), R"({"status": "off", "reason": "model", "event": 1})");
@@ -497,7 +497,7 @@ private Q_SLOTS:
     {
         QTemporaryDir root;
         writeGuardState(root.path(), R"({"status": "off", "reason": "failed"})");
-        const QString state = root.filePath(u"var/lib/raye/sleep-guard/state.json"_s);
+        const QString state = root.filePath(u"var/lib/slate/sleep-guard/state.json"_s);
         PowerSettings p(client(), root.path(), nullptr);
         p.setSleepRestoreCommand({});
 
@@ -531,8 +531,8 @@ private Q_SLOTS:
 private:
     static void writeGuardState(const QString &root, const QByteArray &json)
     {
-        QDir().mkpath(root + u"/var/lib/raye/sleep-guard"_s);
-        QFile f(root + u"/var/lib/raye/sleep-guard/state.json"_s);
+        QDir().mkpath(root + u"/var/lib/slate/sleep-guard"_s);
+        QFile f(root + u"/var/lib/slate/sleep-guard/state.json"_s);
         QVERIFY(f.open(QIODevice::WriteOnly));
         f.write(json);
     }

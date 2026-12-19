@@ -27,7 +27,7 @@ QString readLook(const KSharedConfigPtr &config)
 
 ShellLook::ShellLook(QObject *parent)
     : QObject(parent)
-    , m_config(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
+    , m_config(KSharedConfig::openConfig(QStringLiteral("slateshellrc")))
 {
     m_watcher = KConfigWatcher::create(m_config);
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &g) {

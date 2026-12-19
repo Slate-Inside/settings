@@ -4,7 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: banner
@@ -56,7 +56,7 @@ Item {
             Layout.preferredWidth: banner.pictureSize
             Layout.preferredHeight: banner.pictureSize
             Layout.alignment: Qt.AlignVCenter
-            source: "org.raye.settings-chassis-" + (banner.device && banner.device.ready ? banner.device.chassis : "desktop")
+            source: "org.slate.settings-chassis-" + (banner.device && banner.device.ready ? banner.device.chassis : "desktop")
             fallback: "computer"
             Accessible.ignored: true
         }

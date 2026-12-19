@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// "Raye Update" on the launch screen: what updating is doing now, when
+// "Slate Update" on the launch screen: what updating is doing now, when
 // it last looked, and a "Restart now" button once a restart is all that
-// is left. The whole card opens Raye Update.
+// is left. The whole card opens Slate Update.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 import "../pages/update/updatetext.js" as U
 
 HeroCard {
@@ -34,7 +34,7 @@ HeroCard {
          : count > 0 ? i18ncp("@title", "One update ready", "%1 updates ready", count)
          : state_ === "uptodate" ? i18nc("@title", "You're up to date")
          : state_ === "incomplete" ? i18nc("@title", "We couldn't check everything")
-         : i18nc("@title", "Raye Update")
+         : i18nc("@title", "Slate Update")
     // when part of it could not be read, that matters more than when it looked
     message: notice.text !== "" ? notice.text
            : state_ === "install" && U.installWait(status) === "battery" ? i18nc("@info", "Plug in your PC to install these updates.")
@@ -66,18 +66,18 @@ HeroCard {
                 id: status
                 anchors.fill: parent
                 visible: !card.busy || card.restart
-                source: card.restart ? "org.raye.settings-status-restart"
-                      : card.state_ === "error" || card.state_ === "incomplete" ? "org.raye.settings-status-warning"
-                      : card.state_ === "paused" ? "org.raye.settings-status-info"
-                      : card.state_ === "never" ? "org.raye.settings-raye-update"
-                      : "org.raye.settings-status-ok"
+                source: card.restart ? "org.slate.settings-status-restart"
+                      : card.state_ === "error" || card.state_ === "incomplete" ? "org.slate.settings-status-warning"
+                      : card.state_ === "paused" ? "org.slate.settings-status-info"
+                      : card.state_ === "never" ? "org.slate.settings-slate-update"
+                      : "org.slate.settings-status-ok"
                 fallback: "update-none"
             }
 
             Kirigami.Icon {
                 anchors.fill: parent
                 visible: card.busy && !card.restart
-                source: "org.raye.settings-status-updating"
+                source: "org.slate.settings-status-updating"
                 fallback: "update-none"
                 RotationAnimator on rotation {
                     running: card.busy && !card.restart && !Theme.animationsOff

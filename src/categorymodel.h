@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The categories of Raye Settings for QML: the tiles of the launch
+// The categories of Slate Settings for QML: the tiles of the launch
 // screen, the items of the navigation pane, and the pages inside each
 // category.
 #pragma once

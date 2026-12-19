@@ -39,8 +39,8 @@ public:
     // NVIDIA's own settings app (Router.has("nvidia-panel") says it is there)
     Q_INVOKABLE void openNvidiaPanel();
 
-    // The marker in a copy Raye made only for this choice.
-    static constexpr const char *marker = "X-Raye-GpuChoice";
+    // The marker in a copy Slate made only for this choice.
+    static constexpr const char *marker = "X-Slate-GpuChoice";
 
 Q_SIGNALS:
     void countChanged();

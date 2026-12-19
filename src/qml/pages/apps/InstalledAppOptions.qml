@@ -6,7 +6,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -99,17 +99,17 @@ PageScaffold {
         value: page.sourceText
         copyable: false
     }
-    // Windows programs: settings Raye checked for this one, or the ones for all
+    // Windows programs: settings Slate checked for this one, or the ones for all
     InfoCard {
         Layout.fillWidth: true
         visible: page.app.source === "windows"
         readonly property bool optimized: page.app.profile === "optimized"
         title: i18nc("@label settings a Windows program runs with", "Profile")
-        value: optimized ? i18nc("@info Windows program profile", "Optimized for Raye")
+        value: optimized ? i18nc("@info Windows program profile", "Optimized for Slate")
                          : i18nc("@info Windows program profile", "Default")
         description: optimized
-            ? i18nc("@info", "Raye has settings made and checked for this program, so it should run with fewer problems.")
-            : i18nc("@info", "The settings Raye uses for every Windows program. Most run well with them, but some may have bugs.")
+            ? i18nc("@info", "Slate has settings made and checked for this program, so it should run with fewer problems.")
+            : i18nc("@info", "The settings Slate uses for every Windows program. Most run well with them, but some may have bugs.")
         copyable: false
     }
 
@@ -120,7 +120,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         visible: page.storeApp
-        iconName: "org.raye.settings-permissions"
+        iconName: "org.slate.settings-permissions"
         iconFallback: "security-medium"
         title: i18nc("@label", "Files, devices and network this app can use")
         description: i18nc("@info", "Store apps only reach what they are allowed to")
@@ -136,7 +136,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         visible: page.storeApp
-        iconName: "org.raye.settings-terminate"
+        iconName: "org.slate.settings-terminate"
         iconFallback: "process-stop"
         title: i18nc("@label", "Immediately stop this app and the processes that go with it")
         description: page.terminated ? i18nc("@info", "Stopped") : ""
@@ -151,7 +151,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         visible: page.storeApp
-        iconName: "org.raye.settings-reset"
+        iconName: "org.slate.settings-reset"
         iconFallback: "edit-reset"
         title: i18nc("@label", "If this app isn't working right, reset it. What it saved on this PC will be deleted.")
         description: page.resetDone ? i18nc("@info", "Reset done") : ""
@@ -163,9 +163,9 @@ PageScaffold {
     Card {
         id: uninstallCard
         Layout.fillWidth: true
-        iconName: "org.raye.settings-uninstall"
+        iconName: "org.slate.settings-uninstall"
         iconFallback: "edit-delete"
-        title: page.app.removable === false ? i18nc("@info", "This app is part of Raye and can't be uninstalled")
+        title: page.app.removable === false ? i18nc("@info", "This app is part of Slate and can't be uninstalled")
                                             : i18nc("@label", "Uninstall this app and its settings. Your documents stay.")
         RowLayout {
             spacing: Theme.s3

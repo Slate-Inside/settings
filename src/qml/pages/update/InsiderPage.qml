@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update › Raye Insider: which updates this PC gets. Stable is the
-// default; Public Beta is open to everyone; Beta and Dev are for Raye
-// accounts the Raye Team accepted (raye-update docs/insider.md). Leaving is
+// Slate Update › Slate Insider: which updates this PC gets. Stable is the
+// default; Public Beta is open to everyone; Beta and Dev are for Slate
+// accounts the Slate Team accepted (slate-update docs/insider.md). Leaving is
 // going back to Stable: nothing is downgraded.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "updatetext.js" as U
 
 PageScaffold {
     id: page
 
-    crumbs: [{ text: i18nc("@title settings page", "Raye Update"), target: "update" },
-             { text: i18nc("@title settings page", "Raye Insider") }]
+    crumbs: [{ text: i18nc("@title settings page", "Slate Update"), target: "update" },
+             { text: i18nc("@title settings page", "Slate Insider") }]
 
     readonly property var status: typeof updates !== "undefined" ? updates : null
     readonly property string channel: status ? status.channel : "stable"
@@ -24,7 +24,7 @@ PageScaffold {
     property string failure: ""
     property bool leaving: false
 
-    readonly property string website: "https://www.rayelinux.com/insider"
+    readonly property string website: "https://www.slateos.invalid/insider"
 
     function choose(name) {
         if (!page.status || name === page.channel)
@@ -36,18 +36,18 @@ PageScaffold {
 
     function lockText(name) {
         const lock = U.insiderLock(name, page.signedIn, page.badges)
-        return lock === "sign-in" ? i18nc("@info", "Sign in to your Raye account in Accounts, then apply on the website.")
-             : lock === "apply" ? i18nc("@info", "Apply on the website with your Raye account. You can pick it here once you're accepted.")
+        return lock === "sign-in" ? i18nc("@info", "Sign in to your Slate account in Accounts, then apply on the website.")
+             : lock === "apply" ? i18nc("@info", "Apply on the website with your Slate account. You can pick it here once you're accepted.")
              : ""
     }
 
     Loader {
         id: accountLoader
-        active: Router.isAvailable("accounts/raye-account")
-        source: Qt.resolvedUrl("../accounts/RayeAccountHandle.qml")
+        active: Router.isAvailable("accounts/slate-account")
+        source: Qt.resolvedUrl("../accounts/SlateAccountHandle.qml")
     }
 
-    // A badge the Raye Team just gave unlocks Beta or Dev without a sync:
+    // A badge the Slate Team just gave unlocks Beta or Dev without a sync:
     // ask the account when the page opens, then every 30 seconds while it
     // stays open (the service sends at most one request every 10 seconds).
     Timer {
@@ -65,7 +65,7 @@ PageScaffold {
         wrapMode: Text.WordWrap
         font: Theme.body
         color: Theme.textSecondary
-        text: i18nc("@info", "Get new Raye features before everyone else and help us make them better. You can go back to Stable at any time.")
+        text: i18nc("@info", "Get new Slate features before everyone else and help us make them better. You can go back to Stable at any time.")
     }
 
     InfoBar {
@@ -75,7 +75,7 @@ PageScaffold {
         severity: "error"
         title: i18nc("@info", "The channel wasn't changed")
         message: page.failure === "cancelled" ? i18nc("@info", "The password wasn't entered. Try again.")
-                                              : i18nc("@info", "Raye Update couldn't change the channel. Try again later.")
+                                              : i18nc("@info", "Slate Update couldn't change the channel. Try again later.")
         onClosed: page.failure = ""
     }
 
@@ -123,7 +123,7 @@ PageScaffold {
         Layout.fillWidth: true
         searchId: "insider-dev"
         title: i18nc("@title update channel", "Dev")
-        description: page.lockText("dev") || i18nc("@info", "Every change as soon as it's made, for people who build Raye. Things can break.")
+        description: page.lockText("dev") || i18nc("@info", "Every change as soon as it's made, for people who build Slate. Things can break.")
         enabled: page.status !== null && !page.status.channelBusy
                  && U.insiderAllowed("dev", page.signedIn, page.badges)
         checked: page.channel === "dev"
@@ -137,7 +137,7 @@ PageScaffold {
         wrapMode: Text.WordWrap
         font: Theme.body
         color: Theme.textSecondary
-        text: i18nc("@info", "This PC gets updates from a channel that isn't one of Raye's. Pick a channel above to go back to Raye's updates.")
+        text: i18nc("@info", "This PC gets updates from a channel that isn't one of Slate's. Pick a channel above to go back to Slate's updates.")
     }
 
     SectionHeader { text: i18nc("@title:group", "Related") }
@@ -145,8 +145,8 @@ PageScaffold {
     NavCard {
         iconName: "internet-web-browser"
         iconFallback: "applications-internet"
-        title: i18nc("@title", "Join Raye Insider")
-        description: i18nc("@info", "Sign up for Public Beta, or apply for Beta and Dev with your Raye account")
+        title: i18nc("@title", "Join Slate Insider")
+        description: i18nc("@info", "Sign up for Public Beta, or apply for Beta and Dev with your Slate account")
         onClicked: Qt.openUrlExternally(page.website)
     }
 

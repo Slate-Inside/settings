@@ -23,8 +23,8 @@ const CheckWords checkWords[] = {
      kli18n("The sound service is running."), kli18n("The sound service is not running."),
      kli18n("The sound service was restarted.")},
     {"audio-output", kli18n("Speakers or headphones"), kli18n("Looking for speakers or headphones…"),
-     kli18n("Raye found a device to play sound on."), kli18n("Raye did not find speakers or headphones."),
-     kli18n("Raye found a device to play sound on.")},
+     kli18n("Slate found a device to play sound on."), kli18n("Slate did not find speakers or headphones."),
+     kli18n("Slate found a device to play sound on.")},
     {"audio-volume", kli18n("Volume"), kli18n("Checking the volume…"), kli18n("The sound is on."),
      kli18n("The sound is muted or turned all the way down."), kli18n("The sound was turned back on.")},
     {"network-service", kli18n("Network service"), kli18n("Checking the network service…"),
@@ -41,8 +41,8 @@ const CheckWords checkWords[] = {
      kli18n("The Bluetooth service is running."), kli18n("The Bluetooth service is not running."),
      kli18n("The Bluetooth service was restarted.")},
     {"bluetooth-adapter", kli18n("Bluetooth adapter"), kli18n("Looking for a Bluetooth adapter…"),
-     kli18n("Raye found a Bluetooth adapter."), kli18n("Raye did not find a Bluetooth adapter."),
-     kli18n("Raye found a Bluetooth adapter.")},
+     kli18n("Slate found a Bluetooth adapter."), kli18n("Slate did not find a Bluetooth adapter."),
+     kli18n("Slate found a Bluetooth adapter.")},
     {"bluetooth-blocked", kli18n("Bluetooth switch"), kli18n("Checking whether Bluetooth is switched off…"),
      kli18n("Bluetooth is not switched off."), kli18n("Bluetooth is switched off."),
      kli18n("Bluetooth was switched back on.")},
@@ -58,12 +58,12 @@ const CheckWords checkWords[] = {
     {"display-screens", kli18n("Screens"), kli18n("Checking your screens…"),
      kli18n("Every screen that is plugged in is on."), kli18n("A screen is plugged in but shows nothing."),
      kli18n("The screen layout was reset.")},
-    {"update-service", kli18n("Update schedule"), kli18n("Checking that Raye Update runs on its own…"),
-     kli18n("Raye Update checks for updates on its own."),
-     kli18n("Raye Update does not check for updates on its own."),
-     kli18n("Raye Update checks for updates on its own again.")},
+    {"update-service", kli18n("Update schedule"), kli18n("Checking that Slate Update runs on its own…"),
+     kli18n("Slate Update checks for updates on its own."),
+     kli18n("Slate Update does not check for updates on its own."),
+     kli18n("Slate Update checks for updates on its own again.")},
     {"update-state", kli18n("Last update"), kli18n("Checking the last update…"), kli18n("The last update went well."),
-     kli18n("The last update did not finish."), kli18n("Raye Update is looking for updates again.")},
+     kli18n("The last update did not finish."), kli18n("Slate Update is looking for updates again.")},
     {"update-packages", kli18n("Installed software"), kli18n("Checking for an install that stopped half way…"),
      kli18n("No install was left half done."), kli18n("An install stopped half way."),
      kli18n("The install that stopped was finished.")},
@@ -90,10 +90,10 @@ const RemedyWords remedyWords[] = {
     {"restart-bluetooth", kli18n("Restart the Bluetooth service")},
     {"restart-printing", kli18n("Restart the printing service")},
     {"resume-printers", kli18n("Start the paused printers again")},
-    {"repair-updates", kli18n("Repair Raye Update")},
+    {"repair-updates", kli18n("Repair Slate Update")},
 };
 
-// Problems Raye cannot fix itself: what to do instead.
+// Problems Slate cannot fix itself: what to do instead.
 const RemedyWords adviceWords[] = {
     {"plug-in-audio", kli18n("No speakers or headphones were found. Plug them in or turn them on, then try again.")},
     {"sign-in", kli18n("This network asks you to sign in. Open your browser to see its sign-in page.")},
@@ -136,7 +136,7 @@ bool validId(const QString &id)
 
 Troubleshooter::Troubleshooter(QObject *parent)
     : QObject(parent)
-    , m_helper(QStringLiteral(RAYE_LIBEXECDIR "/troubleshoot"))
+    , m_helper(QStringLiteral(SLATE_LIBEXECDIR "/troubleshoot"))
 {
     m_timeout.setSingleShot(true);
     connect(&m_timeout, &QTimer::timeout, this, [this] {
@@ -180,7 +180,7 @@ QString Troubleshooter::title() const
     if (m_name == QLatin1String("printer"))
         return i18nc("@title troubleshooter", "Printer");
     if (m_name == QLatin1String("update"))
-        return i18nc("@title troubleshooter", "Raye Update");
+        return i18nc("@title troubleshooter", "Slate Update");
     if (m_name == QLatin1String("bluetooth"))
         return i18nc("@title troubleshooter", "Bluetooth");
     if (m_name == QLatin1String("display"))
@@ -264,7 +264,7 @@ QString Troubleshooter::checkDetail(const QString &id, const QString &status)
     if (status == QLatin1String("notFixed"))
         return i18nc("@info the problem, then this", "%1 Restarting your PC may help.", w->problem.toString());
     if (status == QLatin1String("unknown"))
-        return i18n("Raye could not check this.");
+        return i18n("Slate could not check this.");
     return QString();
 }
 
@@ -294,7 +294,7 @@ QVariantList Troubleshooter::steps() const
             else if (s.denied)
                 detail = i18nc("@info the problem, then this", "%1 Fixing this needs root access.", problem);
             else if (s.remedyFailed)
-                detail = i18nc("@info the problem, then this", "%1 Raye could not fix it. Restarting your PC may help.", problem);
+                detail = i18nc("@info the problem, then this", "%1 Slate could not fix it. Restarting your PC may help.", problem);
             else
                 detail = checkDetail(s.id, s.status);
         } else {
@@ -411,7 +411,7 @@ void Troubleshooter::startAdminFixes()
         return;
     }
     // one password for all of them; pkexec runs the helper by its full
-    // path, the one org.raye.settings.troubleshoot names
+    // path, the one org.slate.settings.troubleshoot names
     start(Phase::AdminFix, m_pkexec, QStringList{m_helper, QStringLiteral("fix")} + admin);
 }
 
@@ -645,19 +645,19 @@ void Troubleshooter::finish()
         m_resultStatus = QStringLiteral("ok");
         m_resultTitle = i18n("No problems found");
         m_resultText = unchecked
-            ? i18n("Raye could not check everything. If something still doesn't work, restart your PC and try again.")
-            : i18n("Everything Raye checked works. If something still doesn't, restart your PC and try again.");
+            ? i18n("Slate could not check everything. If something still doesn't work, restart your PC and try again.")
+            : i18n("Everything Slate checked works. If something still doesn't, restart your PC and try again.");
     } else if (fixed == problems) {
         m_resultStatus = QStringLiteral("fixed");
         m_resultTitle = i18np("Problem fixed", "Problems fixed", problems);
-        m_resultText = i18np("Raye found a problem and fixed it.", "Raye found %1 problems and fixed them.", problems);
+        m_resultText = i18np("Slate found a problem and fixed it.", "Slate found %1 problems and fixed them.", problems);
     } else if (fixed > 0) {
         m_resultStatus = QStringLiteral("partly");
         m_resultTitle = i18n("Some problems were fixed");
-        m_resultText = i18n("Raye fixed %1 of %2 problems. The list says what to try for the others.", fixed, problems);
+        m_resultText = i18n("Slate fixed %1 of %2 problems. The list says what to try for the others.", fixed, problems);
     } else {
         m_resultStatus = QStringLiteral("notFixed");
-        m_resultTitle = i18np("Raye couldn't fix the problem", "Raye couldn't fix the problems", problems);
+        m_resultTitle = i18np("Slate couldn't fix the problem", "Slate couldn't fix the problems", problems);
         m_resultText = i18n("The list says what to try next.");
     }
     if (m_adminDenied)

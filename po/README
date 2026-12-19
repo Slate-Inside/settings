@@ -1,8 +1,8 @@
-Translations of Raye Settings.
+Translations of Slate Settings.
 
-One folder per language, holding raye-settings.po:
+One folder per language, holding slate-settings.po:
 
-    po/fr/raye-settings.po
+    po/fr/slate-settings.po
 
 The build installs every catalogue it finds here; nothing in
 CMakeLists.txt has to change when a language is added.

@@ -41,8 +41,8 @@ private Q_SLOTS:
     void init()
     {
         QFile::remove(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
-                      + QStringLiteral("/raye-settingsrc"));
-        KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"))->reparseConfiguration();
+                      + QStringLiteral("/slate-settingsrc"));
+        KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"))->reparseConfiguration();
     }
 
     void fullHdOpensAtTheSizeThePageNeedsCentred()
@@ -80,7 +80,7 @@ private Q_SLOTS:
     {
         QWindow saved;
         saved.resize(400, 300);
-        KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("raye-settingsrc"))->group(QStringLiteral("Window"));
+        KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("slate-settingsrc"))->group(QStringLiteral("Window"));
         KWindowConfig::saveWindowSize(&saved, group);
         group.sync();
 
@@ -121,7 +121,7 @@ private Q_SLOTS:
         engine.rootContext()->setContextProperty(QStringLiteral("categories"), &categories);
         QQuickView view(&engine, nullptr);
         view.setResizeMode(QQuickView::SizeRootObjectToView);
-        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/frame/HomeView.qml")));
+        view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/frame/HomeView.qml")));
         QCOMPARE(view.status(), QQuickView::Ready);
         const WindowFit fit = WindowSizing::fit(WindowSizing::preferred, minimum, fullHd);
         view.resize(fit.geometry.size());

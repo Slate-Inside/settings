@@ -3,6 +3,6 @@
 // window of today still names this file; it goes once the new frame
 // opens pages through the router.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 DeviceSecurityPage {}

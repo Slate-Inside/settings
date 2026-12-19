@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Devices > AutoPlay, as the page itself: the three choices a person can
 // make about a plugged-in USB drive or memory card must be ON THE PAGE,
-// and choosing one must land in rayeshellrc the way the taskbar's devices
+// and choosing one must land in slateshellrc the way the taskbar's devices
 // applet reads it.
 //
 // WHY THIS FILE EXISTS, next to test_autoplay.cpp. That one drives
@@ -15,9 +15,9 @@
 // (measured 2026-11-06: 86 qml pages in data/layout.json, 29 with such a
 // check, 57 without, 29 of those advertised in data/search).
 //
-// WHAT THE OTHER SIDE READS. theme/shell/plasmoids/org.raye.devices
+// WHAT THE OTHER SIDE READS. theme/shell/plasmoids/org.slate.devices
 // reads the keys this page writes, in devicesapplet.cpp added():
-//   138  rayeshellrc [AutoPlay]
+//   138  slateshellrc [AutoPlay]
 //   139  Enabled, default true -- false and nothing happens at all
 //   141  RemovableDrive, read with an empty default
 //   142  autoPlay(kind == MemoryCard ? MemoryCard, else RemovableDrive)
@@ -122,7 +122,7 @@ class TestAutoPlayPage : public QObject
 
     KConfigGroup group() const
     {
-        KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
+        KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("slateshellrc"));
         config->reparseConfiguration();
         return config->group(QStringLiteral("AutoPlay"));
     }
@@ -132,7 +132,7 @@ class TestAutoPlayPage : public QObject
     {
         view->setResizeMode(QQuickView::SizeRootObjectToView);
         view->resize(1120, 760);
-        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + QLatin1String(pageFile)));
+        view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + QLatin1String(pageFile)));
         if (view->status() != QQuickView::Ready)
             return false;
         view->show();
@@ -145,7 +145,7 @@ class TestAutoPlayPage : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         m_home = m_dir.filePath(QStringLiteral("config"));
         qputenv("XDG_CONFIG_HOME", m_home.toUtf8());
@@ -159,7 +159,7 @@ private Q_SLOTS:
     {
         QDir(m_home).removeRecursively();
         QDir().mkpath(m_home);
-        KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->reparseConfiguration();
+        KSharedConfig::openConfig(QStringLiteral("slateshellrc"))->reparseConfiguration();
     }
 
     // the page is in the layout under the id the search rows use
@@ -261,7 +261,7 @@ private Q_SLOTS:
     }
 
     // Choosing on the page, the way a person does: the combo says it was
-    // activated, and the value has to be in rayeshellrc afterwards.
+    // activated, and the value has to be in slateshellrc afterwards.
     void eachChoiceWritesItsValue_data()
     {
         QTest::addColumn<QString>("anchor");
@@ -343,7 +343,7 @@ private Q_SLOTS:
     {
         QFETCH(QString, stored);
         if (!stored.isNull()) {
-            KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
+            KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("slateshellrc"));
             KConfigGroup autoPlay = config->group(QStringLiteral("AutoPlay"));
             autoPlay.writeEntry("RemovableDrive", stored);
             autoPlay.writeEntry("MemoryCard", stored);
@@ -371,7 +371,7 @@ private Q_SLOTS:
     // page, so the two cannot drift apart.
     void aCardWithNoChoiceFollowsTheDrive()
     {
-        KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
+        KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("slateshellrc"));
         KConfigGroup autoPlay = config->group(QStringLiteral("AutoPlay"));
         autoPlay.writeEntry("RemovableDrive", QStringLiteral("nothing"));
         config->sync();

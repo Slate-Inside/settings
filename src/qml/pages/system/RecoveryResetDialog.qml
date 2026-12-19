@@ -4,7 +4,7 @@
 // with signing out.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 Item {
     id: root
@@ -24,7 +24,7 @@ Item {
         id: reset
         objectName: "resetSettings"
         title: i18nc("@title:window", "Reset your settings?")
-        text: i18nc("@info", "The desktop, the taskbar and the settings of your apps go back to how they were when Raye was installed. Your files and apps stay. You'll be signed out, so save your work first.")
+        text: i18nc("@info", "The desktop, the taskbar and the settings of your apps go back to how they were when Slate was installed. Your files and apps stay. You'll be signed out, so save your work first.")
         primaryText: i18nc("@action:button", "Reset and sign out")
         onAccepted: root.recovery.resetSettings(keepWallpaper.checked)
 

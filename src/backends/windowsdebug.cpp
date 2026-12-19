@@ -28,9 +28,9 @@ QString readAll(const QString &path)
 } // namespace
 
 WindowsDebug::WindowsDebug(QObject *parent)
-    : WindowsDebug(QStringLiteral("/etc/raye/windows.conf"),
+    : WindowsDebug(QStringLiteral("/etc/slate/windows.conf"),
                    QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
-                       + QStringLiteral("/raye/windows.conf"),
+                       + QStringLiteral("/slate/windows.conf"),
                    parent)
 {
 }

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Device Portal: the root actions a browser can ask for. Run through
-# pkexec (org.raye.settings.portal-power), with the sudo password the
+# pkexec (org.slate.settings.portal-power), with the sudo password the
 # person typed in the portal; the portal itself never runs as root.
 #
 #   portal-power reboot|poweroff [--delay]   --delay: in 3 seconds, so
@@ -17,7 +17,7 @@ reboot|poweroff)
     "") exec systemctl "$action" ;;
     --delay)
         [ $# -eq 2 ] || usage
-        exec systemd-run --quiet --collect --unit="raye-portal-$action" --on-active=3 \
+        exec systemd-run --quiet --collect --unit="slate-portal-$action" --on-active=3 \
             --timer-property=AccuracySec=1s systemctl "$action"
         ;;
     *) usage ;;

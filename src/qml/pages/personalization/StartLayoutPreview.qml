@@ -2,7 +2,7 @@
 // Personalization > Start: a small drawing of the menu for each layout,
 // pins on top and recommended items under them.
 import QtQuick
-import org.raye.settings
+import org.slate.settings
 
 Rectangle {
     id: preview

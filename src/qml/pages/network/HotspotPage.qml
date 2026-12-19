@@ -3,7 +3,7 @@
 // Wi-Fi, with the network name, password and band to give out.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 import "networktext.js" as Net
 
 PageScaffold {
@@ -50,7 +50,7 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "hotspot"
-        iconName: "org.raye.settings-hotspot"
+        iconName: "org.slate.settings-hotspot"
         iconFallback: "network-wireless-hotspot"
         title: i18nc("@title settings page", "Mobile hotspot")
         description: share.active ? i18np("1 device connected", "%1 devices connected", share.clients)
@@ -67,7 +67,7 @@ PageScaffold {
     Card {
         Layout.fillWidth: true
         searchId: "share-from"
-        iconName: "org.raye.settings-ethernet"
+        iconName: "org.slate.settings-ethernet"
         iconFallback: "network-wired"
         title: i18nc("@label", "Share my internet connection from")
         Text {
@@ -81,7 +81,7 @@ PageScaffold {
 
     Card {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-wifi"
+        iconName: "org.slate.settings-wifi"
         iconFallback: "network-wireless"
         title: i18nc("@label", "Share over")
         Text {
@@ -106,7 +106,7 @@ PageScaffold {
     ButtonCard {
         Layout.fillWidth: true
         searchId: "hotspot-edit"
-        iconName: "org.raye.settings-hotspot"
+        iconName: "org.slate.settings-hotspot"
         iconFallback: "document-edit"
         title: i18nc("@label", "Network name, password and band")
         description: i18nc("@info", "Devices that join need this name and password")

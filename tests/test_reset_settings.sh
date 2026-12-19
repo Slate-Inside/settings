@@ -17,10 +17,10 @@ check() { # description, command...
 export HOME="$work/home"
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
-export RAYE_RESET_AS_ROOT=yes
+export SLATE_RESET_AS_ROOT=yes
 cfg=$XDG_CONFIG_HOME
-state=$XDG_DATA_HOME/raye-settings
-run() { RAYE_RESET_NOW=$now sh "$helper" "$@"; }
+state=$XDG_DATA_HOME/slate-settings
+run() { SLATE_RESET_NOW=$now sh "$helper" "$@"; }
 
 make_home() {
     rm -rf "$HOME"
@@ -42,10 +42,10 @@ Timeout=7
 WallpaperPlugin=org.kde.image
 
 [Greeter][Wallpaper][org.kde.image][General]
-Image=file:///usr/share/wallpapers/Raye/lock.png
+Image=file:///usr/share/wallpapers/Slate/lock.png
 EOF
     for f in kwinrc kwinrulesrc plasmashellrc plasmarc kdeglobals kglobalshortcutsrc \
-        dolphinrc konsolerc rayeshellrc plasma-localerc kxkbrc ktimezonedrc kwalletrc \
+        dolphinrc konsolerc slateshellrc plasma-localerc kxkbrc ktimezonedrc kwalletrc \
         mimeapps.list katerc; do
         echo "[General]" > "$cfg/$f"
         echo "mine=$f" >> "$cfg/$f"
@@ -69,18 +69,18 @@ check "status: nothing planned" [ "$out" = "pending none" ]
 # schedule: nothing moves yet, the sign-in script and the plan are written
 run schedule
 check "schedule: plan written" [ "$(cat "$state/reset-pending")" = reset ]
-check "schedule: sign-in script written" [ -f "$cfg/plasma-workspace/env/raye-reset-settings.sh" ]
+check "schedule: sign-in script written" [ -f "$cfg/plasma-workspace/env/slate-reset-settings.sh" ]
 check "schedule: nothing moved yet" [ -f "$cfg/kwinrc" ]
-check "schedule: status says so" sh -c "RAYE_RESET_NOW=$now sh '$helper' status | grep -qx 'pending reset'"
-grep -q "apply-pending" "$cfg/plasma-workspace/env/raye-reset-settings.sh"
+check "schedule: status says so" sh -c "SLATE_RESET_NOW=$now sh '$helper' status | grep -qx 'pending reset'"
+grep -q "apply-pending" "$cfg/plasma-workspace/env/slate-reset-settings.sh"
 check "schedule: script calls the helper" [ $? -eq 0 ]
 # the script is sourced by sh at sign-in: it must parse
-check "schedule: script is valid sh" sh -n "$cfg/plasma-workspace/env/raye-reset-settings.sh"
+check "schedule: script is valid sh" sh -n "$cfg/plasma-workspace/env/slate-reset-settings.sh"
 
 # cancel
 run cancel
 check "cancel: plan gone" [ ! -e "$state/reset-pending" ]
-check "cancel: script gone" [ ! -e "$cfg/plasma-workspace/env/raye-reset-settings.sh" ]
+check "cancel: script gone" [ ! -e "$cfg/plasma-workspace/env/slate-reset-settings.sh" ]
 
 # a plan for undo without any reset is refused
 run schedule-undo 2>/dev/null
@@ -93,10 +93,10 @@ check "schedule: unknown option refused" [ $? -eq 2 ]
 
 # the reset itself, as the sign-in script runs it
 run schedule
-(RAYE_RESET_NOW=$now; export RAYE_RESET_NOW; . "$cfg/plasma-workspace/env/raye-reset-settings.sh")
+(SLATE_RESET_NOW=$now; export SLATE_RESET_NOW; . "$cfg/plasma-workspace/env/slate-reset-settings.sh")
 saved=$state/reset-20261031-142200/config
 for f in kwinrc kwinrulesrc plasmashellrc plasmarc kdeglobals kglobalshortcutsrc dolphinrc \
-    konsolerc rayeshellrc kscreenlockerrc plasma-org.kde.plasma.desktop-appletsrc \
+    konsolerc slateshellrc kscreenlockerrc plasma-org.kde.plasma.desktop-appletsrc \
     gtk-3.0/settings.ini kdedefaults/package; do
     check "reset: $f moved aside" sh -c "[ ! -e '$cfg/$f' ] && [ -e '$saved/$f' ]"
 done
@@ -107,13 +107,13 @@ done
 check "reset: files stay" [ -e "$HOME/Documents/letter.txt" ]
 check "reset: content kept intact" grep -qx "mine=kwinrc" "$saved/kwinrc"
 check "reset: plan done" [ ! -e "$state/reset-pending" ]
-check "reset: sign-in script gone" [ ! -e "$cfg/plasma-workspace/env/raye-reset-settings.sh" ]
-check "reset: no wallpaper kept unless asked" [ ! -e "$cfg/autostart/raye-keep-wallpaper.desktop" ]
+check "reset: sign-in script gone" [ ! -e "$cfg/plasma-workspace/env/slate-reset-settings.sh" ]
+check "reset: no wallpaper kept unless asked" [ ! -e "$cfg/autostart/slate-keep-wallpaper.desktop" ]
 out=$(run status)
 check "reset: undo offered for 30 days" sh -c "echo '$out' | grep -qx 'undo 20261031142200 30'"
 
 # a second sign-in runs nothing
-RAYE_RESET_NOW=$now sh "$helper" apply-pending
+SLATE_RESET_NOW=$now sh "$helper" apply-pending
 check "apply-pending: nothing planned, nothing done" [ -d "$saved" ]
 
 # Plasma writes fresh settings, then the user undoes, 10 days later
@@ -139,8 +139,8 @@ make_home
 run schedule --keep-wallpaper
 check "keep wallpaper: planned" [ "$(cat "$state/reset-pending")" = reset-keep-wallpaper ]
 run apply-pending
-check "keep wallpaper: one-off start entry" [ -f "$cfg/autostart/raye-keep-wallpaper.desktop" ]
-check "keep wallpaper: entry calls the helper" grep -q "restore-wallpaper" "$cfg/autostart/raye-keep-wallpaper.desktop"
+check "keep wallpaper: one-off start entry" [ -f "$cfg/autostart/slate-keep-wallpaper.desktop" ]
+check "keep wallpaper: entry calls the helper" grep -q "restore-wallpaper" "$cfg/autostart/slate-keep-wallpaper.desktop"
 check "keep wallpaper: picture remembered" [ "$(cat "$state/keep-wallpaper")" = "$HOME/Pictures/sea.png" ]
 check "keep wallpaper: lock screen picture stays" grep -q "lock.png" "$cfg/kscreenlockerrc"
 check "keep wallpaper: lock screen timeout reset" sh -c "! grep -q Timeout '$cfg/kscreenlockerrc'"
@@ -153,9 +153,9 @@ cat > "$work/bin/plasma-apply-wallpaperimage" <<EOF
 echo "\$1" > "$work/applied"
 EOF
 chmod +x "$work/bin/plasma-apply-wallpaperimage"
-PATH="$work/bin:$PATH" RAYE_RESET_NOW=$now sh "$helper" restore-wallpaper
+PATH="$work/bin:$PATH" SLATE_RESET_NOW=$now sh "$helper" restore-wallpaper
 check "restore wallpaper: applied" [ "$(cat "$work/applied" 2>/dev/null)" = "$HOME/Pictures/sea.png" ]
-check "restore wallpaper: entry gone" [ ! -e "$cfg/autostart/raye-keep-wallpaper.desktop" ]
+check "restore wallpaper: entry gone" [ ! -e "$cfg/autostart/slate-keep-wallpaper.desktop" ]
 check "restore wallpaper: memory gone" [ ! -e "$state/keep-wallpaper" ]
 
 # after 30 days the saved settings go for good
@@ -166,7 +166,7 @@ check "30 days: saved settings removed" [ ! -e "$state/reset-20261201-080000" ]
 
 # quotes and spaces in the paths do not break the sign-in script
 now=20270201080000
-odd="$work/Raye's helpers"
+odd="$work/Slate's helpers"
 mkdir -p "$odd"
 cp "$helper" "$odd/reset-settings"
 chmod +x "$odd/reset-settings"
@@ -175,15 +175,15 @@ export HOME="$work/it's my home"
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 cfg=$XDG_CONFIG_HOME
-state=$XDG_DATA_HOME/raye-settings
+state=$XDG_DATA_HOME/slate-settings
 make_home
 run schedule
-check "odd paths: script parses" sh -n "$cfg/plasma-workspace/env/raye-reset-settings.sh"
-(RAYE_RESET_NOW=$now; export RAYE_RESET_NOW; . "$cfg/plasma-workspace/env/raye-reset-settings.sh")
+check "odd paths: script parses" sh -n "$cfg/plasma-workspace/env/slate-reset-settings.sh"
+(SLATE_RESET_NOW=$now; export SLATE_RESET_NOW; . "$cfg/plasma-workspace/env/slate-reset-settings.sh")
 check "odd paths: reset done" [ -e "$state/reset-20270201-080000/config/kwinrc" ]
 
 # never as root without saying so
-unset RAYE_RESET_AS_ROOT
+unset SLATE_RESET_AS_ROOT
 if [ "$(id -u)" -eq 0 ]; then
     run status >/dev/null 2>&1
     check "root: refused" [ $? -eq 2 ]

@@ -72,7 +72,7 @@ struct PretendClock {
 
     void start()
     {
-        qputenv("DBUS_SYSTEM_BUS_ADDRESS", "unix:path=/nonexistent/raye-test-bus");
+        qputenv("DBUS_SYSTEM_BUS_ADDRESS", "unix:path=/nonexistent/slate-test-bus");
         if (QStandardPaths::findExecutable(QStringLiteral("dbus-daemon")).isEmpty())
             return;
         bus.start(QStringLiteral("dbus-daemon"),
@@ -93,7 +93,7 @@ struct PretendClock {
                                                QStringLiteral("{\"Timezone\": \"Europe/Paris\", \"NTP\": true}")});
         if (!mock.waitForStarted())
             return;
-        QDBusConnection connection = QDBusConnection::connectToBus(address, QStringLiteral("raye-test-setup"));
+        QDBusConnection connection = QDBusConnection::connectToBus(address, QStringLiteral("slate-test-setup"));
         for (int i = 0; i < 100 && !running; ++i) {
             QTest::qWait(50);
             running = connection.isConnected() && connection.interface()->isServiceRegistered(mockService);
@@ -113,7 +113,7 @@ PretendClock *pretend = nullptr;
 
 QDBusConnection testBus()
 {
-    return QDBusConnection::connectToBus(pretend->address, QStringLiteral("raye-test-setup"));
+    return QDBusConnection::connectToBus(pretend->address, QStringLiteral("slate-test-setup"));
 }
 
 QVariant mockProperty(const QString &name)
@@ -143,7 +143,7 @@ class TestDateTime : public QObject
             QDir(dir).removeRecursively();
             QDir().mkpath(dir);
         }
-        KSharedConfig::openConfig(QStringLiteral("rayeshellrc"))->reparseConfiguration();
+        KSharedConfig::openConfig(QStringLiteral("slateshellrc"))->reparseConfiguration();
     }
 
 private Q_SLOTS:
@@ -295,7 +295,7 @@ private Q_SLOTS:
         QVERIFY(settings.showDate());
         QCOMPARE(settings.clockFormat(), 0);
 
-        writeFile(m_system + QStringLiteral("/rayeshellrc"), "[Clock]\nShowSeconds=false\nShowDate=true\nUse24h=auto\n");
+        writeFile(m_system + QStringLiteral("/slateshellrc"), "[Clock]\nShowSeconds=false\nShowDate=true\nUse24h=auto\n");
         settings.reload();
         QVERIFY(settings.showSecondsAvailable());
         QVERIFY(settings.showDateAvailable());
@@ -306,7 +306,7 @@ private Q_SLOTS:
         settings.setShowDate(false);
         settings.setClockFormat(1);
         QCOMPARE(changed.count(), 3);
-        const QString file = m_home + QStringLiteral("/rayeshellrc");
+        const QString file = m_home + QStringLiteral("/slateshellrc");
         QCOMPARE(entry(file, QStringLiteral("Clock"), QStringLiteral("ShowSeconds")), QStringLiteral("true"));
         QCOMPARE(entry(file, QStringLiteral("Clock"), QStringLiteral("ShowDate")), QStringLiteral("false"));
         QCOMPARE(entry(file, QStringLiteral("Clock"), QStringLiteral("Use24h")), QStringLiteral("true"));
@@ -444,7 +444,7 @@ private Q_SLOTS:
         QFETCH(QString, file);
         QFETCH(QString, page);
         // every clock row present
-        writeFile(m_system + QStringLiteral("/rayeshellrc"), "[Clock]\nShowSeconds=false\nShowDate=true\nUse24h=auto\n");
+        writeFile(m_system + QStringLiteral("/slateshellrc"), "[Clock]\nShowSeconds=false\nShowDate=true\nUse24h=auto\n");
 
         QFile fragment(QStringLiteral(SOURCE_DIR "/data/search/time.json"));
         QVERIFY(fragment.open(QIODevice::ReadOnly));
@@ -467,7 +467,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + file));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + file));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));
@@ -491,7 +491,7 @@ int main(int argc, char *argv[])
     // the pretend timedated must be on the bus before anything in here
     // opens a connection to the system bus
     QGuiApplication app(argc, argv);
-    KLocalizedString::setApplicationDomain("raye-settings");
+    KLocalizedString::setApplicationDomain("slate-settings");
     PretendClock clock;
     pretend = &clock;
     clock.start();

@@ -3,7 +3,7 @@
 // in it, its name and how many faces it has. A click opens its page.
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 T.AbstractButton {
     id: tile

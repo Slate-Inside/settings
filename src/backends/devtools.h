@@ -30,7 +30,7 @@ class DevTools : public QObject
     Q_PROPERTY(int secureBoot READ secureBoot NOTIFY changed)
     // the names (CN) of the keys enrolled with mokutil
     Q_PROPERTY(QStringList mokKeys READ mokKeys NOTIFY changed)
-    Q_PROPERTY(bool rayeKeyEnrolled READ rayeKeyEnrolled NOTIFY changed)
+    Q_PROPERTY(bool slateKeyEnrolled READ slateKeyEnrolled NOTIFY changed)
     // mokutil answered: false on a PC without it, or before it did
     Q_PROPERTY(bool mokRead READ mokRead NOTIFY changed)
     // the kernel loaded a driver it could not check (taint flag E)
@@ -47,7 +47,7 @@ public:
     bool logViewerInstalled() const;
     int secureBoot() const { return m_secureBoot; }
     QStringList mokKeys() const { return m_mokKeys; }
-    bool rayeKeyEnrolled() const;
+    bool slateKeyEnrolled() const;
     bool mokRead() const { return m_mokRead; }
     bool unsignedModules() const { return m_unsigned; }
     QString error() const { return m_error; }
@@ -59,7 +59,7 @@ public:
 
     // "Subject: ..., CN=Name, ..." lines of `mokutil --list-enrolled`
     static QStringList parseMokSubjects(const QString &out);
-    static bool isRayeKey(const QString &name);
+    static bool isSlateKey(const QString &name);
     // /proc/sys/kernel/tainted: bit 13 is a module without a valid signature
     static bool hasUnsignedModules(const QByteArray &tainted);
 

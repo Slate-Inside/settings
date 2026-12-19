@@ -4,7 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtMultimedia
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -49,7 +49,7 @@ PageScaffold {
 
             Card {
                 Layout.fillWidth: true
-                iconName: "org.raye.settings-cameras"
+                iconName: "org.slate.settings-cameras"
                 iconFallback: "camera-web"
                 title: row.modelData.description
                 description: row.modelData.isDefault ? i18nc("@info", "Default camera") : ""
@@ -90,7 +90,7 @@ PageScaffold {
 
     NavCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-privacy-camera"
+        iconName: "org.slate.settings-privacy-camera"
         iconFallback: "camera-web"
         title: i18nc("@title", "Camera privacy")
         description: i18nc("@info", "Which apps may use your camera")

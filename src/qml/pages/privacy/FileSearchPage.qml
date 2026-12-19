@@ -3,7 +3,7 @@
 // search in Start and in Files instant, and the folders it leaves out.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -16,10 +16,10 @@ PageScaffold {
     ToggleCard {
         Layout.fillWidth: true
         searchId: "index-files"
-        iconName: "org.raye.settings-file-search"
+        iconName: "org.slate.settings-file-search"
         iconFallback: "search"
         title: i18nc("@label", "Index my files for search")
-        description: i18nc("@info", "Search in Start and in Files finds your files at once. Raye builds the index when your PC isn't busy, and it stays on this PC.")
+        description: i18nc("@info", "Search in Start and in Files finds your files at once. Slate builds the index when your PC isn't busy, and it stays on this PC.")
         checked: indexing.enabled
         onToggled: {
             indexing.enabled = checked

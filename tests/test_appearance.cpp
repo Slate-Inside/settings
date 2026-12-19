@@ -88,7 +88,7 @@ class TestAppearance : public QObject
 private Q_SLOTS:
     void initTestCase()
     {
-        KLocalizedString::setApplicationDomain("raye-settings");
+        KLocalizedString::setApplicationDomain("slate-settings");
         QVERIFY(m_dir.isValid());
         m_config = m_dir.filePath(QStringLiteral("config"));
         m_share = m_dir.filePath(QStringLiteral("share"));
@@ -105,7 +105,7 @@ private Q_SLOTS:
     {
         QDir(m_config).removeRecursively();
         QDir().mkpath(m_config);
-        for (const char *name : {"kdeglobals", "kwinrc", "rayerc", "raye-settingsrc"})
+        for (const char *name : {"kdeglobals", "kwinrc", "slaterc", "slate-settingsrc"})
             KSharedConfig::openConfig(QString::fromLatin1(name))->reparseConfiguration();
     }
 
@@ -142,7 +142,7 @@ private Q_SLOTS:
 
     void colorAndSlideshowScripts()
     {
-        QCOMPARE(runScript(BackgroundSettings::colorScript(QColor(0x7b, 0x3c, 0xff)), 1),
+        QCOMPARE(runScript(BackgroundSettings::colorScript(QColor(0x66, 0x6b, 0x77)), 1),
                  (QStringList{QStringLiteral("0 plugin org.kde.color"), QStringLiteral("0 Wallpaper/org.kde.color/General Color=\"123,60,255\"")}));
         QCOMPARE(runScript(BackgroundSettings::slideshowScript(QStringLiteral("/home/u/Pictures"), 600, false), 1),
                  (QStringList{QStringLiteral("0 plugin org.kde.slideshow"),
@@ -162,10 +162,10 @@ private Q_SLOTS:
                   "[Containments][7]\nformfactor=0\nlastScreen=1\nplugin=org.kde.plasma.folder\nwallpaperplugin=org.kde.color\n\n"
                   "[Containments][7][Wallpaper][org.kde.color][General]\nColor=10,20,30\n\n"
                   "[Containments][9]\nformfactor=0\nlastScreen=0\nplugin=org.kde.plasma.folder\nwallpaperplugin=org.kde.image\n\n"
-                  "[Containments][9][Wallpaper][org.kde.image][General]\nImage=file:///usr/share/wallpapers/Raye/\nFillMode=6\n");
+                  "[Containments][9][Wallpaper][org.kde.image][General]\nImage=file:///usr/share/wallpapers/Slate/\nFillMode=6\n");
         BackgroundSettings::Current c = BackgroundSettings::readCurrent(file);
         QCOMPARE(c.mode, QStringLiteral("picture"));
-        QCOMPARE(c.image, QUrl(QStringLiteral("file:///usr/share/wallpapers/Raye/")));
+        QCOMPARE(c.image, QUrl(QStringLiteral("file:///usr/share/wallpapers/Slate/")));
         QCOMPARE(c.fillMode, 6);
 
         writeFile(file,
@@ -180,15 +180,15 @@ private Q_SLOTS:
         QCOMPARE(BackgroundSettings::readCurrent(m_dir.filePath(QStringLiteral("none"))).mode, QStringLiteral("picture"));
     }
 
-    void wallpapersRayeFirst()
+    void wallpapersSlateFirst()
     {
         const QString folder = m_dir.filePath(QStringLiteral("wallpapers"));
         writeFile(folder + QLatin1String("/Aurora/metadata.json"), R"({"KPlugin": {"Name": "Aurora", "Name[fr]": "Aurore"}})");
         writeFile(folder + QLatin1String("/Aurora/contents/images/1920x1080.png"), "png");
-        writeFile(folder + QLatin1String("/Raye/metadata.json"), R"({"KPlugin": {"Name": "Raye"}})");
-        writeFile(folder + QLatin1String("/Raye-Dune/metadata.json"), R"({"KPlugin": {"Name": "Dune"}})");
-        writeFile(folder + QLatin1String("/Raye-Dune/contents/images/1920x1080.jpg"), "jpg");
-        writeFile(folder + QLatin1String("/Raye/contents/images/3840x2160.png"), "png");
+        writeFile(folder + QLatin1String("/Slate/metadata.json"), R"({"KPlugin": {"Name": "Slate"}})");
+        writeFile(folder + QLatin1String("/Slate-Dune/metadata.json"), R"({"KPlugin": {"Name": "Dune"}})");
+        writeFile(folder + QLatin1String("/Slate-Dune/contents/images/1920x1080.jpg"), "jpg");
+        writeFile(folder + QLatin1String("/Slate/contents/images/3840x2160.png"), "png");
         writeFile(folder + QLatin1String("/Empty/metadata.json"), R"({"KPlugin": {"Name": "Empty"}})");
         writeFile(folder + QLatin1String("/loose.jpg"), "jpg");
         writeFile(folder + QLatin1String("/notes.txt"), "txt");
@@ -196,10 +196,10 @@ private Q_SLOTS:
         QStringList names;
         for (const QVariant &v : list)
             names << v.toMap().value(QStringLiteral("name")).toString();
-        // the default first even when another of Raye's sorts before it
-        QCOMPARE(names, (QStringList{QStringLiteral("Raye"), QStringLiteral("Dune"), QStringLiteral("Aurora"), QStringLiteral("loose")}));
+        // the default first even when another of Slate's sorts before it
+        QCOMPARE(names, (QStringList{QStringLiteral("Slate"), QStringLiteral("Dune"), QStringLiteral("Aurora"), QStringLiteral("loose")}));
         QCOMPARE(list.first().toMap().value(QStringLiteral("preview")).toUrl().toLocalFile(),
-                 folder + QLatin1String("/Raye/contents/images/3840x2160.png"));
+                 folder + QLatin1String("/Slate/contents/images/3840x2160.png"));
     }
 
     void animatedScriptOnEveryDesktop()
@@ -207,19 +207,19 @@ private Q_SLOTS:
         const QStringList log = runScript(BackgroundSettings::animatedScript(QUrl::fromLocalFile(QStringLiteral("/v/sea.webm")),
                                                                              QUrl::fromLocalFile(QStringLiteral("/v/sea.jpg")), true, false), 2);
         QCOMPARE(log.size(), 10);
-        QCOMPARE(log.at(0), QStringLiteral("0 plugin org.raye.animated"));
-        QCOMPARE(log.at(1), QStringLiteral("0 Wallpaper/org.raye.animated/General Source=\"file:///v/sea.webm\""));
-        QCOMPARE(log.at(3), QStringLiteral("0 Wallpaper/org.raye.animated/General PauseCovered=true"));
-        QCOMPARE(log.at(4), QStringLiteral("0 Wallpaper/org.raye.animated/General PauseOnBattery=false"));
-        QCOMPARE(log.at(5), QStringLiteral("1 plugin org.raye.animated"));
+        QCOMPARE(log.at(0), QStringLiteral("0 plugin org.slate.animated"));
+        QCOMPARE(log.at(1), QStringLiteral("0 Wallpaper/org.slate.animated/General Source=\"file:///v/sea.webm\""));
+        QCOMPARE(log.at(3), QStringLiteral("0 Wallpaper/org.slate.animated/General PauseCovered=true"));
+        QCOMPARE(log.at(4), QStringLiteral("0 Wallpaper/org.slate.animated/General PauseOnBattery=false"));
+        QCOMPARE(log.at(5), QStringLiteral("1 plugin org.slate.animated"));
     }
 
     void readAnimated()
     {
         const QString file = m_dir.filePath(QStringLiteral("appletsrc-animated"));
         writeFile(file,
-                  "[Containments][4]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.raye.animated\n\n"
-                  "[Containments][4][Wallpaper][org.raye.animated][General]\nSource=file:///v/sea.webm\nPauseOnBattery=false\n");
+                  "[Containments][4]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.slate.animated\n\n"
+                  "[Containments][4][Wallpaper][org.slate.animated][General]\nSource=file:///v/sea.webm\nPauseOnBattery=false\n");
         const BackgroundSettings::Current c = BackgroundSettings::readCurrent(file);
         QCOMPARE(c.mode, QStringLiteral("animated"));
         QCOMPARE(c.animation, QUrl(QStringLiteral("file:///v/sea.webm")));
@@ -287,9 +287,9 @@ private Q_SLOTS:
     void animationsWithNames()
     {
         const QString folder = m_dir.filePath(QStringLiteral("motion"));
-        writeFile(folder + QLatin1String("/metadata.json"), R"({"raye-strata": {"Name": "Strata in motion", "Name[fr]": "Strates"}})");
-        writeFile(folder + QLatin1String("/raye-strata.webm"), "webm");
-        writeFile(folder + QLatin1String("/raye-strata.jpg"), "jpg");
+        writeFile(folder + QLatin1String("/metadata.json"), R"({"slate-strata": {"Name": "Strata in motion", "Name[fr]": "Strates"}})");
+        writeFile(folder + QLatin1String("/slate-strata.webm"), "webm");
+        writeFile(folder + QLatin1String("/slate-strata.jpg"), "jpg");
         writeFile(folder + QLatin1String("/cat.gif"), "gif");
         writeFile(folder + QLatin1String("/notes.txt"), "txt");
         const QVariantList list = BackgroundSettings::scanAnimations({folder});
@@ -297,7 +297,7 @@ private Q_SLOTS:
         QCOMPARE(list.at(0).toMap().value(QStringLiteral("name")).toString(), QStringLiteral("cat"));
         QCOMPARE(list.at(0).toMap().value(QStringLiteral("preview")).toUrl().toLocalFile(), folder + QLatin1String("/cat.gif"));
         QCOMPARE(list.at(1).toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Strata in motion"));
-        QCOMPARE(list.at(1).toMap().value(QStringLiteral("preview")).toUrl().toLocalFile(), folder + QLatin1String("/raye-strata.jpg"));
+        QCOMPARE(list.at(1).toMap().value(QStringLiteral("preview")).toUrl().toLocalFile(), folder + QLatin1String("/slate-strata.jpg"));
     }
 
     void recentImages()
@@ -317,7 +317,7 @@ private Q_SLOTS:
     {
         const QStringList colors = AppearanceSettings::swatchColors();
         QCOMPARE(colors.size(), 24);
-        QCOMPARE(colors.first(), QStringLiteral("#7b3cff"));
+        QCOMPARE(colors.first(), QStringLiteral("#666b77"));
         QCOMPARE(QSet<QString>(colors.cbegin(), colors.cend()).size(), 24);
         for (const QString &c : colors) {
             const QColor color(c);
@@ -337,39 +337,39 @@ private Q_SLOTS:
     {
         const QString folder = m_dir.filePath(QStringLiteral("lnf"));
         writeFile(folder + QLatin1String("/org.kde.breeze.desktop/metadata.json"), R"({"KPlugin": {"Id": "org.kde.breeze.desktop", "Name": "Breeze"}})");
-        writeFile(folder + QLatin1String("/org.raye.day.desktop/metadata.json"),
-                  R"({"KPlugin": {"Id": "org.raye.day.desktop", "Name": "Raye Day", "Name[fr]": "Raye Jour"}})");
-        writeFile(folder + QLatin1String("/org.raye.day.desktop/contents/previews/preview.png"), "png");
-        writeFile(folder + QLatin1String("/org.raye.night.desktop/metadata.json"), R"({"KPlugin": {"Id": "org.raye.night.desktop", "Name": "Raye Night"}})");
+        writeFile(folder + QLatin1String("/org.slate.day.desktop/metadata.json"),
+                  R"({"KPlugin": {"Id": "org.slate.day.desktop", "Name": "Slate Day", "Name[fr]": "Slate Jour"}})");
+        writeFile(folder + QLatin1String("/org.slate.day.desktop/contents/previews/preview.png"), "png");
+        writeFile(folder + QLatin1String("/org.slate.night.desktop/metadata.json"), R"({"KPlugin": {"Id": "org.slate.night.desktop", "Name": "Slate Night"}})");
         writeFile(folder + QLatin1String("/broken/metadata.json"), "nope");
-        const QVariantList list = AppearanceSettings::scanThemes({folder}, QStringLiteral("org.raye.day.desktop"));
+        const QVariantList list = AppearanceSettings::scanThemes({folder}, QStringLiteral("org.slate.day.desktop"));
         QStringList ids;
         for (const QVariant &v : list)
             ids << v.toMap().value(QStringLiteral("id")).toString();
-        QCOMPARE(ids, (QStringList{QStringLiteral("org.raye.night.desktop"), QStringLiteral("org.raye.day.desktop"), QStringLiteral("org.kde.breeze.desktop")}));
+        QCOMPARE(ids, (QStringList{QStringLiteral("org.slate.night.desktop"), QStringLiteral("org.slate.day.desktop"), QStringLiteral("org.kde.breeze.desktop")}));
         QVERIFY(list.at(1).toMap().value(QStringLiteral("current")).toBool());
         QVERIFY(list.at(1).toMap().value(QStringLiteral("preview")).toUrl().isLocalFile());
         QVERIFY(!list.at(0).toMap().value(QStringLiteral("preview")).toUrl().isValid());
-        QVERIFY(list.at(0).toMap().value(QStringLiteral("raye")).toBool());
-        QVERIFY(!list.at(2).toMap().value(QStringLiteral("raye")).toBool());
+        QVERIFY(list.at(0).toMap().value(QStringLiteral("slate")).toBool());
+        QVERIFY(!list.at(2).toMap().value(QStringLiteral("slate")).toBool());
     }
 
     void modes()
     {
-        QCOMPARE(AppearanceSettings::modeOf(QStringLiteral("RayeNight"), QColor()), QStringLiteral("dark"));
-        QCOMPARE(AppearanceSettings::modeOf(QStringLiteral("RayeDay"), QColor()), QStringLiteral("light"));
+        QCOMPARE(AppearanceSettings::modeOf(QStringLiteral("SlateNight"), QColor()), QStringLiteral("dark"));
+        QCOMPARE(AppearanceSettings::modeOf(QStringLiteral("SlateDay"), QColor()), QStringLiteral("light"));
         QCOMPARE(AppearanceSettings::modeOf(QStringLiteral("Something"), QColor(250, 250, 250)), QStringLiteral("light"));
         QCOMPARE(AppearanceSettings::modeOf(QStringLiteral("Something"), QColor(20, 20, 20)), QStringLiteral("dark"));
-        QCOMPARE(AppearanceSettings::themeForMode(QStringLiteral("light")), QStringLiteral("org.raye.day.desktop"));
-        QCOMPARE(AppearanceSettings::themeForMode(QStringLiteral("dark")), QStringLiteral("org.raye.night.desktop"));
+        QCOMPARE(AppearanceSettings::themeForMode(QStringLiteral("light")), QStringLiteral("org.slate.day.desktop"));
+        QCOMPARE(AppearanceSettings::themeForMode(QStringLiteral("dark")), QStringLiteral("org.slate.night.desktop"));
         QVERIFY(AppearanceSettings::themeForMode(QStringLiteral("custom")).isEmpty());
 
-        writeFile(m_config + QLatin1String("/kdeglobals"), "[General]\nColorScheme=RayeDay\n");
+        writeFile(m_config + QLatin1String("/kdeglobals"), "[General]\nColorScheme=SlateDay\n");
         AppearanceSettings a;
         QCOMPARE(a.mode(), QStringLiteral("light"));
-        QCOMPARE(a.currentTheme(), QStringLiteral("org.raye.night.desktop"));
+        QCOMPARE(a.currentTheme(), QStringLiteral("org.slate.night.desktop"));
         // without the tool nothing is applied, and nothing breaks
-        QVERIFY(!a.applyTheme(QStringLiteral("org.raye.day.desktop")));
+        QVERIFY(!a.applyTheme(QStringLiteral("org.slate.day.desktop")));
     }
 
     void switchesWrite()
@@ -378,7 +378,7 @@ private Q_SLOTS:
         QVERIFY(a.transparency());
         a.setTransparency(false);
         KConfig globals(m_config + QLatin1String("/kdeglobals"), KConfig::SimpleConfig);
-        QCOMPARE(globals.group(QStringLiteral("Raye")).readEntry("TransparencyEffects", true), false);
+        QCOMPARE(globals.group(QStringLiteral("Slate")).readEntry("TransparencyEffects", true), false);
         KConfig kwin(m_config + QLatin1String("/kwinrc"), KConfig::SimpleConfig);
         QCOMPARE(kwin.group(QStringLiteral("Plugins")).readEntry("blurEnabled", true), false);
         QCOMPARE(kwin.group(QStringLiteral("Plugins")).readEntry("contrastEnabled", true), false);
@@ -391,9 +391,9 @@ private Q_SLOTS:
 
         QVERIFY(!a.accentOnBorders());
         a.setAccentOnBorders(true);
-        KConfig rayerc(m_config + QLatin1String("/rayerc"), KConfig::SimpleConfig);
-        QCOMPARE(rayerc.group(QStringLiteral("Windeco")).readEntry("AccentBorder", false), true);
-        QVERIFY(a.rayeBorders());
+        KConfig slaterc(m_config + QLatin1String("/slaterc"), KConfig::SimpleConfig);
+        QCOMPARE(slaterc.group(QStringLiteral("Windeco")).readEntry("AccentBorder", false), true);
+        QVERIFY(a.slateBorders());
 
         a.setAccentColor(QColor(QStringLiteral("#2672d9")));
         QCOMPARE(a.accentColor(), QColor(QStringLiteral("#2672d9")));
@@ -406,14 +406,14 @@ private Q_SLOTS:
         QCOMPARE(a.accentColor(), QColor(QStringLiteral("#2672d9")));
     }
 
-    // Raye writes a picked accent as a whole scheme, without AccentColor:
+    // Slate writes a picked accent as a whole scheme, without AccentColor:
     // the accent is then the selection colour
     void accentShown()
     {
         KConfig globals(m_config + QLatin1String("/accent-kdeglobals"), KConfig::SimpleConfig);
         KConfigGroup general = globals.group(QStringLiteral("General"));
         KConfigGroup selection = globals.group(QStringLiteral("Colors:Selection"));
-        QCOMPARE(AppearanceSettings::accentOf(general, selection), QColor(QStringLiteral("#7b3cff")));
+        QCOMPARE(AppearanceSettings::accentOf(general, selection), QColor(QStringLiteral("#666b77")));
         selection.writeEntry("BackgroundNormal", QColor(38, 114, 217));
         QCOMPARE(AppearanceSettings::accentOf(general, selection), QColor(QStringLiteral("#2672d9")));
         // Plasma's own accent (another scheme, or from the wallpaper) wins
@@ -456,7 +456,7 @@ private Q_SLOTS:
         QDir().mkpath(m_share + QLatin1String("/wallpapers"));
         QImage tile(16, 9, QImage::Format_RGB32);
         tile.fill(Qt::darkGray);
-        QVERIFY(tile.save(m_share + QLatin1String("/wallpapers/raye-tile.png")));
+        QVERIFY(tile.save(m_share + QLatin1String("/wallpapers/slate-tile.png")));
 
         qmlWarnings.clear();
         const auto previous = qInstallMessageHandler(collect);
@@ -466,7 +466,7 @@ private Q_SLOTS:
             QQuickView view(&engine, nullptr);
             view.setResizeMode(QQuickView::SizeRootObjectToView);
             view.resize(1120, 760);
-            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/") + file));
+            view.setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/settings/") + file));
             QCOMPARE(view.status(), QQuickView::Ready);
             view.show();
             QVERIFY(QTest::qWaitForWindowExposed(&view));

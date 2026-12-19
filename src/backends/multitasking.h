@@ -16,9 +16,9 @@
 // System > Multitasking. The keys are the ones the window manager and
 // the shell read (shell.md 3.6-3.8):
 //   kwinrc [Windows] ElectricBorderTiling, ElectricBorderMaximize
-//   kwinrc [Script-org.raye.snap] SnapLayoutsOnHover, SnapBar, SnapAssist
+//   kwinrc [Script-org.slate.snap] SnapLayoutsOnHover, SnapBar, SnapAssist
 //   kwinrc [TabBox] DesktopMode (0 all desktops, 1 this one), ShowDesktopMode
-//   rayeshellrc [Taskbar] AllDesktops (only once the shell ships the key)
+//   slateshellrc [Taskbar] AllDesktops (only once the shell ships the key)
 class MultitaskingSettings : public QObject
 {
     Q_OBJECT
@@ -72,8 +72,8 @@ private:
 };
 
 // System > Advanced.
-//   dolphinrc [Raye] ShowExtensions, ShowHidden (read by Files, explorer.md 3.18)
-//   rayeshellrc [Taskbar] EndTask (shell.md 3.8)
+//   dolphinrc [Slate] ShowExtensions, ShowHidden (read by Files, explorer.md 3.18)
+//   slateshellrc [Taskbar] EndTask (shell.md 3.8)
 //   kdeglobals [General] TerminalService, TerminalApplication
 class AdvancedSettings : public QObject
 {

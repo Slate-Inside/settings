@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog
@@ -15,7 +15,7 @@ ContentDialog {
     property string saveError: ""
 
     title: i18nc("@title:window", "Back up your recovery key")
-    text: i18nc("@info", "If the security chip can't unlock the disk and you forget its password, this key is the only way to get your files back. Raye shows it only this once.")
+    text: i18nc("@info", "If the security chip can't unlock the disk and you forget its password, this key is the only way to get your files back. Slate shows it only this once.")
     primaryText: i18nc("@action:button", "Done")
     primaryEnabled: keptSomewhere
     closeText: ""

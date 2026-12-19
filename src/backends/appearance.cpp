@@ -23,9 +23,9 @@
 
 namespace {
 
-const QString night = QStringLiteral("org.raye.night.desktop");
-const QString day = QStringLiteral("org.raye.day.desktop");
-const QColor rayeViolet(0x7b, 0x3c, 0xff);
+const QString night = QStringLiteral("org.slate.night.desktop");
+const QString day = QStringLiteral("org.slate.day.desktop");
+const QColor slateViolet(0x66, 0x6b, 0x77);
 
 KSharedConfigPtr globals()
 {
@@ -45,7 +45,7 @@ int rank(const QString &id)
         return 0;
     if (id == day)
         return 1;
-    return id.startsWith(QLatin1String("org.raye.")) ? 2 : 3;
+    return id.startsWith(QLatin1String("org.slate.")) ? 2 : 3;
 }
 
 } // namespace
@@ -59,7 +59,7 @@ AppearanceSettings::AppearanceSettings(QObject *parent)
 QStringList AppearanceSettings::swatchColors()
 {
     // six by four, every one readable under white text (contrast 4:1 or more)
-    return {QStringLiteral("#7b3cff"), QStringLiteral("#9450f0"), QStringLiteral("#b23ae0"), QStringLiteral("#c42e9a"),
+    return {QStringLiteral("#666b77"), QStringLiteral("#9450f0"), QStringLiteral("#b23ae0"), QStringLiteral("#c42e9a"),
             QStringLiteral("#d6336c"), QStringLiteral("#d63c3c"), QStringLiteral("#c75a1a"), QStringLiteral("#b06a0a"),
             QStringLiteral("#8f7a0e"), QStringLiteral("#3f8f3a"), QStringLiteral("#16866b"), QStringLiteral("#0f7f93"),
             QStringLiteral("#2672d9"), QStringLiteral("#3d55e6"), QStringLiteral("#5a49d6"), QStringLiteral("#7a5ac0"),
@@ -125,7 +125,7 @@ QVariantList AppearanceSettings::scanThemes(const QStringList &folders, const QS
                             {QStringLiteral("description"), t.description},
                             {QStringLiteral("preview"), t.preview.isEmpty() ? QUrl() : QUrl::fromLocalFile(t.preview)},
                             {QStringLiteral("current"), t.id == current},
-                            {QStringLiteral("raye"), rank(t.id) < 3}};
+                            {QStringLiteral("slate"), rank(t.id) < 3}};
     }
     return list;
 }
@@ -166,7 +166,7 @@ QString AppearanceSettings::currentTheme() const
 QString AppearanceSettings::mode() const
 {
     const KSharedConfigPtr g = globals();
-    return modeOf(g->group(QStringLiteral("General")).readEntry("ColorScheme", QStringLiteral("RayeNight")),
+    return modeOf(g->group(QStringLiteral("General")).readEntry("ColorScheme", QStringLiteral("SlateNight")),
                   g->group(QStringLiteral("Colors:Window")).readEntry("BackgroundNormal", QColor()));
 }
 
@@ -175,7 +175,7 @@ QColor AppearanceSettings::accentOf(const KConfigGroup &general, const KConfigGr
     const QColor accent = general.readEntry("AccentColor", QColor());
     if (accent.isValid())
         return accent;
-    return selection.readEntry("BackgroundNormal", rayeViolet);
+    return selection.readEntry("BackgroundNormal", slateViolet);
 }
 
 QColor AppearanceSettings::accentColor() const
@@ -191,20 +191,20 @@ bool AppearanceSettings::accentFromWallpaper() const
 
 bool AppearanceSettings::transparency() const
 {
-    return globals()->group(QStringLiteral("Raye")).readEntry("TransparencyEffects", true);
+    return globals()->group(QStringLiteral("Slate")).readEntry("TransparencyEffects", true);
 }
 
 bool AppearanceSettings::accentOnBorders() const
 {
-    return KSharedConfig::openConfig(QStringLiteral("rayerc"))->group(QStringLiteral("Windeco")).readEntry("AccentBorder", false);
+    return KSharedConfig::openConfig(QStringLiteral("slaterc"))->group(QStringLiteral("Windeco")).readEntry("AccentBorder", false);
 }
 
-bool AppearanceSettings::rayeBorders() const
+bool AppearanceSettings::slateBorders() const
 {
     return KSharedConfig::openConfig(QStringLiteral("kwinrc"))
                ->group(QStringLiteral("org.kde.kdecoration2"))
-               .readEntry("library", QStringLiteral("org.raye.decoration"))
-        == QLatin1String("org.raye.decoration");
+               .readEntry("library", QStringLiteral("org.slate.decoration"))
+        == QLatin1String("org.slate.decoration");
 }
 
 bool AppearanceSettings::applyTheme(const QString &id)
@@ -255,7 +255,7 @@ bool AppearanceSettings::setMode(const QString &mode)
 void AppearanceSettings::applyAccent(const QColor &color)
 {
     QStringList arguments{QStringLiteral("apply"), color.name(QColor::HexRgb)};
-    QString tool = QStandardPaths::findExecutable(QStringLiteral("raye-accent"), {QStringLiteral("/usr/libexec")});
+    QString tool = QStandardPaths::findExecutable(QStringLiteral("slate-accent"), {QStringLiteral("/usr/libexec")});
     if (tool.isEmpty()) {
         tool = QStandardPaths::findExecutable(QStringLiteral("plasma-apply-colorscheme"));
         arguments = {QStringLiteral("--accent-color"), color.name(QColor::HexRgb)};
@@ -312,10 +312,10 @@ void AppearanceSettings::setTransparency(bool on)
 
 void AppearanceSettings::setAccentOnBorders(bool on)
 {
-    KSharedConfigPtr rayerc = KSharedConfig::openConfig(QStringLiteral("rayerc"));
-    KConfigGroup g = rayerc->group(QStringLiteral("Windeco"));
+    KSharedConfigPtr slaterc = KSharedConfig::openConfig(QStringLiteral("slaterc"));
+    KConfigGroup g = slaterc->group(QStringLiteral("Windeco"));
     g.writeEntry("AccentBorder", on, KConfig::Notify);
-    rayerc->sync();
+    slaterc->sync();
     // the window borders read their file again on this signal
     QDBusConnection::sessionBus().send(
         QDBusMessage::createSignal(QStringLiteral("/KWin"), QStringLiteral("org.kde.KWin"), QStringLiteral("reloadConfig")));

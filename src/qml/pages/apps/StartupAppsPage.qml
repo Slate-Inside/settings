@@ -5,7 +5,7 @@
 // startup options".
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -49,7 +49,7 @@ PageScaffold {
 
     ButtonCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-startup"
+        iconName: "org.slate.settings-startup"
         iconFallback: "list-add"
         title: i18nc("@label", "Add an app")
         description: i18nc("@info", "Choose an app to start when you sign in")
@@ -66,7 +66,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: startup.count === 0
-        iconName: "org.raye.settings-startup"
+        iconName: "org.slate.settings-startup"
         title: i18nc("@info", "No apps start when you sign in")
     }
 
@@ -92,7 +92,7 @@ PageScaffold {
     SectionHeader { text: i18nc("@title:group", "Related settings") }
     LinkCard {
         Layout.fillWidth: true
-        iconName: "org.raye.settings-startup"
+        iconName: "org.slate.settings-startup"
         iconFallback: "system-run"
         title: i18nc("@label", "More startup options")
         description: i18nc("@info", "Scripts and services that start when you sign in")

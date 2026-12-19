@@ -94,7 +94,7 @@ UpdateStatus::UpdateStatus(const QString &path, QObject *parent)
     reload();
 }
 
-// The folder of the state file. A fresh 1.0 Beta had no /var/lib/raye-update
+// The folder of the state file. A fresh 1.0 Beta had no /var/lib/slate-update
 // until the first check wrote it: a watch on a folder that does not exist
 // fails without a word, and the page stayed on "Check for updates" while
 // the check ran. Until it exists, the nearest folder above is watched.
@@ -215,8 +215,8 @@ void UpdateStatus::setHistoryPath(const QString &path)
 
 QString UpdateStatus::kindOf(const QString &package)
 {
-    // raye-kernel only points at a kernel: it is not one of its own
-    static const QRegularExpression kernel(QStringLiteral("^linux-(image|modules|headers|generic|signed|raye)"));
+    // slate-kernel only points at a kernel: it is not one of its own
+    static const QRegularExpression kernel(QStringLiteral("^linux-(image|modules|headers|generic|signed|slate)"));
     static const QRegularExpression driver(
         QStringLiteral("^(nvidia-|libnvidia-|linux-firmware|firmware-|intel-microcode|amd64-microcode)"));
     const QString base = package.section(QLatin1Char(':'), 0, 0);
@@ -418,8 +418,8 @@ void UpdateStatus::finish(const QString &failure)
     Q_EMIT restartFailed(failure);
 }
 
-// raye-update runs these through pkexec, allowed without a password for
-// the people who run this computer (polkit rule shipped with raye-update).
+// slate-update runs these through pkexec, allowed without a password for
+// the people who run this computer (polkit rule shipped with slate-update).
 // The state file changes when they are done, and the page follows it.
 void UpdateStatus::runTool(const QStringList &arguments)
 {
@@ -462,8 +462,8 @@ void UpdateStatus::setAutoRestart(bool on)
     runTool({QStringLiteral("auto-restart"), on ? QStringLiteral("on") : QStringLiteral("off")});
 }
 
-// Raye Insider (raye-update docs/insider.md): no file is Stable; the file
-// raye-update writes lists the channel suite first.
+// Slate Insider (slate-update docs/insider.md): no file is Stable; the file
+// slate-update writes lists the channel suite first.
 QString UpdateStatus::channelOfSource(const QByteArray &text)
 {
     static const QHash<QString, QString> suites = {

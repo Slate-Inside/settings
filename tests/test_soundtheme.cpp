@@ -26,8 +26,8 @@ private Q_SLOTS:
     {
         QTemporaryDir dir;
         const QString sounds = dir.path();
-        write(sounds + QStringLiteral("/raye/index.theme"),
-              "[Sound Theme]\nName=Raye\nComment=The sounds of Raye Linux\nComment[fr]=Les sons de Raye Linux\n"
+        write(sounds + QStringLiteral("/slate/index.theme"),
+              "[Sound Theme]\nName=Slate\nComment=The sounds of SlateOS\nComment[fr]=Les sons de SlateOS\n"
               "Inherits=freedesktop\nDirectories=stereo\nExample=theme-demo\n");
         write(sounds + QStringLiteral("/ocean/index.theme"), "[Sound Theme]\nName=Ocean\nName[fr]=Océan\nDirectories=stereo\n");
         write(sounds + QStringLiteral("/secret/index.theme"), "[Sound Theme]\nName=Secret\nHidden=true\n");
@@ -36,35 +36,35 @@ private Q_SLOTS:
         const QVariantList fr = SoundTheme::themesIn({sounds}, QStringLiteral("fr"));
         QCOMPARE(fr.size(), 2);
         QCOMPARE(fr.at(0).toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Océan"));
-        QCOMPARE(fr.at(1).toMap().value(QStringLiteral("id")).toString(), QStringLiteral("raye"));
-        QCOMPARE(fr.at(1).toMap().value(QStringLiteral("comment")).toString(), QStringLiteral("Les sons de Raye Linux"));
+        QCOMPARE(fr.at(1).toMap().value(QStringLiteral("id")).toString(), QStringLiteral("slate"));
+        QCOMPARE(fr.at(1).toMap().value(QStringLiteral("comment")).toString(), QStringLiteral("Les sons de SlateOS"));
     }
 
     void userThemeHidesTheSystemOne()
     {
         QTemporaryDir mine;
         QTemporaryDir system;
-        write(mine.path() + QStringLiteral("/raye/index.theme"), "[Sound Theme]\nName=My Raye\n");
-        write(system.path() + QStringLiteral("/raye/index.theme"), "[Sound Theme]\nName=Raye\n");
+        write(mine.path() + QStringLiteral("/slate/index.theme"), "[Sound Theme]\nName=My Slate\n");
+        write(system.path() + QStringLiteral("/slate/index.theme"), "[Sound Theme]\nName=Slate\n");
         const QVariantList list = SoundTheme::themesIn({mine.path(), system.path()}, QStringLiteral("en"));
         QCOMPARE(list.size(), 1);
-        QCOMPARE(list.first().toMap().value(QStringLiteral("name")).toString(), QStringLiteral("My Raye"));
+        QCOMPARE(list.first().toMap().value(QStringLiteral("name")).toString(), QStringLiteral("My Slate"));
     }
 
     void findsTheSampleThroughInherits()
     {
         QTemporaryDir dir;
         const QString sounds = dir.path();
-        write(sounds + QStringLiteral("/raye/index.theme"),
-              "[Sound Theme]\nName=Raye\nInherits=freedesktop\nDirectories=stereo\nExample=theme-demo\n");
-        write(sounds + QStringLiteral("/raye/stereo/theme-demo.oga"), "x");
+        write(sounds + QStringLiteral("/slate/index.theme"),
+              "[Sound Theme]\nName=Slate\nInherits=freedesktop\nDirectories=stereo\nExample=theme-demo\n");
+        write(sounds + QStringLiteral("/slate/stereo/theme-demo.oga"), "x");
         write(sounds + QStringLiteral("/plain/index.theme"), "[Sound Theme]\nName=Plain\nInherits=freedesktop\nDirectories=stereo\n");
         write(sounds + QStringLiteral("/freedesktop/index.theme"), "[Sound Theme]\nName=Default\nDirectories=stereo\n");
         write(sounds + QStringLiteral("/freedesktop/stereo/bell.oga"), "x");
 
-        QCOMPARE(SoundTheme::exampleOf({sounds}, QStringLiteral("raye")), sounds + QStringLiteral("/raye/stereo/theme-demo.oga"));
+        QCOMPARE(SoundTheme::exampleOf({sounds}, QStringLiteral("slate")), sounds + QStringLiteral("/slate/stereo/theme-demo.oga"));
         QCOMPARE(SoundTheme::exampleOf({sounds}, QStringLiteral("plain")), sounds + QStringLiteral("/freedesktop/stereo/bell.oga"));
-        QCOMPARE(SoundTheme::soundFile({sounds}, QStringLiteral("raye"), QStringLiteral("bell")),
+        QCOMPARE(SoundTheme::soundFile({sounds}, QStringLiteral("slate"), QStringLiteral("bell")),
                  sounds + QStringLiteral("/freedesktop/stereo/bell.oga"));
         QVERIFY(SoundTheme::exampleOf({sounds}, QStringLiteral("missing")).isEmpty());
     }
@@ -84,12 +84,12 @@ private Q_SLOTS:
         SoundTheme sounds;
         QCOMPARE(sounds.theme(), QStringLiteral("ocean"));
         QVERIFY(sounds.enabled());
-        sounds.setTheme(QStringLiteral("raye"));
+        sounds.setTheme(QStringLiteral("slate"));
         sounds.setEnabled(false);
         QFile f(home.path() + QStringLiteral("/kdeglobals"));
         QVERIFY(f.open(QIODevice::ReadOnly));
         const QByteArray text = f.readAll();
-        QVERIFY2(text.contains("[Sounds]") && text.contains("Theme=raye") && text.contains("Enable=false"), text.constData());
+        QVERIFY2(text.contains("[Sounds]") && text.contains("Theme=slate") && text.contains("Enable=false"), text.constData());
     }
 
     void volumeChimeGoesToTheShell()
@@ -99,7 +99,7 @@ private Q_SLOTS:
         SoundTheme sounds;
         QVERIFY(sounds.volumeChime());
         sounds.setVolumeChime(false);
-        QFile f(home.path() + QStringLiteral("/rayeshellrc"));
+        QFile f(home.path() + QStringLiteral("/slateshellrc"));
         QVERIFY(f.open(QIODevice::ReadOnly));
         const QByteArray text = f.readAll();
         QVERIFY2(text.contains("[Sound]") && text.contains("VolumeChime=false"), text.constData());

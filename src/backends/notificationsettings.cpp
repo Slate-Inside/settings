@@ -31,7 +31,7 @@ QString desktopFileOf(const QString &id)
 }
 
 // KDE's own program, never our relay (which would send the module back
-// to Raye Settings): the one the package moved aside, else the one on PATH
+// to Slate Settings): the one the package moved aside, else the one on PATH
 QString kcmshell()
 {
     const QString kde = QStandardPaths::findExecutable(QStringLiteral("kcmshell6.kde"));
@@ -43,8 +43,8 @@ QString kcmshell()
 NotificationSettings::NotificationSettings(QObject *parent)
     : QObject(parent)
     , m_notify(KSharedConfig::openConfig(QStringLiteral("plasmanotifyrc")))
-    , m_shell(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")))
-    , m_own(KSharedConfig::openConfig(QStringLiteral("raye-settingsrc")))
+    , m_shell(KSharedConfig::openConfig(QStringLiteral("slateshellrc")))
+    , m_own(KSharedConfig::openConfig(QStringLiteral("slate-settingsrc")))
     , m_expiry(new QTimer(this))
 {
     // changes made elsewhere (the notification centre, the shell)
@@ -233,7 +233,7 @@ bool NotificationSettings::lockScreenAvailable() const
     for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::GenericConfigLocation)) {
         if (dir == QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation))
             continue;
-        KConfig shell(dir + QStringLiteral("/rayeshellrc"), KConfig::SimpleConfig);
+        KConfig shell(dir + QStringLiteral("/slateshellrc"), KConfig::SimpleConfig);
         if (shell.group(QStringLiteral("Notifications")).hasKey("LockBadges"))
             return true;
     }

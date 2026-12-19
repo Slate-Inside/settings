@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye Update > Firmware updates: what fwupdmgr prints as JSON, read
+// Slate Update > Firmware updates: what fwupdmgr prints as JSON, read
 // into devices and their updates.
 #include "firmware.h"
 

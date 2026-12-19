@@ -12,7 +12,7 @@
 // quits for any reason.
 //
 // A copy keeps its plan and its progress in
-// ~/.local/state/raye-settings/windows-import; a copy that stopped (Stop,
+// ~/.local/state/slate-settings/windows-import; a copy that stopped (Stop,
 // a closed window, a power cut) can be picked up from there.
 #pragma once
 
@@ -45,7 +45,7 @@ QVariantMap plan(const QString &root, const QVariantList &accounts, const QVaria
                  const QString &lang, const QVariantMap &source);
 // Seconds left at this pace; -1 while it cannot be said yet.
 int secondsLeft(qint64 done, qint64 total, qint64 elapsedMs);
-// The first sign-in asks only about a Windows next to Raye, not locked.
+// The first sign-in asks only about a Windows next to Slate, not locked.
 bool offerable(const QVariantList &volumes);
 } // namespace WindowsImportData
 

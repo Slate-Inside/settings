@@ -23,22 +23,22 @@ QString env(const char *name, const QString &fallback)
 
 QString confFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/raye/game-mode.conf");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/slate/game-mode.conf");
 }
 
 QString gamesFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/raye/game-mode/games");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/slate/game-mode/games");
 }
 
 QString activeFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/raye-game-mode/active");
+    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/slate-game-mode/active");
 }
 
 QString windowsRoot()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye/windows");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/slate/windows");
 }
 
 QString sourceOf(const QString &key)
@@ -68,13 +68,13 @@ bool GameModeSettings::validKey(const QString &key)
 
 bool GameModeSettings::installed() const
 {
-    return QFile::exists(env("RAYE_GAME_WATCH", QStringLiteral("/usr/libexec/raye-game-watch")));
+    return QFile::exists(env("SLATE_GAME_WATCH", QStringLiteral("/usr/libexec/slate-game-watch")));
 }
 
 bool GameModeSettings::schedulerAvailable() const
 {
-    return QFileInfo(env("RAYE_GAME_SYS", QStringLiteral("/sys")) + QStringLiteral("/kernel/sched_ext")).isDir()
-        && QFile::exists(env("RAYE_GAME_SCX", QStringLiteral("/usr/bin/scx_lavd")));
+    return QFileInfo(env("SLATE_GAME_SYS", QStringLiteral("/sys")) + QStringLiteral("/kernel/sched_ext")).isDir()
+        && QFile::exists(env("SLATE_GAME_SCX", QStringLiteral("/usr/bin/scx_lavd")));
 }
 
 void GameModeSettings::read()
@@ -116,7 +116,7 @@ void GameModeSettings::write()
     if (!f.open(QIODevice::WriteOnly))
         return;
     auto flag = [](bool on) { return on ? QByteArrayLiteral("true") : QByteArrayLiteral("false"); };
-    QByteArray out = "# Raye Settings > Gaming > Game Mode\n";
+    QByteArray out = "# Slate Settings > Gaming > Game Mode\n";
     out += "enabled=" + flag(m_enabled) + "\neffects=" + flag(m_effects) + "\nscheduler=" + flag(m_scheduler)
         + "\npower=" + flag(m_power) + '\n';
     if (!m_on.isEmpty())
@@ -262,7 +262,7 @@ bool GameModeSettings::storeAppInstalled(const QString &id)
     if (!appId.match(id).hasMatch())
         return false;
     const QString data = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
-    const QString system = env("RAYE_GAME_FLATPAK_SYSTEM", QStringLiteral("/var/lib/flatpak"));
+    const QString system = env("SLATE_GAME_FLATPAK_SYSTEM", QStringLiteral("/var/lib/flatpak"));
     for (const QString &root : QStringList{data + QStringLiteral("/flatpak"), system}) {
         if (QFileInfo(root + QStringLiteral("/app/") + id + QStringLiteral("/current")).exists())
             return true;
@@ -295,7 +295,7 @@ void GameModeSettings::setWindowsPrograms(const QByteArray &json)
 
 void GameModeSettings::askWindowsPrograms()
 {
-    const QString lister = env("RAYE_WINDOWS_LIST", QStringLiteral("/usr/bin/raye-windows"));
+    const QString lister = env("SLATE_WINDOWS_LIST", QStringLiteral("/usr/bin/slate-windows"));
     if (!QFileInfo(lister).isFile() || !QFileInfo(lister).isExecutable() || QDir(windowsRoot()).isEmpty(QDir::Dirs | QDir::NoDotAndDotDot))
         return;
     auto *process = new QProcess(this);
@@ -330,7 +330,7 @@ void GameModeSettings::setWindowsKinds(const QByteArray &json)
 
 void GameModeSettings::askWindowsKinds()
 {
-    const QString reader = env("RAYE_WINDOWS_PROFILE", QStringLiteral("/usr/libexec/raye-windows-profile"));
+    const QString reader = env("SLATE_WINDOWS_PROFILE", QStringLiteral("/usr/libexec/slate-windows-profile"));
     if (!QFileInfo(reader).isFile() || !QFileInfo(reader).isExecutable() || QDir(windowsRoot()).isEmpty(QDir::Dirs | QDir::NoDotAndDotDot))
         return;
     auto *process = new QProcess(this);

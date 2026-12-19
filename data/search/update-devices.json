@@ -98,13 +98,13 @@
         },
         {
             "id": "update/drivers#other-updates",
-            "label": "Raye kernel (optional update)",
-            "label_fr": "Noyau Raye (mise à jour facultative)",
-            "label_es": "Kernel de Raye (actualización opcional)",
-            "label_de": "Raye-Kernel (optionales Update)",
-            "label_pt": "Kernel do Raye (atualização opcional)",
-            "label_it": "Kernel di Raye (aggiornamento facoltativo)",
-            "label_uk": "Ядро Raye (додаткове оновлення)",
+            "label": "Slate kernel (optional update)",
+            "label_fr": "Noyau Slate (mise à jour facultative)",
+            "label_es": "Kernel de Slate (actualización opcional)",
+            "label_de": "Slate-Kernel (optionales Update)",
+            "label_pt": "Kernel do Slate (atualização opcional)",
+            "label_it": "Kernel di Slate (aggiornamento facoltativo)",
+            "label_uk": "Ядро Slate (додаткове оновлення)",
             "keywords": [
                 "kernel",
                 "crash screen"

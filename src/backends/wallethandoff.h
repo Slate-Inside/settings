@@ -13,11 +13,11 @@
 // such a wallet exists. Settings checks it the way the lock screen does
 // (unix_chkpwd: the caller's own password only), turns it into the same
 // key pam_kwallet makes, and gives the key — never the password — to a
-// small keeper (raye-settings --wallet-keep, a user service outside the
+// small keeper (slate-settings --wallet-keep, a user service outside the
 // session, so it outlives the sign-out): it holds the key in memory only,
 // behind a socket in the person's private runtime folder, for at most
 // three minutes, and hands it out once. The new desktop's restore step
-// (raye-settings --wallet-open) takes it and gives it to the wallet
+// (slate-settings --wallet-open) takes it and gives it to the wallet
 // service (org.kde.KWallet.pamOpen, the call pam_kwallet's own key goes
 // to), which opens the wallet as a normal sign-in would. Nothing is
 // written to disk; the wallet's encryption is not changed.
@@ -48,8 +48,8 @@ void checkPassword(const QString &login, const QString &password, std::function<
 // start the keeper and give it the key; done(ok)
 void handOver(const QByteArray &key, std::function<void(bool)> done);
 
-// raye-settings --wallet-keep: hold one key, give it once, at most 180 s
+// slate-settings --wallet-keep: hold one key, give it once, at most 180 s
 int keep(int timeoutMs = 180000);
-// raye-settings --wallet-open: take the key, open the wallet with it
+// slate-settings --wallet-open: take the key, open the wallet with it
 int open();
 }

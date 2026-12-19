@@ -4,7 +4,7 @@
 // for itself when it comes to that.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -36,7 +36,7 @@ PageScaffold {
 
     ButtonCard {
         searchId: "add-user"
-        iconName: "org.raye.settings-other-users"
+        iconName: "org.slate.settings-other-users"
         iconFallback: "system-users"
         title: i18nc("@title", "Add someone else to this PC")
         buttonText: i18nc("@action:button", "Add account")
@@ -53,7 +53,7 @@ PageScaffold {
     EmptyState {
         Layout.fillWidth: true
         visible: users.available && users.others.length === 0
-        iconName: "org.raye.settings-other-users"
+        iconName: "org.slate.settings-other-users"
         title: i18nc("@title", "You're the only one here")
         message: i18nc("@info", "Everyone gets their own files and settings when they have their own account.")
     }
@@ -63,7 +63,7 @@ PageScaffold {
         delegate: Expander {
             required property var modelData
             Layout.fillWidth: true
-            iconName: "org.raye.settings-your-info"
+            iconName: "org.slate.settings-your-info"
             iconFallback: "user-identity"
             iconSource: modelData.picture
             title: modelData.displayName

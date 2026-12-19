@@ -5,7 +5,7 @@
 // and offers to turn it on: nothing below can work until it is.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 PageScaffold {
     id: page
@@ -69,7 +69,7 @@ PageScaffold {
 
     ButtonCard {
         searchId: "add-printer"
-        iconName: "org.raye.settings-printers"
+        iconName: "org.slate.settings-printers"
         iconFallback: "printer"
         title: i18nc("@title", "Add a printer")
         description: i18nc("@info", "Printers on your network show up by themselves. Add one here by its address.")
@@ -99,7 +99,7 @@ PageScaffold {
         delegate: Expander {
             required property var modelData
             Layout.fillWidth: true
-            iconName: "org.raye.settings-printers"
+            iconName: "org.slate.settings-printers"
             iconFallback: "printer"
             title: modelData.name
             description: page.stateText(modelData)
@@ -148,7 +148,7 @@ PageScaffold {
 
     ButtonCard {
         searchId: "scan-app"
-        iconName: "org.raye.scan"
+        iconName: "org.slate.scan"
         iconFallback: "scanner"
         title: i18nc("@title", "Scan")
         description: i18nc("@info", "Scan a page or a whole document to a PDF or a picture.")
@@ -172,7 +172,7 @@ PageScaffold {
         model: printers.scanners
         delegate: ButtonCard {
             required property var modelData
-            iconName: "org.raye.scan"
+            iconName: "org.slate.scan"
             iconFallback: "scanner"
             title: modelData.label
             description: i18nc("@info a scanner", "Ready to scan")

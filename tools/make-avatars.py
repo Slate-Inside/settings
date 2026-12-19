@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # The account pictures to pick from in Accounts > Your info. Drawn here,
-# committed under data/icons-avatars. A shape in soft white on a Raye
+# committed under data/icons-avatars. A shape in soft white on a Slate
 # gradient; run this again to change them.
 #
 #   tools/make-avatars.py [output folder]
@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter
 SIZE = 256
 SCALE = 4
 S = SIZE * SCALE
-INK = (243, 234, 255, 255)
+INK = (237, 238, 239, 255)
 
 
 def gradient(top, bottom):
@@ -44,7 +44,7 @@ def eye(d):
         points.append((c + w * math.cos(a), c - h * math.sin(a) * abs(math.sin(a)) ** 0.25))
     d.polygon(points, fill=INK)
     r = S * 0.1
-    d.ellipse((c - r, c - r, c + r, c + r), fill=(90, 40, 200, 255))
+    d.ellipse((c - r, c - r, c + r, c + r), fill=(76, 79, 88, 255))
     r = S * 0.04
     d.ellipse((c - r, c - r, c + r, c + r), fill=INK)
 
@@ -70,7 +70,7 @@ def star(d):
 def mountain(d):
     b = S * 0.72
     d.polygon([(S * 0.14, b), (S * 0.42, S * 0.3), (S * 0.62, b)], fill=INK)
-    d.polygon([(S * 0.46, b), (S * 0.66, S * 0.44), (S * 0.86, b)], fill=(243, 234, 255, 170))
+    d.polygon([(S * 0.46, b), (S * 0.66, S * 0.44), (S * 0.86, b)], fill=(237, 238, 239, 170))
 
 
 def wave(d):
@@ -79,7 +79,7 @@ def wave(d):
         for i in range(101):
             x = S * 0.16 + S * 0.68 * i / 100
             points.append((x, S * row + S * 0.05 * math.sin(i / 100 * 2 * math.pi * 1.5)))
-        d.line(points, fill=(243, 234, 255, alpha), width=int(S * 0.045), joint="curve")
+        d.line(points, fill=(237, 238, 239, alpha), width=int(S * 0.045), joint="curve")
 
 
 def planet(d):
@@ -111,14 +111,14 @@ def bolt(d):
 
 
 PICTURES = [
-    ("eye", (58, 22, 130), (18, 10, 40), eye),
-    ("moon", (40, 28, 110), (120, 50, 200), moon),
-    ("star", (123, 60, 255), (192, 64, 255), star),
-    ("mountain", (70, 40, 160), (20, 90, 130), mountain),
-    ("wave", (24, 70, 160), (90, 60, 220), wave),
-    ("planet", (110, 30, 130), (40, 20, 100), planet),
-    ("leaf", (24, 110, 100), (60, 50, 150), leaf),
-    ("bolt", (170, 50, 170), (90, 30, 190), bolt),
+    ("eye", (47, 49, 55), (15, 16, 17), eye),
+    ("moon", (41, 43, 48), (87, 91, 101), moon),
+    ("star", (102, 107, 119), (124, 130, 142), star),
+    ("mountain", (62, 66, 73), (20, 90, 130), mountain),
+    ("wave", (24, 70, 160), (87, 92, 101), wave),
+    ("planet", (65, 69, 76), (36, 37, 41), planet),
+    ("leaf", (24, 110, 100), (64, 66, 72), leaf),
+    ("bolt", (99, 104, 114), (71, 74, 82), bolt),
 ]
 
 
@@ -127,7 +127,7 @@ def main(argv):
     os.makedirs(out, exist_ok=True)
     for name, top, bottom, shape in PICTURES:
         image = gradient(top, bottom).convert("RGBA")
-        glow(image, (S * 0.25, S * 0.2), S * 0.28, (192, 64, 255, 90))
+        glow(image, (S * 0.25, S * 0.2), S * 0.28, (124, 130, 142, 90))
         mark = Image.new("RGBA", (S, S), (0, 0, 0, 0))
         shape(ImageDraw.Draw(mark))
         image.paste(mark, (0, 0), mark)

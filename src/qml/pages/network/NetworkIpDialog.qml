@@ -3,7 +3,7 @@
 // and for Manual an IPv4 and an IPv6 part, each with its own switch.
 import QtQuick
 import QtQuick.Layouts
-import org.raye.settings
+import org.slate.settings
 
 ContentDialog {
     id: dialog

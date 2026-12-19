@@ -71,5 +71,5 @@ private:
 public:
     // for the tests
     QString pamFile = QStringLiteral("/etc/pam.d/common-auth");
-    QStringList helper{QStringLiteral("pkexec"), QStringLiteral(RAYE_LIBEXECDIR "/fingerprint-signin")};
+    QStringList helper{QStringLiteral("pkexec"), QStringLiteral(SLATE_LIBEXECDIR "/fingerprint-signin")};
 };

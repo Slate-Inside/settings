@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Checks the glyphs of Raye Settings (data/icons).
+# Checks the glyphs of Slate Settings (data/icons).
 #
 #   tools/check-icons.py [settings repo]
 #
@@ -21,8 +21,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 APPS = os.path.join("data", "icons", "hicolor", "scalable", "apps")
-PREFIX = "org.raye.settings"
-NAME = re.compile(r"^org\.raye\.settings(-[a-z0-9]+(-[a-z0-9]+)*)?$")
+PREFIX = "org.slate.settings"
+NAME = re.compile(r"^org\.slate\.settings(-[a-z0-9]+(-[a-z0-9]+)*)?$")
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 # Asked for by name in the code rather than in layout.json.

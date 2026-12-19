@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // "Open this WireGuard file": a .conf double-clicked in Files, or
-// `raye-settings --import-vpn file.conf`, asks the VPN page to open its
+// `slate-settings --import-vpn file.conf`, asks the VPN page to open its
 // Add dialog with the file already chosen. One request waits here until
 // the page is on screen and takes it.
 #pragma once
