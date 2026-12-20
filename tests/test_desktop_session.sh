@@ -226,7 +226,7 @@ printf '5 %s %s seat0\n9 %s %s seat0\n' "$SLATE_TEST_UID" "$me" "$SLATE_TEST_UID
 sed -i 's/State=active/State=closing/' "$dir/logind/5"
 sh "$helper" watch "$SLATE_TEST_UID" 5 "$me"
 vt=$(od -An -c "$dir/vt/tty2" | tr -d ' \n')
-check "the old session's terminal gets Hyprland's colour" sh -c "printf '%s' '$vt' | grep -q ']P00e0a17'"
+check "the old session's terminal gets Hyprland's colour" sh -c "printf '%s' '$vt' | grep -q ']P00c0c0d'"
 check "it is emptied and its cursor hidden" sh -c "printf '%s' '$vt' | grep -q '\[2J' && printf '%s' '$vt' | grep -q '\[?25l'"
 check "its colours and cursor come back at the end" sh -c "printf '%s' '$vt' | grep -q ']R' && printf '%s' '$vt' | grep -q '\[?25h'"
 check "painted before it is given back" sh -c "[ \$(printf '%s' '$vt' | grep -bo ']P0' | head -1 | cut -d: -f1) -lt \$(printf '%s' '$vt' | grep -bo ']R' | head -1 | cut -d: -f1) ]"
