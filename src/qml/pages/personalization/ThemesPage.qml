@@ -79,7 +79,7 @@ PageScaffold {
         iconFallback: "preferences-desktop-color"
         title: i18nc("@title settings page", "Color")
         description: looks.accentFromWallpaper ? i18nc("@info accent color", "Automatic")
-                   : looks.swatchIndex(looks.accentColor) === 0 ? i18nc("@info accent color", "Slate grey")
+                   : looks.swatchIndex(looks.accentColor) === 0 ? i18nc("@info accent color", "Slate gray")
                    : i18nc("@info accent color", "Custom")
         target: "personalization/colors"
     }

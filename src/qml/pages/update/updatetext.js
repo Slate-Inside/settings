@@ -95,7 +95,7 @@ function waitingCount(u) {
 // belong to the reader, the file only names its address.
 function isSlateSource(uri) {
     return /\/mirrors\/slate\.list$/.test(uri)
-        || /^[a-z+]+:\/\/([^\/]*\.)?(slateos\.invalid|slateos\.github\.io)(\/|$)/.test(uri)
+        || /^[a-z+]+:\/\/([^\/]*\.)?(slateos\.invalid|slate-inside\.github\.io)(\/|$)/.test(uri)
 }
 
 // What to add next to the status when a place updates come from could not

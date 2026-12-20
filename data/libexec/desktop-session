@@ -373,7 +373,7 @@ watch)
     trap 'remove_switch "$login"; unpaint_vt' EXIT
     trap 'exit 0' TERM INT
     case $(ini_get "$switchfile" Autologin Session) in
-    slate-hyprland*) colour=0e0a17 ;;   # Hyprland's background_color
+    slate-hyprland*) colour=0c0c0d ;;   # Hyprland's background_color
     *) colour=100f13 ;;                # Slate's Plasma start screen
     esac
     paint_vt "$old" "$colour"

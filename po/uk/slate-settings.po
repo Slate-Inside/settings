@@ -4114,7 +4114,7 @@ msgid "Automatic"
 msgstr "Автоматично"
 
 msgctxt "@info accent color"
-msgid "Slate grey"
+msgid "Slate gray"
 msgstr "Сірий Slate"
 
 msgctxt "@info accent color"

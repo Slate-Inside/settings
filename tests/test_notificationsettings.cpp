@@ -197,8 +197,8 @@ private Q_SLOTS:
         }
         // known through the server's file, a desktop entry or a notifyrc;
         // not @other, not a hidden entry, not an app that never notifies
-        QCOMPARE(names, (QStringList{QStringLiteral("Files"), QStringLiteral("Slate Store"),
-                                     QStringLiteral("Screenshot tool"), QStringLiteral("VLC")}));
+        QCOMPARE(names, (QStringList{QStringLiteral("Files"), QStringLiteral("Screenshot tool"),
+                                     QStringLiteral("Slate Store"), QStringLiteral("VLC")}));
         QVERIFY(!ids.contains(QStringLiteral("@other")));
         QVERIFY(!ids.contains(QStringLiteral("hidden")));
     }

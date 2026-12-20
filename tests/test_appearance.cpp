@@ -143,7 +143,7 @@ private Q_SLOTS:
     void colorAndSlideshowScripts()
     {
         QCOMPARE(runScript(BackgroundSettings::colorScript(QColor(0x66, 0x6b, 0x77)), 1),
-                 (QStringList{QStringLiteral("0 plugin org.kde.color"), QStringLiteral("0 Wallpaper/org.kde.color/General Color=\"123,60,255\"")}));
+                 (QStringList{QStringLiteral("0 plugin org.kde.color"), QStringLiteral("0 Wallpaper/org.kde.color/General Color=\"102,107,119\"")}));
         QCOMPARE(runScript(BackgroundSettings::slideshowScript(QStringLiteral("/home/u/Pictures"), 600, false), 1),
                  (QStringList{QStringLiteral("0 plugin org.kde.slideshow"),
                               QStringLiteral("0 Wallpaper/org.kde.slideshow/General SlidePaths=[\"/home/u/Pictures\"]"),
@@ -328,8 +328,8 @@ private Q_SLOTS:
             QVERIFY2(1.05 / (l + 0.05) >= 4.0, qPrintable(c));
         }
         AppearanceSettings a;
-        QCOMPARE(a.swatchIndex(QColor(123, 60, 255)), 0);
-        QCOMPARE(a.swatchIndex(QColor(124, 61, 254)), 0);
+        QCOMPARE(a.swatchIndex(QColor(0x66, 0x6b, 0x77)), 0);
+        QCOMPARE(a.swatchIndex(QColor(0x67, 0x6c, 0x76)), 0);
         QCOMPARE(a.swatchIndex(QColor(1, 2, 3)), -1);
     }
 
