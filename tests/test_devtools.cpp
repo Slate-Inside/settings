@@ -37,8 +37,8 @@ const QByteArray mokList =
     "[key 2]\n"
     "SHA1 Fingerprint: 11:22\n"
     "Certificate:\n"
-    "        Issuer: O=SlateOS, CN=SlateOS Secure Boot Signing 2026, emailAddress=contact@slateos.invalid\n"
-    "        Subject: O=SlateOS, CN=SlateOS Secure Boot Signing 2026, emailAddress=contact@slateos.invalid\n";
+    "        Issuer: O=SlateOS, CN=SlateOS Secure Boot Signing 2026, emailAddress=contact@slateinside.com\n"
+    "        Subject: O=SlateOS, CN=SlateOS Secure Boot Signing 2026, emailAddress=contact@slateinside.com\n";
 
 QVariantMap tool(const DevTools &tools, const QString &id)
 {

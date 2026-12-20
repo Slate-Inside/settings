@@ -10114,7 +10114,7 @@ msgctxt "@action:button"
 msgid "Manage your account"
 msgstr "Konto verwalten"
 
-msgctxt "@action:button opens account.slateos.invalid"
+msgctxt "@action:button opens account.slateinside.com"
 msgid "Manage your account"
 msgstr "Konto verwalten"
 

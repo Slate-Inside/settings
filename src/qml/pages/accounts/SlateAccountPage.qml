@@ -132,7 +132,7 @@ PageScaffold {
             }
             HyperlinkButton {
                 font: Theme.captionStrong
-                text: i18nc("@action:button opens account.slateos.invalid", "Manage your account")
+                text: i18nc("@action:button opens account.slateinside.com", "Manage your account")
                 onClicked: Qt.openUrlExternally(SlateAccount.manageUrl)
             }
         }

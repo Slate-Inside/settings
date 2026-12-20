@@ -211,7 +211,7 @@ private Q_SLOTS:
         QTest::newRow("all read") << QStringLiteral("{phase: 'idle', checkedEverything: true, brokenSources: []}") << QString();
         QTest::newRow("old file") << QStringLiteral("{phase: 'idle'}") << QString();
         QTest::newRow("Slate mirror list") << slate.arg(QStringLiteral("mirror+file:/etc/apt/mirrors/slate.list")) << QStringLiteral("slate");
-        QTest::newRow("Slate host") << slate.arg(QStringLiteral("https://dl.slateos.invalid/apt/")) << QStringLiteral("slate");
+        QTest::newRow("Slate host") << slate.arg(QStringLiteral("https://dl.slateinside.com/apt/")) << QStringLiteral("slate");
         QTest::newRow("Slate second host") << slate.arg(QStringLiteral("https://slate-inside.github.io/packages/")) << QStringLiteral("slate");
         QTest::newRow("another source") << QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: [{uri: 'https://example.org/x', problem: 'offline'}]}") << QStringLiteral("offline");
         QTest::newRow("a name that only looks like Slate") << QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: [{uri: 'https://slatepics.example/x', problem: 'invalid'}]}") << QStringLiteral("invalid");
@@ -219,9 +219,9 @@ private Q_SLOTS:
         QTest::newRow("the flag alone") << QStringLiteral("{phase: 'idle', checkedEverything: false, brokenSources: []}") << QStringLiteral("unknown");
         QTest::newRow("Slate second of two") << QStringLiteral("{phase: 'idle', brokenSources: [{uri: 'https://example.org/x', problem: 'offline'}, {uri: 'mirror+file:/etc/apt/mirrors/slate.list', problem: 'missing'}]}") << QStringLiteral("slate");
         // a check is running: what it found last time is about to be replaced
-        QTest::newRow("while checking") << QString(slate.arg(QStringLiteral("https://dl.slateos.invalid/apt/"))).replace(QStringLiteral("'idle'"), QStringLiteral("'checking'")) << QString();
+        QTest::newRow("while checking") << QString(slate.arg(QStringLiteral("https://dl.slateinside.com/apt/"))).replace(QStringLiteral("'idle'"), QStringLiteral("'checking'")) << QString();
         // the whole check failed: the error says it, in its own words
-        QTest::newRow("error") << QString(slate.arg(QStringLiteral("https://dl.slateos.invalid/apt/"))).replace(QStringLiteral("'idle'"), QStringLiteral("'error'")) << QString();
+        QTest::newRow("error") << QString(slate.arg(QStringLiteral("https://dl.slateinside.com/apt/"))).replace(QStringLiteral("'idle'"), QStringLiteral("'error'")) << QString();
     }
 
     void theSourceThatWasNotRead()

@@ -54,7 +54,7 @@ def sample(base):
 def chrome_bookmarks():
     return json.dumps({"roots": {
         "bookmark_bar": {"type": "folder", "name": "Bookmarks bar", "children": [
-            {"type": "url", "name": "Slate <home>", "url": "https://slateos.invalid/"},
+            {"type": "url", "name": "Slate <home>", "url": "https://slateinside.com/"},
             {"type": "url", "name": "Bad", "url": "javascript:alert(1)"}]},
         "other": {"type": "folder", "name": "Other bookmarks", "children": [
             {"type": "folder", "name": "Recipes", "children": [
@@ -423,7 +423,7 @@ class Run(Plan):
         self.assertEqual(report["links"], 1)
         self.assertEqual(report["wallpaper"], str(home / "Pictures/Windows wallpaper.jpg"))
         html = (home / "Documents/Bookmarks from Windows.html").read_text()
-        self.assertIn('HREF="https://slateos.invalid/"', html)
+        self.assertIn('HREF="https://slateinside.com/"', html)
         self.assertIn("Slate &lt;home&gt;", html)
         self.assertIn("https://example.org/bread?a=1&amp;b=2", html)
         self.assertIn("https://www.mozilla.org/", html)

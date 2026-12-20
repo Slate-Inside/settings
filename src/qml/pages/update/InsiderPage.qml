@@ -24,7 +24,7 @@ PageScaffold {
     property string failure: ""
     property bool leaving: false
 
-    readonly property string website: "https://www.slateos.invalid/insider"
+    readonly property string website: "https://www.slateinside.com/insider"
 
     function choose(name) {
         if (!page.status || name === page.channel)
