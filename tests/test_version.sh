@@ -128,6 +128,7 @@ else
     fail "CMakeLists.txt no longer reads debian/changelog"
 fi
 first=$(head -1 "$src/debian/changelog" | sed -n 's/.*(\([^)]*\)).*/\1/p')
+first=${first#*:}   # an epoch only orders the package for apt
 case $first in
     "$number"*) ok "the changelog is in the $version series: $first" ;;
     *) fail "the changelog says $first, which is not in the $version series" ;;
